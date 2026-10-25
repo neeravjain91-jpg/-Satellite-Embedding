@@ -1,0 +1,317 @@
+{
+  "model_id": "B11",
+  "model_name": "Unified Dual-Branch Spatiotemporal Embedding Model",
+  "status": "EXPLORATORY \u2022 NON-CANONICAL RESEARCH ARTIFACT",
+  "created_at": "2026-10-25T12:30:06Z",
+  "winning_configuration": {
+    "id": "Exp_C1",
+    "name": "B11 with Interface Transition Regularization (T=5)",
+    "hypothesis": "Dual-branch network with soft interface vertical gradient regularizer (lambda_trans=0.02) to penalize abrupt 30-50m step discrepancies",
+    "mode": "direct_split",
+    "lambda_mono": 0.01,
+    "lambda_trans": 0.02,
+    "parameters": 203791,
+    "checkpoint_file": "b11_exp_c1_checkpoint.pt",
+    "checkpoint_sha256": "b822a8b462f58e2dedeb095a1ceb05be09af79fbcdfed58c1c0890ef072b23d2",
+    "val_predictions_file": "b11_exp_c1_val_predictions.npy",
+    "val_predictions_sha256": "449971441d855c829e3744c90b9314c17662b5bb99af4fe837fa91dcb20a09df",
+    "training_time_seconds": 184.4,
+    "validation_time_seconds": 20.3,
+    "metrics": {
+      "overall_unweighted_rmse": 0.8507,
+      "overall_unweighted_mae": 0.6313,
+      "overall_unweighted_bias": -0.0144,
+      "overall_unweighted_r2": 0.4936,
+      "surface_mean_rmse_0_30m": 0.6515,
+      "thermocline_mean_rmse_50_200m": 1.3199,
+      "deep_mean_rmse_300_1000m": 0.3958,
+      "arabian_sea_rmse": 0.8992,
+      "bay_of_bengal_rmse": 0.7074,
+      "upper_ocean_inversion_pct_0_50m": 19.1448,
+      "deep_ocean_inversion_pct_100_1000m": 0.0564,
+      "interface_continuity": {
+        "step_bias": -0.21304045617580414,
+        "step_rmse": 0.9414744973182678,
+        "interface_inversion_pct": 16.62352011355205
+      },
+      "delta_vs_hybrid_val_rmse": 0.0382,
+      "paired_bootstrap_vs_hybrid_ci95": [
+        0.0291,
+        0.0474
+      ]
+    },
+    "depth_rmse": {
+      "0.0": 0.4518,
+      "5.0": 0.4626,
+      "10.0": 0.4902,
+      "20.0": 0.7629,
+      "30.0": 1.0902,
+      "50.0": 1.2522,
+      "75.0": 1.5637,
+      "100.0": 1.4782,
+      "125.0": 1.3834,
+      "150.0": 1.2675,
+      "200.0": 0.9744,
+      "300.0": 0.5093,
+      "500.0": 0.3189,
+      "700.0": 0.3572,
+      "1000.0": 0.3979
+    }
+  },
+  "experiments_registry": {
+    "Exp_B": {
+      "id": "Exp_B",
+      "name": "B11 Dual-Branch Baseline (T=5)",
+      "hypothesis": "Unified dual-branch network with direct surface regression (0-30m) and deep residual learning (50-1000m) with deep monotonicity (lambda=0.01)",
+      "mode": "direct_split",
+      "lambda_mono": 0.01,
+      "lambda_trans": 0.0,
+      "parameters": 203791,
+      "checkpoint_file": "b11_exp_b_checkpoint.pt",
+      "checkpoint_sha256": "07a232ddc1a41a1c52065b342d0342d215fc56df93bb39ef2a9f826e7e380bb4",
+      "val_predictions_file": "b11_exp_b_val_predictions.npy",
+      "val_predictions_sha256": "5749efd93bfcd096cde5c5e460980acd285295a156a5adb7f555cc403dd09dca",
+      "training_time_seconds": 190.4,
+      "validation_time_seconds": 21.3,
+      "metrics": {
+        "overall_unweighted_rmse": 0.8688,
+        "overall_unweighted_mae": 0.6511,
+        "overall_unweighted_bias": -0.0762,
+        "overall_unweighted_r2": 0.4744,
+        "surface_mean_rmse_0_30m": 0.661,
+        "thermocline_mean_rmse_50_200m": 1.3534,
+        "deep_mean_rmse_300_1000m": 0.4018,
+        "arabian_sea_rmse": 0.9181,
+        "bay_of_bengal_rmse": 0.7242,
+        "upper_ocean_inversion_pct_0_50m": 17.3488,
+        "deep_ocean_inversion_pct_100_1000m": 0.084,
+        "interface_continuity": {
+          "step_bias": -0.28050729632377625,
+          "step_rmse": 0.9928663372993469,
+          "interface_inversion_pct": 15.913416561824576
+        },
+        "delta_vs_hybrid_val_rmse": 0.0563,
+        "paired_bootstrap_vs_hybrid_ci95": [
+          0.0437,
+          0.0712
+        ]
+      },
+      "depth_rmse": {
+        "0.0": 0.4747,
+        "5.0": 0.4743,
+        "10.0": 0.516,
+        "20.0": 0.7458,
+        "30.0": 1.0942,
+        "50.0": 1.3188,
+        "75.0": 1.5853,
+        "100.0": 1.4747,
+        "125.0": 1.388,
+        "150.0": 1.3196,
+        "200.0": 1.0339,
+        "300.0": 0.5245,
+        "500.0": 0.311,
+        "700.0": 0.3645,
+        "1000.0": 0.4073
+      }
+    },
+    "Exp_C1": {
+      "id": "Exp_C1",
+      "name": "B11 with Interface Transition Regularization (T=5)",
+      "hypothesis": "Dual-branch network with soft interface vertical gradient regularizer (lambda_trans=0.02) to penalize abrupt 30-50m step discrepancies",
+      "mode": "direct_split",
+      "lambda_mono": 0.01,
+      "lambda_trans": 0.02,
+      "parameters": 203791,
+      "checkpoint_file": "b11_exp_c1_checkpoint.pt",
+      "checkpoint_sha256": "b822a8b462f58e2dedeb095a1ceb05be09af79fbcdfed58c1c0890ef072b23d2",
+      "val_predictions_file": "b11_exp_c1_val_predictions.npy",
+      "val_predictions_sha256": "449971441d855c829e3744c90b9314c17662b5bb99af4fe837fa91dcb20a09df",
+      "training_time_seconds": 184.4,
+      "validation_time_seconds": 20.3,
+      "metrics": {
+        "overall_unweighted_rmse": 0.8507,
+        "overall_unweighted_mae": 0.6313,
+        "overall_unweighted_bias": -0.0144,
+        "overall_unweighted_r2": 0.4936,
+        "surface_mean_rmse_0_30m": 0.6515,
+        "thermocline_mean_rmse_50_200m": 1.3199,
+        "deep_mean_rmse_300_1000m": 0.3958,
+        "arabian_sea_rmse": 0.8992,
+        "bay_of_bengal_rmse": 0.7074,
+        "upper_ocean_inversion_pct_0_50m": 19.1448,
+        "deep_ocean_inversion_pct_100_1000m": 0.0564,
+        "interface_continuity": {
+          "step_bias": -0.21304045617580414,
+          "step_rmse": 0.9414744973182678,
+          "interface_inversion_pct": 16.62352011355205
+        },
+        "delta_vs_hybrid_val_rmse": 0.0382,
+        "paired_bootstrap_vs_hybrid_ci95": [
+          0.0291,
+          0.0474
+        ]
+      },
+      "depth_rmse": {
+        "0.0": 0.4518,
+        "5.0": 0.4626,
+        "10.0": 0.4902,
+        "20.0": 0.7629,
+        "30.0": 1.0902,
+        "50.0": 1.2522,
+        "75.0": 1.5637,
+        "100.0": 1.4782,
+        "125.0": 1.3834,
+        "150.0": 1.2675,
+        "200.0": 0.9744,
+        "300.0": 0.5093,
+        "500.0": 0.3189,
+        "700.0": 0.3572,
+        "1000.0": 0.3979
+      }
+    },
+    "Exp_C2": {
+      "id": "Exp_C2",
+      "name": "B11 with Differentiable Gated Transition (T=5)",
+      "hypothesis": "Dual-branch network with overlapping predictions at 30m and 50m blended differentiably across the mixed-layer boundary",
+      "mode": "gated_transition",
+      "lambda_mono": 0.01,
+      "lambda_trans": 0.0,
+      "parameters": 203921,
+      "checkpoint_file": "b11_exp_c2_checkpoint.pt",
+      "checkpoint_sha256": "b59ef23b30863e0efa2a4228d080135df21ee834070d96075a9fa0b6f14832da",
+      "val_predictions_file": "b11_exp_c2_val_predictions.npy",
+      "val_predictions_sha256": "8f989321d2bb4daf650c82a5532a68b9a6d14334849c692691b9dea04ce98ecc",
+      "training_time_seconds": 187.3,
+      "validation_time_seconds": 20.9,
+      "metrics": {
+        "overall_unweighted_rmse": 0.8574,
+        "overall_unweighted_mae": 0.6418,
+        "overall_unweighted_bias": -0.0161,
+        "overall_unweighted_r2": 0.4816,
+        "surface_mean_rmse_0_30m": 0.6524,
+        "thermocline_mean_rmse_50_200m": 1.3289,
+        "deep_mean_rmse_300_1000m": 0.4067,
+        "arabian_sea_rmse": 0.9123,
+        "bay_of_bengal_rmse": 0.7009,
+        "upper_ocean_inversion_pct_0_50m": 17.3659,
+        "deep_ocean_inversion_pct_100_1000m": 0.1253,
+        "interface_continuity": {
+          "step_bias": -0.2773302495479584,
+          "step_rmse": 0.6942680478096008,
+          "interface_inversion_pct": 5.819945804703377
+        },
+        "delta_vs_hybrid_val_rmse": 0.0449,
+        "paired_bootstrap_vs_hybrid_ci95": [
+          0.0426,
+          0.0475
+        ]
+      },
+      "depth_rmse": {
+        "0.0": 0.465,
+        "5.0": 0.4523,
+        "10.0": 0.5264,
+        "20.0": 0.7545,
+        "30.0": 1.0636,
+        "50.0": 1.2294,
+        "75.0": 1.5453,
+        "100.0": 1.4543,
+        "125.0": 1.4084,
+        "150.0": 1.3212,
+        "200.0": 1.0146,
+        "300.0": 0.5438,
+        "500.0": 0.3135,
+        "700.0": 0.3639,
+        "1000.0": 0.4055
+      }
+    }
+  },
+  "reproducibility": {
+    "seed": 42,
+    "backbone": "Conv2D (patch 3x3) + GRU (window T=5, hidden 128) + LayerNorm(128)",
+    "decoder": "Shared Linear(128->64) + Branch A Linear(64->5) + Branch B Linear(64->10)",
+    "parameters": 203791,
+    "training_samples": 200000,
+    "training_epochs": 4,
+    "batch_size": 1024,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "pytorch_version": "2.13.0+cpu",
+    "numpy_version": "2.4.6"
+  },
+  "validation_metrics": {
+    "overall_unweighted_rmse": 0.8507,
+    "overall_unweighted_mae": 0.6313,
+    "overall_unweighted_bias": -0.0144,
+    "overall_unweighted_r2": 0.4936,
+    "surface_mean_rmse_0_30m": 0.6515,
+    "thermocline_mean_rmse_50_200m": 1.3199,
+    "deep_mean_rmse_300_1000m": 0.3958,
+    "arabian_sea_rmse": 0.8992,
+    "bay_of_bengal_rmse": 0.7074,
+    "upper_ocean_inversion_pct_0_50m": 19.1448,
+    "deep_ocean_inversion_pct_100_1000m": 0.0564,
+    "interface_continuity": {
+      "step_bias": -0.21304045617580414,
+      "step_rmse": 0.9414744973182678,
+      "interface_inversion_pct": 16.62352011355205
+    },
+    "delta_vs_hybrid_val_rmse": 0.0382,
+    "paired_bootstrap_vs_hybrid_ci95": [
+      0.0291,
+      0.0474
+    ]
+  },
+  "test_metrics": {
+    "overall_unweighted_rmse": 0.8015,
+    "overall_unweighted_mae": 0.6074,
+    "overall_unweighted_bias": -0.1194,
+    "overall_unweighted_r2": 0.4501,
+    "surface_mean_rmse_0_30m": 0.582,
+    "thermocline_mean_rmse_50_200m": 1.2575,
+    "deep_mean_rmse_300_1000m": 0.392,
+    "arabian_sea_rmse": 0.8087,
+    "bay_of_bengal_rmse": 0.7619,
+    "upper_ocean_inversion_pct_0_50m": 34.223,
+    "deep_ocean_inversion_pct_100_1000m": 0.0544,
+    "interface_continuity": {
+      "step_bias": 0.08801070600748062,
+      "step_rmse": 0.7786856293678284,
+      "interface_inversion_pct": 16.904623216695366
+    },
+    "thermal_accuracy_pct": 84.06,
+    "within_1_bin_pct": 99.92,
+    "severe_outliers_count": 6414,
+    "cohen_kappa": 0.8054,
+    "paired_bootstrap_vs_hybrid_ci95": [
+      0.0004,
+      0.0189
+    ],
+    "paired_bootstrap_vs_b8_ci95": [
+      -0.2108,
+      -0.1412
+    ]
+  },
+  "test_depth_rmse": {
+    "0.0": 0.4119,
+    "5.0": 0.4055,
+    "10.0": 0.428,
+    "20.0": 0.6432,
+    "30.0": 1.0214,
+    "50.0": 1.3339,
+    "75.0": 1.4956,
+    "100.0": 1.4874,
+    "125.0": 1.3183,
+    "150.0": 1.1195,
+    "200.0": 0.7904,
+    "300.0": 0.5197,
+    "500.0": 0.3294,
+    "700.0": 0.3513,
+    "1000.0": 0.3676
+  },
+  "artifact_checksums": {
+    "b11_checkpoint_pt": "4108ec6b7e60ef8ded946044c600ad2a7d83f0eed6094a77add25f3418cc81a3",
+    "b11_val_predictions_npy": "449971441d855c829e3744c90b9314c17662b5bb99af4fe837fa91dcb20a09df",
+    "b11_test_predictions_npy": "9b744dd6d96d1b4de8ab63f146b67cc1f45488dfd5c8b696ef2c407ede1cab59",
+    "b9_train_climatology_npz": "8233d6821a92898f4c9d28981b0738e61715852957eb81825db4595d680268f2"
+  }
+}

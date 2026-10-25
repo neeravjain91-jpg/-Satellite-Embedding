@@ -1,0 +1,75 @@
+{
+  "model_id": "B11",
+  "description": "6-Regime Thermal Confusion Matrix on 8,017,734 Valid Test Targets",
+  "regime_labels": [
+    "Deep Water (<10\u00b0C)",
+    "Lower Thermocline (10\u201315\u00b0C)",
+    "Core Thermocline (15\u201320\u00b0C)",
+    "Upper Thermocline (20\u201325\u00b0C)",
+    "Mixed Layer (25\u201328\u00b0C)",
+    "Tropical Warm Pool (\u226528\u00b0C)"
+  ],
+  "regime_bins": [
+    -Infinity,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    28.0,
+    Infinity
+  ],
+  "confusion_matrix": [
+    [
+      738475,
+      59131,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      54693,
+      1249717,
+      72154,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      50025,
+      804180,
+      125588,
+      629,
+      0
+    ],
+    [
+      0,
+      0,
+      102496,
+      891571,
+      85972,
+      601
+    ],
+    [
+      0,
+      0,
+      12,
+      227370,
+      1437111,
+      74415
+    ],
+    [
+      0,
+      0,
+      0,
+      5207,
+      419417,
+      1618966
+    ]
+  ],
+  "accuracy_pct": 84.06,
+  "within_1_bin_pct": 99.92,
+  "severe_outliers_count": 6414,
+  "cohen_kappa": 0.8054
+}
