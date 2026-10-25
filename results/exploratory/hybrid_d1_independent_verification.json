@@ -1,0 +1,43 @@
+{
+  "overall_test_rmse": 0.7927,
+  "overall_test_mae": 0.6081,
+  "overall_test_bias": -0.1447,
+  "depth_rmses": [
+    0.4415,
+    0.4612,
+    0.491,
+    0.6433,
+    0.9025,
+    1.2369,
+    1.5056,
+    1.4734,
+    1.2923,
+    1.1086,
+    0.7547,
+    0.5208,
+    0.3283,
+    0.365,
+    0.365
+  ],
+  "regions": {
+    "arabian_sea": 0.7941,
+    "bay_of_bengal": 0.7687
+  },
+  "thermal_regimes": {
+    "accuracy_pct": 84.14,
+    "within_1_bin_pct": 99.93,
+    "within_1_bin_count": 8012424,
+    "beyond_1_bin_pct": 0.07,
+    "beyond_1_bin_count": 5310,
+    "cohen_kappa": 0.8062
+  },
+  "vertical_continuity": {
+    "mean_step_pred": -0.5994,
+    "mean_step_true": -0.7442,
+    "interface_inversion_rate_pred": 11.58,
+    "interface_inversion_rate_true": 17.17
+  },
+  "reproduction_exact_identity": true,
+  "max_diff_test": 1.9073486328125e-06,
+  "max_diff_val": 1.9073486328125e-06
+}

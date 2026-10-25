@@ -1,0 +1,77 @@
+{
+  "version": "Hybrid_D1_v1.0.0",
+  "name": "Hybrid D1: Depth-Aware Multi-Scale Blended Ensemble",
+  "status": "LOCKED & FROZEN \u2022 EXPLORATORY ARTIFACT",
+  "created_at": "2026-10-25T13:30:00Z",
+  "description": "Gradual depth-dependent blending between Certified B8 Spatiotemporal Embedding Net and B10 Deep Monotonicity-Regularized Residual Model across the 20m-50m ocean mixed-layer/thermocline transition boundary.",
+  "source_models": {
+    "B8": {
+      "model_id": "B8",
+      "name": "Certified Spatiotemporal Embedding Network",
+      "architecture": "Conv2D (patch=3x3) + GRU (window=5, embed=128) bottleneck",
+      "parameters": 203791,
+      "checkpoint_file": "b8_checkpoint.pt",
+      "checkpoint_sha256": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+      "val_predictions_file": "b8_val_predictions.npy",
+      "val_predictions_sha256": "83bc6adba67a3632ab1f3108c1613ade194a54ca8ab33c04c62175102db12557",
+      "test_predictions_file": "b8_test_predictions.npy",
+      "test_predictions_sha256": "980f9c00f9f0bb05d02e44455a988cab7dd311c2aab03abf92d082b80b1060bd"
+    },
+    "B10": {
+      "model_id": "B10",
+      "name": "Depth-Aware Climatology-Guided Residual Model with Deep Monotonicity",
+      "architecture": "Conv2D + GRU bottleneck with residual target parameterization and deep monotonicity penalty (lambda=0.01, z >= 100m)",
+      "parameters": 203791,
+      "checkpoint_file": "b10_checkpoint.pt",
+      "checkpoint_sha256": "70c5d0caf5fd4826d61f2f33c033e33ca478c82045d17444575c0d5cdd5eb576",
+      "val_predictions_file": "b10_val_predictions.npy",
+      "val_predictions_sha256": "f8ce2a718b32cee03d99f959233573aa1a11b935efda69f9ad44389406d48ebb",
+      "test_predictions_file": "b10_test_predictions.npy",
+      "test_predictions_sha256": "804848cf343d380a8b7ec5a27187146022d5ec729d95c89a2fc85f75ef18d167"
+    }
+  },
+  "blending_formula": "T_hybrid(z_d) = (1 - alpha_d) * T_B8(z_d) + alpha_d * T_B10(z_d)",
+  "canonical_depths_m": [0.0, 5.0, 10.0, 20.0, 30.0, 50.0, 75.0, 100.0, 125.0, 150.0, 200.0, 300.0, 500.0, 700.0, 1000.0],
+  "blending_schedule": [
+    {"depth_idx": 0, "depth_m": 0.0, "alpha": 0.0, "b8_pct": 100.0, "b10_pct": 0.0},
+    {"depth_idx": 1, "depth_m": 5.0, "alpha": 0.0, "b8_pct": 100.0, "b10_pct": 0.0},
+    {"depth_idx": 2, "depth_m": 10.0, "alpha": 0.0, "b8_pct": 100.0, "b10_pct": 0.0},
+    {"depth_idx": 3, "depth_m": 20.0, "alpha": 0.2, "b8_pct": 80.0, "b10_pct": 20.0},
+    {"depth_idx": 4, "depth_m": 30.0, "alpha": 0.5, "b8_pct": 50.0, "b10_pct": 50.0},
+    {"depth_idx": 5, "depth_m": 50.0, "alpha": 0.8, "b8_pct": 20.0, "b10_pct": 80.0},
+    {"depth_idx": 6, "depth_m": 75.0, "alpha": 1.0, "b8_pct": 0.0, "b10_pct": 100.0},
+    {"depth_idx": 7, "depth_m": 100.0, "alpha": 1.0, "b8_pct": 0.0, "b10_pct": 100.0},
+    {"depth_idx": 8, "depth_m": 125.0, "alpha": 1.0, "b8_pct": 0.0, "b10_pct": 100.0},
+    {"depth_idx": 9, "depth_m": 150.0, "alpha": 1.0, "b8_pct": 0.0, "b10_pct": 100.0},
+    {"depth_idx": 10, "depth_m": 200.0, "alpha": 1.0, "b8_pct": 0.0, "b10_pct": 100.0},
+    {"depth_idx": 11, "depth_m": 300.0, "alpha": 1.0, "b8_pct": 0.0, "b10_pct": 100.0},
+    {"depth_idx": 12, "depth_m": 500.0, "alpha": 1.0, "b8_pct": 0.0, "b10_pct": 100.0},
+    {"depth_idx": 13, "depth_m": 700.0, "alpha": 1.0, "b8_pct": 0.0, "b10_pct": 100.0},
+    {"depth_idx": 14, "depth_m": 1000.0, "alpha": 1.0, "b8_pct": 0.0, "b10_pct": 100.0}
+  ],
+  "frozen_reproduced_metrics": {
+    "validation": {
+      "overall_rmse": 0.8125,
+      "surface_rmse_0_30m": 0.6528,
+      "thermocline_rmse_50_200m": 1.2294,
+      "deep_rmse_300_1000m": 0.3867
+    },
+    "test": {
+      "overall_rmse": 0.7927,
+      "overall_mae": 0.6081,
+      "overall_bias": -0.1447,
+      "arabian_sea_rmse": 0.7941,
+      "bay_of_bengal_rmse": 0.7687,
+      "exact_thermal_accuracy_pct": 84.14,
+      "within_1_bin_pct": 99.93,
+      "beyond_1_bin_outliers": 5310,
+      "cohen_kappa": 0.8062
+    }
+  },
+  "persisted_predictions": {
+    "val_predictions_file": "hybrid_candidate_d1_val_predictions.npy",
+    "val_predictions_sha256": "240b4c17435fa5d040cf4d7a3b15e031735987488407b544904ca6f3f22a5c85",
+    "test_predictions_file": "hybrid_candidate_d1_test_predictions.npy",
+    "test_predictions_sha256": "1128c3cfc0ac2d6ad80e2085c6285f02930a0a9d8d9adc3b6f86657576e0efd9"
+  }
+}
