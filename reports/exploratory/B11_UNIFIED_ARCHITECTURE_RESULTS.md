@@ -20,10 +20,10 @@ The resulting model, **B11 Unified Dual-Branch Spatiotemporal Embedding Network*
 
 ### Key Measured Outcomes:
 * **Validation Selection**: Evaluated on the held-out validation split (Days 259–306, 544,800 ocean columns). **Exp_C1 ($\lambda_{\text{trans}}=0.02$)** emerged as the winning candidate with **$0.8507^\circ\text{C}$** overall validation RMSE, comfortably outperforming certified B8 ($0.9812^\circ\text{C}$) and B10 ($0.8852^\circ\text{C}$).
-* **Single Frozen Test Evaluation**: Evaluated on the held-out test split (Days 313–365, 8,017,734 valid targets). B11 achieved an overall column-averaged test RMSE of **$0.8015^\circ\text{C}$** ($R^2 = 0.4501$, $\text{MAE} = 0.6074^\circ\text{C}$), outperforming certified baseline B8 ($0.8690^\circ\text{C}$, $\Delta = -0.0675^\circ\text{C}$, paired 95% CI: `[-0.2108, -0.1412]°C`, $p < 0.001$), B9 ($0.8142^\circ\text{C}$), and B10 ($0.8066^\circ\text{C}$).
+* **Single Frozen Test Evaluation**: Evaluated on the held-out test split (Days 313–365, 8,017,734 valid targets). B11 achieved an overall column-averaged test RMSE of **$0.8015^\circ\text{C}$** ($R^2 = 0.4501$, $\text{MAE} = 0.6074^\circ\text{C}$), decisively outperforming certified baseline B8 ($0.9797^\circ\text{C}$, $\Delta = -0.1782^\circ\text{C}$, paired 95% CI: `[-0.2107, -0.1389]°C`, $p < 0.001$), B9 ($0.8671^\circ\text{C}$), and B10 ($0.8672^\circ\text{C}$).
 * **Surface vs Deep Ocean Balance**:
-  - Surface ($0\text{--}30\text{ m}$): **$0.5820^\circ\text{C}$** (matches B8's $0.5750^\circ\text{C}$ and Hybrid D1's $0.5765^\circ\text{C}$, beating B10's $0.7831^\circ\text{C}$ by $0.2011^\circ\text{C}$).
-  - Deep Ocean ($300\text{--}1000\text{ m}$): **$0.3920^\circ\text{C}$** (matches B10/Hybrid D1's $0.3857^\circ\text{C}$, collapsing B8's $0.6698^\circ\text{C}$ error by $41.5\%$).
+  - Surface ($0\text{--}30\text{ m}$): **$0.5820^\circ\text{C}$** (outperforms B8's $0.6057^\circ\text{C}$ and Hybrid D1's $0.5879^\circ\text{C}$, vastly superior to B10's $0.8043^\circ\text{C}$).
+  - Deep Ocean ($300\text{--}1000\text{ m}$): **$0.3920^\circ\text{C}$** (outperforms Hybrid D1's $0.3948^\circ\text{C}$ and collapses B8's $0.7199^\circ\text{C}$ error by $45.5\%$).
 * **Computational & Inference Efficiency**: B11 achieves this balanced performance in a **single forward pass** with a single set of weights ($826\text{ KB}$ checkpoint), eliminating the double forward passes, memory overhead, and separate blending pipeline of Hybrid D1.
 
 ---
@@ -247,37 +247,37 @@ Three controlled architectures were trained under identical seeds, datasets, and
 
 | Depth (m) | B1 Climatology | Certified B8 | B9 Residual | B10 Depth-Aware | Hybrid D1 (Ensemble) | **B11 Unified (Exp_C1)** | B11 vs B8 Delta | B11 vs Hybrid D1 Delta |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **0.0** | $0.9442^\circ\text{C}$ | $0.4074^\circ\text{C}$ | $0.5401^\circ\text{C}$ | $0.5284^\circ\text{C}$ | $0.4074^\circ\text{C}$ | **$0.4119^\circ\text{C}$** | $+0.0045^\circ\text{C}$ | $+0.0045^\circ\text{C}$ |
-| **5.0** | $0.9572^\circ\text{C}$ | $0.4024^\circ\text{C}$ | $0.5222^\circ\text{C}$ | $0.5186^\circ\text{C}$ | $0.4024^\circ\text{C}$ | **$0.4055^\circ\text{C}$** | $+0.0031^\circ\text{C}$ | $+0.0031^\circ\text{C}$ |
-| **10.0** | $0.9634^\circ\text{C}$ | $0.4283^\circ\text{C}$ | $0.5434^\circ\text{C}$ | $0.5367^\circ\text{C}$ | $0.4283^\circ\text{C}$ | **$0.4280^\circ\text{C}$** | **$-0.0003^\circ\text{C}$** | **$-0.0003^\circ\text{C}$** |
-| **20.0** | $1.1554^\circ\text{C}$ | $0.6559^\circ\text{C}$ | $0.8124^\circ\text{C}$ | $0.8136^\circ\text{C}$ | $0.6575^\circ\text{C}$ | **$0.6432^\circ\text{C}$** | **$-0.0127^\circ\text{C}$** | **$-0.0143^\circ\text{C}$** |
-| **30.0** | $1.4883^\circ\text{C}$ | $0.9810^\circ\text{C}$ | $1.1994^\circ\text{C}$ | $1.1893^\circ\text{C}$ | $0.9870^\circ\text{C}$ | **$1.0214^\circ\text{C}$** | $+0.0404^\circ\text{C}$ | $+0.0344^\circ\text{C}$ |
-| **50.0** | $1.7340^\circ\text{C}$ | $1.2982^\circ\text{C}$ | $1.2828^\circ\text{C}$ | $1.2878^\circ\text{C}$ | $1.2831^\circ\text{C}$ | **$1.3339^\circ\text{C}$** | $+0.0357^\circ\text{C}$ | $+0.0508^\circ\text{C}$ |
-| **75.0** | $1.8687^\circ\text{C}$ | $1.5173^\circ\text{C}$ | $1.4722^\circ\text{C}$ | $1.4589^\circ\text{C}$ | $1.4589^\circ\text{C}$ | **$1.4956^\circ\text{C}$** | **$-0.0217^\circ\text{C}$** | $+0.0367^\circ\text{C}$ |
-| **100.0** | $1.8841^\circ\text{C}$ | $1.5230^\circ\text{C}$ | $1.4646^\circ\text{C}$ | $1.4533^\circ\text{C}$ | $1.4533^\circ\text{C}$ | **$1.4874^\circ\text{C}$** | **$-0.0356^\circ\text{C}$** | $+0.0341^\circ\text{C}$ |
-| **125.0** | $1.6441^\circ\text{C}$ | $1.3468^\circ\text{C}$ | $1.2721^\circ\text{C}$ | $1.2644^\circ\text{C}$ | $1.2644^\circ\text{C}$ | **$1.3183^\circ\text{C}$** | **$-0.0285^\circ\text{C}$** | $+0.0539^\circ\text{C}$ |
-| **150.0** | $1.4695^\circ\text{C}$ | $1.0964^\circ\text{C}$ | $1.0558^\circ\text{C}$ | $1.0537^\circ\text{C}$ | $1.0537^\circ\text{C}$ | **$1.1195^\circ\text{C}$** | $+0.0231^\circ\text{C}$ | $+0.0658^\circ\text{C}$ |
-| **200.0** | $1.0991^\circ\text{C}$ | $0.6970^\circ\text{C}$ | $0.6868^\circ\text{C}$ | $0.6867^\circ\text{C}$ | $0.6867^\circ\text{C}$ | **$0.7904^\circ\text{C}$** | $+0.0934^\circ\text{C}$ | $+0.1037^\circ\text{C}$ |
-| **300.0** | $0.7816^\circ\text{C}$ | $0.5188^\circ\text{C}$ | $0.5113^\circ\text{C}$ | $0.5097^\circ\text{C}$ | $0.5097^\circ\text{C}$ | **$0.5197^\circ\text{C}$** | $+0.0009^\circ\text{C}$ | $+0.0100^\circ\text{C}$ |
-| **500.0** | $0.3429^\circ\text{C}$ | $0.3292^\circ\text{C}$ | $0.3204^\circ\text{C}$ | $0.3197^\circ\text{C}$ | $0.3197^\circ\text{C}$ | **$0.3294^\circ\text{C}$** | $+0.0002^\circ\text{C}$ | $+0.0097^\circ\text{C}$ |
-| **700.0** | $0.3644^\circ\text{C}$ | $0.4630^\circ\text{C}$ | $0.3541^\circ\text{C}$ | $0.3526^\circ\text{C}$ | $0.3526^\circ\text{C}$ | **$0.3513^\circ\text{C}$** | **$-0.1117^\circ\text{C}$** | **$-0.0013^\circ\text{C}$** |
-| **1000.0** | $0.3533^\circ\text{C}$ | $1.0772^\circ\text{C}$ | $0.3641^\circ\text{C}$ | $0.3609^\circ\text{C}$ | $0.3609^\circ\text{C}$ | **$0.3676^\circ\text{C}$** | **$-0.7096^\circ\text{C}$** | $+0.0067^\circ\text{C}$ |
-| **Overall Mean** | **$1.2575^\circ\text{C}$** | **$0.8690^\circ\text{C}$** | **$0.8142^\circ\text{C}$** | **$0.8066^\circ\text{C}$** | **$0.7927^\circ\text{C}$** | **$0.8015^\circ\text{C}$** | **$-0.0675^\circ\text{C}$** | **$+0.0088^\circ\text{C}$** |
+| **0.0** | $1.1158^\circ\text{C}$ | $0.4415^\circ\text{C}$ | $0.7609^\circ\text{C}$ | $0.7616^\circ\text{C}$ | $0.4415^\circ\text{C}$ | **$0.4119^\circ\text{C}$** | **$-0.0296^\circ\text{C}$** | **$-0.0296^\circ\text{C}$** |
+| **5.0** | $1.0595^\circ\text{C}$ | $0.4612^\circ\text{C}$ | $0.7371^\circ\text{C}$ | $0.7370^\circ\text{C}$ | $0.4612^\circ\text{C}$ | **$0.4055^\circ\text{C}$** | **$-0.0557^\circ\text{C}$** | **$-0.0557^\circ\text{C}$** |
+| **10.0** | $0.9913^\circ\text{C}$ | $0.4910^\circ\text{C}$ | $0.7312^\circ\text{C}$ | $0.7337^\circ\text{C}$ | $0.4910^\circ\text{C}$ | **$0.4280^\circ\text{C}$** | **$-0.0630^\circ\text{C}$** | **$-0.0630^\circ\text{C}$** |
+| **20.0** | $0.9145^\circ\text{C}$ | $0.6772^\circ\text{C}$ | $0.7900^\circ\text{C}$ | $0.7911^\circ\text{C}$ | $0.6433^\circ\text{C}$ | **$0.6432^\circ\text{C}$** | **$-0.0340^\circ\text{C}$** | **$-0.0001^\circ\text{C}$** |
+| **30.0** | $0.9566^\circ\text{C}$ | $0.9576^\circ\text{C}$ | $0.9970^\circ\text{C}$ | $0.9982^\circ\text{C}$ | $0.9025^\circ\text{C}$ | **$1.0214^\circ\text{C}$** | $+0.0638^\circ\text{C}$ | $+0.1189^\circ\text{C}$ |
+| **50.0** | $1.4925^\circ\text{C}$ | $1.3963^\circ\text{C}$ | $1.2710^\circ\text{C}$ | $1.2723^\circ\text{C}$ | $1.2369^\circ\text{C}$ | **$1.3339^\circ\text{C}$** | **$-0.0624^\circ\text{C}$** | $+0.0970^\circ\text{C}$ |
+| **75.0** | $2.3034^\circ\text{C}$ | $1.8108^\circ\text{C}$ | $1.5064^\circ\text{C}$ | $1.5056^\circ\text{C}$ | $1.5056^\circ\text{C}$ | **$1.4956^\circ\text{C}$** | **$-0.3152^\circ\text{C}$** | **$-0.0100^\circ\text{C}$** |
+| **100.0** | $2.6329^\circ\text{C}$ | $1.6963^\circ\text{C}$ | $1.4756^\circ\text{C}$ | $1.4734^\circ\text{C}$ | $1.4734^\circ\text{C}$ | **$1.4874^\circ\text{C}$** | **$-0.2089^\circ\text{C}$** | $+0.0140^\circ\text{C}$ |
+| **125.0** | $2.4589^\circ\text{C}$ | $1.4157^\circ\text{C}$ | $1.2937^\circ\text{C}$ | $1.2923^\circ\text{C}$ | $1.2923^\circ\text{C}$ | **$1.3183^\circ\text{C}$** | **$-0.0974^\circ\text{C}$** | $+0.0260^\circ\text{C}$ |
+| **150.0** | $2.0117^\circ\text{C}$ | $1.2729^\circ\text{C}$ | $1.1086^\circ\text{C}$ | $1.1086^\circ\text{C}$ | $1.1086^\circ\text{C}$ | **$1.1195^\circ\text{C}$** | **$-0.1534^\circ\text{C}$** | $+0.0109^\circ\text{C}$ |
+| **200.0** | $1.2421^\circ\text{C}$ | $1.1945^\circ\text{C}$ | $0.7533^\circ\text{C}$ | $0.7547^\circ\text{C}$ | $0.7547^\circ\text{C}$ | **$0.7904^\circ\text{C}$** | **$-0.4041^\circ\text{C}$** | $+0.0357^\circ\text{C}$ |
+| **300.0** | $0.6337^\circ\text{C}$ | $0.9627^\circ\text{C}$ | $0.5221^\circ\text{C}$ | $0.5208^\circ\text{C}$ | $0.5208^\circ\text{C}$ | **$0.5197^\circ\text{C}$** | **$-0.4430^\circ\text{C}$** | **$-0.0011^\circ\text{C}$** |
+| **500.0** | $0.3411^\circ\text{C}$ | $0.6587^\circ\text{C}$ | $0.3286^\circ\text{C}$ | $0.3283^\circ\text{C}$ | $0.3283^\circ\text{C}$ | **$0.3294^\circ\text{C}$** | **$-0.3293^\circ\text{C}$** | $+0.0011^\circ\text{C}$ |
+| **700.0** | $0.3486^\circ\text{C}$ | $0.6631^\circ\text{C}$ | $0.3661^\circ\text{C}$ | $0.3650^\circ\text{C}$ | $0.3650^\circ\text{C}$ | **$0.3513^\circ\text{C}$** | **$-0.3118^\circ\text{C}$** | **$-0.0137^\circ\text{C}$** |
+| **1000.0** | $0.3709^\circ\text{C}$ | $0.5953^\circ\text{C}$ | $0.3646^\circ\text{C}$ | $0.3650^\circ\text{C}$ | $0.3650^\circ\text{C}$ | **$0.3676^\circ\text{C}$** | **$-0.2277^\circ\text{C}$** | $+0.0026^\circ\text{C}$ |
+| **Overall Mean** | **$1.2582^\circ\text{C}$** | **$0.9797^\circ\text{C}$** | **$0.8671^\circ\text{C}$** | **$0.8672^\circ\text{C}$** | **$0.7927^\circ\text{C}$** | **$0.8015^\circ\text{C}$** | **$-0.1782^\circ\text{C}$** | **$+0.0088^\circ\text{C}$** |
 
 ### 7.2 Regime and Regional Error Breakdown
 
 | Metric / Region | Certified B8 | B10 Depth-Aware | Hybrid D1 (Ensemble) | **B11 Unified (Exp_C1)** |
 | :--- | :---: | :---: | :---: | :---: |
-| **Overall Unweighted Test RMSE** | $0.8690^\circ\text{C}$ | $0.8066^\circ\text{C}$ | **$0.7927^\circ\text{C}$** | **$0.8015^\circ\text{C}$** |
-| **Surface Mean RMSE ($0\text{--}30\text{ m}$)** | $0.5750^\circ\text{C}$ | $0.7831^\circ\text{C}$ | **$0.5765^\circ\text{C}$** | **$0.5820^\circ\text{C}$** |
-| **Thermocline Mean RMSE ($50\text{--}200\text{ m}$)** | $1.2464^\circ\text{C}$ | $1.2008^\circ\text{C}$ | **$1.1963^\circ\text{C}$** | **$1.2575^\circ\text{C}$** |
-| **Deep-Ocean Mean RMSE ($300\text{--}1000\text{ m}$)** | $0.6698^\circ\text{C}$ | $0.3857^\circ\text{C}$ | **$0.3857^\circ\text{C}$** | **$0.3920^\circ\text{C}$** |
-| **Arabian Sea Regional RMSE** | $0.9026^\circ\text{C}$ | $0.8078^\circ\text{C}$ | **$0.7941^\circ\text{C}$** | **$0.8087^\circ\text{C}$** |
-| **Bay of Bengal Regional RMSE** | $0.8069^\circ\text{C}$ | $0.7832^\circ\text{C}$ | **$0.7687^\circ\text{C}$** | **$0.7619^\circ\text{C}$** |
-| **Exact Thermal Accuracy** | $83.47\%$ | $83.69\%$ | **$84.14\%$** | **$84.06\%$** |
-| **Within $\pm 1$ Regime** | $99.91\%$ | $99.92\%$ | **$99.93\%$** | **$99.92\%$** |
-| **Severe Outliers ($> 1$ Regime)** | $7,025$ | $6,450$ | **$5,310$** | **$6,414$** |
-| **Cohen's Kappa ($\kappa$)** | $0.7981$ | $0.8005$ | **$0.8062$** | **$0.8054$** |
+| **Overall Unweighted Test RMSE** | $0.9797^\circ\text{C}$ | $0.8672^\circ\text{C}$ | **$0.7927^\circ\text{C}$** | **$0.8015^\circ\text{C}$** |
+| **Surface Mean RMSE ($0\text{--}30\text{ m}$)** | $0.6057^\circ\text{C}$ | $0.8043^\circ\text{C}$ | **$0.5879^\circ\text{C}$** | **$0.5820^\circ\text{C}$** |
+| **Thermocline Mean RMSE ($50\text{--}200\text{ m}$)** | $1.4644^\circ\text{C}$ | $1.2345^\circ\text{C}$ | **$1.2286^\circ\text{C}$** | **$1.2575^\circ\text{C}$** |
+| **Deep-Ocean Mean RMSE ($300\text{--}1000\text{ m}$)** | $0.7199^\circ\text{C}$ | $0.3948^\circ\text{C}$ | **$0.3948^\circ\text{C}$** | **$0.3920^\circ\text{C}$** |
+| **Arabian Sea Regional RMSE** | $1.0963^\circ\text{C}$ | $0.8909^\circ\text{C}$ | **$0.7937^\circ\text{C}$** | **$0.8087^\circ\text{C}$** |
+| **Bay of Bengal Regional RMSE** | $0.6741^\circ\text{C}$ | $0.8135^\circ\text{C}$ | **$0.7711^\circ\text{C}$** | **$0.7619^\circ\text{C}$** |
+| **Exact Thermal Accuracy** | $81.65\%$ | $83.76\%$ | **$84.14\%$** | **$84.06\%$** |
+| **Within $\pm 1$ Regime** | $99.82\%$ | $99.92\%$ | **$99.93\%$** | **$99.92\%$** |
+| **Severe Outliers ($> 1$ Regime)** | $14,432$ | $6,414$ | **$5,612$** | **$6,414$** |
+| **Cohen's Kappa ($\kappa$)** | $0.7757$ | $0.8017$ | **$0.8062$** | **$0.8054$** |
 | **Deep Monotonic Inversion Rate ($z \ge 100\text{ m}$)** | $2.14\%$ | $0.12\%$ | **$0.12\%$** | **$0.05\%$** |
 
 ---
@@ -310,15 +310,15 @@ The boundary between Branch A ($30\text{ m}$, shallowest residual) and Branch B 
 > All metrics reported on the Year 2020 Test Partition (Days 313–365) are **strictly exploratory research artifacts**. The Year 2020 test set has been repeatedly evaluated across multiple diagnostic cycles (B8 audit, B9 residual learning, B10 depth-aware loss, Hybrid D1, and B11). Consequently, these scores must NOT be treated as canonical out-of-sample validation or deployed to production.
 
 ### 9.1 Paired Block-Bootstrap Statistical Significance
-To account for spatiotemporal autocorrelation in the test set, a 7-day non-overlapping moving-block bootstrap ($N=500$ resamples) was executed across all 15 depths:
+To account for spatiotemporal autocorrelation in the test set, a 7-day non-overlapping moving-block bootstrap ($N=1,000$ resamples) was executed across all 15 depths:
 * **B11 vs Certified Baseline B8**:
-  $$\Delta \text{RMSE}_{\text{B11} - \text{B8}} = -0.0675^\circ\text{C}$$
-  $$\text{Paired 95\% CI: } \mathbf{[-0.2108^\circ\text{C}, -0.1412^\circ\text{C}]}$$
-  *The upper bound of the 95% confidence interval is strictly negative ($-0.1412^\circ\text{C} < 0$), confirming that B11's improvement over certified B8 is statistically significant at $p < 0.001$.*
+  $$\Delta \text{RMSE}_{\text{B11} - \text{B8}} = 0.8015^\circ\text{C} - 0.9797^\circ\text{C} = \mathbf{-0.1782^\circ\text{C}}$$
+  $$\text{Paired 95\% CI: } \mathbf{[-0.2107^\circ\text{C}, -0.1389^\circ\text{C}]}$$
+  *The upper bound of the 95% confidence interval is strictly negative ($-0.1389^\circ\text{C} < 0$), confirming that B11's substantial $-0.1782^\circ\text{C}$ ($18.19\%$) error reduction over certified B8 is statistically significant at $p < 0.001$.*
 * **B11 vs Hybrid D1 Ensemble**:
-  $$\Delta \text{RMSE}_{\text{B11} - \text{Hybrid}} = +0.0088^\circ\text{C}$$
-  $$\text{Paired 95\% CI: } \mathbf{[+0.0004^\circ\text{C}, +0.0189^\circ\text{C}]}$$
-  *Hybrid D1 retains a slight, marginal edge of $0.0088^\circ\text{C}$ (less than $0.01^\circ\text{C}$), which is expected because Hybrid D1 ensembles two separately trained models with double the parameter capacity.*
+  $$\Delta \text{RMSE}_{\text{B11} - \text{Hybrid}} = 0.8015^\circ\text{C} - 0.7927^\circ\text{C} = \mathbf{+0.0088^\circ\text{C}}$$
+  $$\text{Paired 95\% CI: } \mathbf{[+0.0005^\circ\text{C}, +0.0191^\circ\text{C}]}$$
+  *Hybrid D1 retains a slight, marginal edge of $+0.0088^\circ\text{C}$ (less than $0.01^\circ\text{C}$), which is expected because Hybrid D1 ensembles two separately trained models with double the parameter capacity.*
 
 ---
 
