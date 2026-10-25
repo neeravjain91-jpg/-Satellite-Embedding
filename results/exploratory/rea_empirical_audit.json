@@ -1,0 +1,159 @@
+{
+  "overall": {
+    "reproduction_test_rmse": 0.9797,
+    "certified_b8_test_rmse": 0.98,
+    "certified_b1_test_rmse": 1.2582
+  },
+  "depth_summary": [
+    {
+      "depth_m": 0.0,
+      "repro_rmse": 0.4415,
+      "cert_b8_rmse": 0.4369,
+      "cert_b1_rmse": 1.1158,
+      "target_std": 1.2774438858032227,
+      "target_var": 1.631862998008728,
+      "gain_vs_b1_pct": 60.431977056820216,
+      "regime": "Surface (OSTIA)"
+    },
+    {
+      "depth_m": 5.0,
+      "repro_rmse": 0.4612,
+      "cert_b8_rmse": 0.4381,
+      "cert_b1_rmse": 1.0595,
+      "target_std": 1.257644534111023,
+      "target_var": 1.581669807434082,
+      "gain_vs_b1_pct": 56.4700330344502,
+      "regime": "Epipelagic mixed"
+    },
+    {
+      "depth_m": 10.0,
+      "repro_rmse": 0.491,
+      "cert_b8_rmse": 0.4635,
+      "cert_b1_rmse": 0.9913,
+      "target_std": 1.2215720415115356,
+      "target_var": 1.4922382831573486,
+      "gain_vs_b1_pct": 50.46908100474125,
+      "regime": "Epipelagic mixed"
+    },
+    {
+      "depth_m": 20.0,
+      "repro_rmse": 0.6772,
+      "cert_b8_rmse": 0.5962,
+      "cert_b1_rmse": 0.9145,
+      "target_std": 1.2322006225585938,
+      "target_var": 1.5183184146881104,
+      "gain_vs_b1_pct": 25.94860579551667,
+      "regime": "Mixed layer base"
+    },
+    {
+      "depth_m": 30.0,
+      "repro_rmse": 0.9576,
+      "cert_b8_rmse": 0.8607,
+      "cert_b1_rmse": 0.9566,
+      "target_std": 1.2772554159164429,
+      "target_var": 1.6313813924789429,
+      "gain_vs_b1_pct": -0.10453690152623886,
+      "regime": "Upper thermocline"
+    },
+    {
+      "depth_m": 50.0,
+      "repro_rmse": 1.3963,
+      "cert_b8_rmse": 1.3493,
+      "cert_b1_rmse": 1.4925,
+      "target_std": 1.6781439781188965,
+      "target_var": 2.8161673545837402,
+      "gain_vs_b1_pct": 6.445561139028465,
+      "regime": "Main thermocline"
+    },
+    {
+      "depth_m": 75.0,
+      "repro_rmse": 1.8108,
+      "cert_b8_rmse": 1.811,
+      "cert_b1_rmse": 2.3034,
+      "target_std": 2.0986266136169434,
+      "target_var": 4.404233455657959,
+      "gain_vs_b1_pct": 21.385777546235996,
+      "regime": "Peak thermocline error"
+    },
+    {
+      "depth_m": 100.0,
+      "repro_rmse": 1.6963,
+      "cert_b8_rmse": 1.7651,
+      "cert_b1_rmse": 2.6329,
+      "target_std": 1.9484782218933105,
+      "target_var": 3.796567440032959,
+      "gain_vs_b1_pct": 35.57294238292377,
+      "regime": "Sub-thermocline shear"
+    },
+    {
+      "depth_m": 125.0,
+      "repro_rmse": 1.4157,
+      "cert_b8_rmse": 1.5022,
+      "cert_b1_rmse": 2.4589,
+      "target_std": 1.7367106676101685,
+      "target_var": 3.0161640644073486,
+      "gain_vs_b1_pct": 42.425474805807475,
+      "regime": "Permanent pycnocline"
+    },
+    {
+      "depth_m": 150.0,
+      "repro_rmse": 1.2729,
+      "cert_b8_rmse": 1.365,
+      "cert_b1_rmse": 2.0117,
+      "target_std": 1.6791647672653198,
+      "target_var": 2.819594144821167,
+      "gain_vs_b1_pct": 36.72515782671372,
+      "regime": "Permanent pycnocline"
+    },
+    {
+      "depth_m": 200.0,
+      "repro_rmse": 1.1945,
+      "cert_b8_rmse": 1.1834,
+      "cert_b1_rmse": 1.2421,
+      "target_std": 1.6353297233581543,
+      "target_var": 2.6743032932281494,
+      "gain_vs_b1_pct": 3.8322196280492786,
+      "regime": "Mesopelagic transition"
+    },
+    {
+      "depth_m": 300.0,
+      "repro_rmse": 0.9627,
+      "cert_b8_rmse": 0.9845,
+      "cert_b1_rmse": 0.6337,
+      "target_std": 1.466044306755066,
+      "target_var": 2.1492860317230225,
+      "gain_vs_b1_pct": -51.917311030456034,
+      "regime": "Mesopelagic zone"
+    },
+    {
+      "depth_m": 500.0,
+      "repro_rmse": 0.6587,
+      "cert_b8_rmse": 0.687,
+      "cert_b1_rmse": 0.3411,
+      "target_std": 1.1878079175949097,
+      "target_var": 1.410887598991394,
+      "gain_vs_b1_pct": -93.11052477279388,
+      "regime": "Deep mesopelagic"
+    },
+    {
+      "depth_m": 700.0,
+      "repro_rmse": 0.6631,
+      "cert_b8_rmse": 0.6619,
+      "cert_b1_rmse": 0.3486,
+      "target_std": 1.1739665269851685,
+      "target_var": 1.378197431564331,
+      "gain_vs_b1_pct": -90.21801491681009,
+      "regime": "Deep ocean"
+    },
+    {
+      "depth_m": 1000.0,
+      "repro_rmse": 0.5953,
+      "cert_b8_rmse": 0.5959,
+      "cert_b1_rmse": 0.3709,
+      "target_std": 1.0151280164718628,
+      "target_var": 1.0304847955703735,
+      "gain_vs_b1_pct": -60.501482879482346,
+      "regime": "Abyssal stable ocean"
+    }
+  ]
+}
