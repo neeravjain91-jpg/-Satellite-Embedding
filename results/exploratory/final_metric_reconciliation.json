@@ -1,0 +1,1332 @@
+{
+  "title": "Authoritative Final Metric and Thermal Classification Reconciliation",
+  "timestamp": "2026-10-25T13:45:00Z",
+  "quantization_root_cause": {
+    "finding": "Discrepancy in severe outlier counts across B8 (+46), B9 (+313), B10 (+329), Hybrid D1 (+302) was caused by integer quantization artifact.",
+    "mechanism": "evaluate_regimes() rounded beyond_1_bin_pct to 2 decimal places (e.g. 0.1794% -> 0.18%, 0.0761% -> 0.08%, 0.0662% -> 0.07%). Reconstructing counts via int(round(pct / 100 * total_samples)) introduced rounding errors of hundreds of samples.",
+    "proof": {
+      "B8": {
+        "true_count": 14386,
+        "true_pct": 0.179427,
+        "rounded_pct": 0.18,
+        "reconstructed_count": 14432,
+        "error": 46
+      },
+      "B9": {
+        "true_count": 6101,
+        "true_pct": 0.076094,
+        "rounded_pct": 0.08,
+        "reconstructed_count": 6414,
+        "error": 313
+      },
+      "B10": {
+        "true_count": 6085,
+        "true_pct": 0.075894,
+        "rounded_pct": 0.08,
+        "reconstructed_count": 6414,
+        "error": 329
+      },
+      "Hybrid_D1": {
+        "true_count": 5310,
+        "true_pct": 0.066228,
+        "rounded_pct": 0.07,
+        "reconstructed_count": 5612,
+        "error": 302
+      },
+      "B11": {
+        "true_count": 6453,
+        "true_pct": 0.080484,
+        "rounded_pct": 0.08,
+        "reconstructed_count": 6414,
+        "error": -39
+      }
+    }
+  },
+  "models": {
+    "B8": {
+      "validation": {
+        "unweighted_rmse": 0.9812,
+        "classification": {
+          "confusion_matrix": [
+            [
+              643750,
+              100523,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              50430,
+              1061066,
+              112212,
+              443,
+              0,
+              0
+            ],
+            [
+              0,
+              43347,
+              755883,
+              124419,
+              486,
+              0
+            ],
+            [
+              0,
+              9,
+              96522,
+              743760,
+              105133,
+              1284
+            ],
+            [
+              0,
+              0,
+              340,
+              147248,
+              868524,
+              89582
+            ],
+            [
+              0,
+              0,
+              0,
+              8619,
+              347317,
+              1960447
+            ]
+          ],
+          "total_evaluated_samples": 7261344,
+          "correct_count": 6033430,
+          "accuracy_pct": 83.0897,
+          "within_1_bin_count": 7250163,
+          "within_1_bin_pct": 99.846,
+          "beyond_1_bin_count": 11181,
+          "beyond_1_bin_pct": 0.154,
+          "cohen_kappa": 0.791,
+          "macro_f1": 0.8228,
+          "weighted_f1": 0.8346,
+          "per_class": [
+            {
+              "regime": "Deep Water (<10\u00b0C)",
+              "support": 744273,
+              "true_positives": 643750,
+              "false_positives": 50430,
+              "false_negatives": 100523,
+              "precision": 0.9274,
+              "recall": 0.8649,
+              "f1": 0.8951
+            },
+            {
+              "regime": "Lower Thermocline (10\u201315\u00b0C)",
+              "support": 1224151,
+              "true_positives": 1061066,
+              "false_positives": 143879,
+              "false_negatives": 163085,
+              "precision": 0.8806,
+              "recall": 0.8668,
+              "f1": 0.8736
+            },
+            {
+              "regime": "Core Thermocline (15\u201320\u00b0C)",
+              "support": 924135,
+              "true_positives": 755883,
+              "false_positives": 209074,
+              "false_negatives": 168252,
+              "precision": 0.7833,
+              "recall": 0.8179,
+              "f1": 0.8003
+            },
+            {
+              "regime": "Upper Thermocline (20\u201325\u00b0C)",
+              "support": 946708,
+              "true_positives": 743760,
+              "false_positives": 280729,
+              "false_negatives": 202948,
+              "precision": 0.726,
+              "recall": 0.7856,
+              "f1": 0.7546
+            },
+            {
+              "regime": "Mixed Layer (25\u201328\u00b0C)",
+              "support": 1105694,
+              "true_positives": 868524,
+              "false_positives": 452936,
+              "false_negatives": 237170,
+              "precision": 0.6572,
+              "recall": 0.7855,
+              "f1": 0.7157
+            },
+            {
+              "regime": "Tropical Warm Pool (\u226528\u00b0C)",
+              "support": 2316383,
+              "true_positives": 1960447,
+              "false_positives": 90866,
+              "false_negatives": 355936,
+              "precision": 0.9557,
+              "recall": 0.8463,
+              "f1": 0.8977
+            }
+          ]
+        }
+      },
+      "test": {
+        "unweighted_rmse": 0.9796,
+        "classification": {
+          "confusion_matrix": [
+            [
+              690806,
+              106800,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              68920,
+              1182856,
+              124628,
+              164,
+              0,
+              0
+            ],
+            [
+              0,
+              53626,
+              763744,
+              161775,
+              1277,
+              0
+            ],
+            [
+              0,
+              0,
+              82396,
+              839780,
+              156416,
+              2048
+            ],
+            [
+              0,
+              0,
+              468,
+              176864,
+              1510260,
+              51316
+            ],
+            [
+              0,
+              0,
+              0,
+              10429,
+              473921,
+              1559240
+            ]
+          ],
+          "total_evaluated_samples": 8017734,
+          "correct_count": 6546686,
+          "accuracy_pct": 81.6526,
+          "within_1_bin_count": 8003348,
+          "within_1_bin_pct": 99.8206,
+          "beyond_1_bin_count": 14386,
+          "beyond_1_bin_pct": 0.1794,
+          "cohen_kappa": 0.7757,
+          "macro_f1": 0.8185,
+          "weighted_f1": 0.8192,
+          "per_class": [
+            {
+              "regime": "Deep Water (<10\u00b0C)",
+              "support": 797606,
+              "true_positives": 690806,
+              "false_positives": 68920,
+              "false_negatives": 106800,
+              "precision": 0.9093,
+              "recall": 0.8661,
+              "f1": 0.8872
+            },
+            {
+              "regime": "Lower Thermocline (10\u201315\u00b0C)",
+              "support": 1376568,
+              "true_positives": 1182856,
+              "false_positives": 160426,
+              "false_negatives": 193712,
+              "precision": 0.8806,
+              "recall": 0.8593,
+              "f1": 0.8698
+            },
+            {
+              "regime": "Core Thermocline (15\u201320\u00b0C)",
+              "support": 980422,
+              "true_positives": 763744,
+              "false_positives": 207492,
+              "false_negatives": 216678,
+              "precision": 0.7864,
+              "recall": 0.779,
+              "f1": 0.7827
+            },
+            {
+              "regime": "Upper Thermocline (20\u201325\u00b0C)",
+              "support": 1080640,
+              "true_positives": 839780,
+              "false_positives": 349232,
+              "false_negatives": 240860,
+              "precision": 0.7063,
+              "recall": 0.7771,
+              "f1": 0.74
+            },
+            {
+              "regime": "Mixed Layer (25\u201328\u00b0C)",
+              "support": 1738908,
+              "true_positives": 1510260,
+              "false_positives": 631614,
+              "false_negatives": 228648,
+              "precision": 0.7051,
+              "recall": 0.8685,
+              "f1": 0.7783
+            },
+            {
+              "regime": "Tropical Warm Pool (\u226528\u00b0C)",
+              "support": 2043590,
+              "true_positives": 1559240,
+              "false_positives": 53364,
+              "false_negatives": 484350,
+              "precision": 0.9669,
+              "recall": 0.763,
+              "f1": 0.8529
+            }
+          ]
+        }
+      }
+    },
+    "B9": {
+      "validation": {
+        "unweighted_rmse": 0.8858,
+        "classification": {
+          "confusion_matrix": [
+            [
+              693921,
+              50352,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              47752,
+              1110833,
+              65158,
+              408,
+              0,
+              0
+            ],
+            [
+              0,
+              42959,
+              762194,
+              118642,
+              340,
+              0
+            ],
+            [
+              0,
+              4,
+              81750,
+              790918,
+              72552,
+              1484
+            ],
+            [
+              0,
+              0,
+              98,
+              135362,
+              842319,
+              127915
+            ],
+            [
+              0,
+              0,
+              0,
+              4089,
+              303369,
+              2008925
+            ]
+          ],
+          "total_evaluated_samples": 7261344,
+          "correct_count": 6209110,
+          "accuracy_pct": 85.5091,
+          "within_1_bin_count": 7254921,
+          "within_1_bin_pct": 99.9115,
+          "beyond_1_bin_count": 6423,
+          "beyond_1_bin_pct": 0.0885,
+          "cohen_kappa": 0.8205,
+          "macro_f1": 0.8499,
+          "weighted_f1": 0.8572,
+          "per_class": [
+            {
+              "regime": "Deep Water (<10\u00b0C)",
+              "support": 744273,
+              "true_positives": 693921,
+              "false_positives": 47752,
+              "false_negatives": 50352,
+              "precision": 0.9356,
+              "recall": 0.9323,
+              "f1": 0.934
+            },
+            {
+              "regime": "Lower Thermocline (10\u201315\u00b0C)",
+              "support": 1224151,
+              "true_positives": 1110833,
+              "false_positives": 93315,
+              "false_negatives": 113318,
+              "precision": 0.9225,
+              "recall": 0.9074,
+              "f1": 0.9149
+            },
+            {
+              "regime": "Core Thermocline (15\u201320\u00b0C)",
+              "support": 924135,
+              "true_positives": 762194,
+              "false_positives": 147006,
+              "false_negatives": 161941,
+              "precision": 0.8383,
+              "recall": 0.8248,
+              "f1": 0.8315
+            },
+            {
+              "regime": "Upper Thermocline (20\u201325\u00b0C)",
+              "support": 946708,
+              "true_positives": 790918,
+              "false_positives": 258501,
+              "false_negatives": 155790,
+              "precision": 0.7537,
+              "recall": 0.8354,
+              "f1": 0.7925
+            },
+            {
+              "regime": "Mixed Layer (25\u201328\u00b0C)",
+              "support": 1105694,
+              "true_positives": 842319,
+              "false_positives": 376261,
+              "false_negatives": 263375,
+              "precision": 0.6912,
+              "recall": 0.7618,
+              "f1": 0.7248
+            },
+            {
+              "regime": "Tropical Warm Pool (\u226528\u00b0C)",
+              "support": 2316383,
+              "true_positives": 2008925,
+              "false_positives": 129399,
+              "false_negatives": 307458,
+              "precision": 0.9395,
+              "recall": 0.8673,
+              "f1": 0.9019
+            }
+          ]
+        }
+      },
+      "test": {
+        "unweighted_rmse": 0.8671,
+        "classification": {
+          "confusion_matrix": [
+            [
+              756799,
+              40807,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              90253,
+              1231456,
+              54543,
+              316,
+              0,
+              0
+            ],
+            [
+              0,
+              61148,
+              794509,
+              123792,
+              973,
+              0
+            ],
+            [
+              0,
+              0,
+              92095,
+              886773,
+              100788,
+              984
+            ],
+            [
+              0,
+              0,
+              34,
+              237097,
+              1404804,
+              96973
+            ],
+            [
+              0,
+              0,
+              0,
+              3794,
+              396133,
+              1643663
+            ]
+          ],
+          "total_evaluated_samples": 8017734,
+          "correct_count": 6718004,
+          "accuracy_pct": 83.7893,
+          "within_1_bin_count": 8011633,
+          "within_1_bin_pct": 99.9239,
+          "beyond_1_bin_count": 6101,
+          "beyond_1_bin_pct": 0.0761,
+          "cohen_kappa": 0.802,
+          "macro_f1": 0.8427,
+          "weighted_f1": 0.8399,
+          "per_class": [
+            {
+              "regime": "Deep Water (<10\u00b0C)",
+              "support": 797606,
+              "true_positives": 756799,
+              "false_positives": 90253,
+              "false_negatives": 40807,
+              "precision": 0.8935,
+              "recall": 0.9488,
+              "f1": 0.9203
+            },
+            {
+              "regime": "Lower Thermocline (10\u201315\u00b0C)",
+              "support": 1376568,
+              "true_positives": 1231456,
+              "false_positives": 101955,
+              "false_negatives": 145112,
+              "precision": 0.9235,
+              "recall": 0.8946,
+              "f1": 0.9088
+            },
+            {
+              "regime": "Core Thermocline (15\u201320\u00b0C)",
+              "support": 980422,
+              "true_positives": 794509,
+              "false_positives": 146672,
+              "false_negatives": 185913,
+              "precision": 0.8442,
+              "recall": 0.8104,
+              "f1": 0.8269
+            },
+            {
+              "regime": "Upper Thermocline (20\u201325\u00b0C)",
+              "support": 1080640,
+              "true_positives": 886773,
+              "false_positives": 364999,
+              "false_negatives": 193867,
+              "precision": 0.7084,
+              "recall": 0.8206,
+              "f1": 0.7604
+            },
+            {
+              "regime": "Mixed Layer (25\u201328\u00b0C)",
+              "support": 1738908,
+              "true_positives": 1404804,
+              "false_positives": 497894,
+              "false_negatives": 334104,
+              "precision": 0.7383,
+              "recall": 0.8079,
+              "f1": 0.7715
+            },
+            {
+              "regime": "Tropical Warm Pool (\u226528\u00b0C)",
+              "support": 2043590,
+              "true_positives": 1643663,
+              "false_positives": 97957,
+              "false_negatives": 399927,
+              "precision": 0.9438,
+              "recall": 0.8043,
+              "f1": 0.8685
+            }
+          ]
+        }
+      }
+    },
+    "B10": {
+      "validation": {
+        "unweighted_rmse": 0.8852,
+        "classification": {
+          "confusion_matrix": [
+            [
+              693776,
+              50497,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              47494,
+              1110260,
+              65993,
+              404,
+              0,
+              0
+            ],
+            [
+              0,
+              42329,
+              761392,
+              120074,
+              340,
+              0
+            ],
+            [
+              0,
+              3,
+              80307,
+              791556,
+              73362,
+              1480
+            ],
+            [
+              0,
+              0,
+              102,
+              133920,
+              844269,
+              127403
+            ],
+            [
+              0,
+              0,
+              0,
+              4040,
+              302978,
+              2009365
+            ]
+          ],
+          "total_evaluated_samples": 7261344,
+          "correct_count": 6210618,
+          "accuracy_pct": 85.5299,
+          "within_1_bin_count": 7254975,
+          "within_1_bin_pct": 99.9123,
+          "beyond_1_bin_count": 6369,
+          "beyond_1_bin_pct": 0.0877,
+          "cohen_kappa": 0.8208,
+          "macro_f1": 0.8501,
+          "weighted_f1": 0.8574,
+          "per_class": [
+            {
+              "regime": "Deep Water (<10\u00b0C)",
+              "support": 744273,
+              "true_positives": 693776,
+              "false_positives": 47494,
+              "false_negatives": 50497,
+              "precision": 0.9359,
+              "recall": 0.9322,
+              "f1": 0.934
+            },
+            {
+              "regime": "Lower Thermocline (10\u201315\u00b0C)",
+              "support": 1224151,
+              "true_positives": 1110260,
+              "false_positives": 92829,
+              "false_negatives": 113891,
+              "precision": 0.9228,
+              "recall": 0.907,
+              "f1": 0.9148
+            },
+            {
+              "regime": "Core Thermocline (15\u201320\u00b0C)",
+              "support": 924135,
+              "true_positives": 761392,
+              "false_positives": 146402,
+              "false_negatives": 162743,
+              "precision": 0.8387,
+              "recall": 0.8239,
+              "f1": 0.8312
+            },
+            {
+              "regime": "Upper Thermocline (20\u201325\u00b0C)",
+              "support": 946708,
+              "true_positives": 791556,
+              "false_positives": 258438,
+              "false_negatives": 155152,
+              "precision": 0.7539,
+              "recall": 0.8361,
+              "f1": 0.7929
+            },
+            {
+              "regime": "Mixed Layer (25\u201328\u00b0C)",
+              "support": 1105694,
+              "true_positives": 844269,
+              "false_positives": 376680,
+              "false_negatives": 261425,
+              "precision": 0.6915,
+              "recall": 0.7636,
+              "f1": 0.7257
+            },
+            {
+              "regime": "Tropical Warm Pool (\u226528\u00b0C)",
+              "support": 2316383,
+              "true_positives": 2009365,
+              "false_positives": 128883,
+              "false_negatives": 307018,
+              "precision": 0.9397,
+              "recall": 0.8675,
+              "f1": 0.9021
+            }
+          ]
+        }
+      },
+      "test": {
+        "unweighted_rmse": 0.8672,
+        "classification": {
+          "confusion_matrix": [
+            [
+              756231,
+              41375,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              89264,
+              1231530,
+              55457,
+              317,
+              0,
+              0
+            ],
+            [
+              0,
+              60723,
+              794154,
+              124593,
+              952,
+              0
+            ],
+            [
+              0,
+              0,
+              91213,
+              887650,
+              100802,
+              975
+            ],
+            [
+              0,
+              0,
+              33,
+              237735,
+              1404389,
+              96751
+            ],
+            [
+              0,
+              0,
+              0,
+              3808,
+              397755,
+              1642027
+            ]
+          ],
+          "total_evaluated_samples": 8017734,
+          "correct_count": 6715981,
+          "accuracy_pct": 83.7641,
+          "within_1_bin_count": 8011649,
+          "within_1_bin_pct": 99.9241,
+          "beyond_1_bin_count": 6085,
+          "beyond_1_bin_pct": 0.0759,
+          "cohen_kappa": 0.8017,
+          "macro_f1": 0.8426,
+          "weighted_f1": 0.8397,
+          "per_class": [
+            {
+              "regime": "Deep Water (<10\u00b0C)",
+              "support": 797606,
+              "true_positives": 756231,
+              "false_positives": 89264,
+              "false_negatives": 41375,
+              "precision": 0.8944,
+              "recall": 0.9481,
+              "f1": 0.9205
+            },
+            {
+              "regime": "Lower Thermocline (10\u201315\u00b0C)",
+              "support": 1376568,
+              "true_positives": 1231530,
+              "false_positives": 102098,
+              "false_negatives": 145038,
+              "precision": 0.9234,
+              "recall": 0.8946,
+              "f1": 0.9088
+            },
+            {
+              "regime": "Core Thermocline (15\u201320\u00b0C)",
+              "support": 980422,
+              "true_positives": 794154,
+              "false_positives": 146703,
+              "false_negatives": 186268,
+              "precision": 0.8441,
+              "recall": 0.81,
+              "f1": 0.8267
+            },
+            {
+              "regime": "Upper Thermocline (20\u201325\u00b0C)",
+              "support": 1080640,
+              "true_positives": 887650,
+              "false_positives": 366453,
+              "false_negatives": 192990,
+              "precision": 0.7078,
+              "recall": 0.8214,
+              "f1": 0.7604
+            },
+            {
+              "regime": "Mixed Layer (25\u201328\u00b0C)",
+              "support": 1738908,
+              "true_positives": 1404389,
+              "false_positives": 499509,
+              "false_negatives": 334519,
+              "precision": 0.7376,
+              "recall": 0.8076,
+              "f1": 0.771
+            },
+            {
+              "regime": "Tropical Warm Pool (\u226528\u00b0C)",
+              "support": 2043590,
+              "true_positives": 1642027,
+              "false_positives": 97726,
+              "false_negatives": 401563,
+              "precision": 0.9438,
+              "recall": 0.8035,
+              "f1": 0.868
+            }
+          ]
+        }
+      }
+    },
+    "Hybrid_D1": {
+      "validation": {
+        "unweighted_rmse": 0.8125,
+        "classification": {
+          "confusion_matrix": [
+            [
+              693776,
+              50497,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              47494,
+              1110260,
+              65993,
+              404,
+              0,
+              0
+            ],
+            [
+              0,
+              42329,
+              761341,
+              120130,
+              335,
+              0
+            ],
+            [
+              0,
+              3,
+              80235,
+              788023,
+              77145,
+              1302
+            ],
+            [
+              0,
+              0,
+              102,
+              120686,
+              877651,
+              107255
+            ],
+            [
+              0,
+              0,
+              0,
+              1926,
+              309839,
+              2004618
+            ]
+          ],
+          "total_evaluated_samples": 7261344,
+          "correct_count": 6235669,
+          "accuracy_pct": 85.8749,
+          "within_1_bin_count": 7257272,
+          "within_1_bin_pct": 99.9439,
+          "beyond_1_bin_count": 4072,
+          "beyond_1_bin_pct": 0.0561,
+          "cohen_kappa": 0.8251,
+          "macro_f1": 0.8537,
+          "weighted_f1": 0.8611,
+          "per_class": [
+            {
+              "regime": "Deep Water (<10\u00b0C)",
+              "support": 744273,
+              "true_positives": 693776,
+              "false_positives": 47494,
+              "false_negatives": 50497,
+              "precision": 0.9359,
+              "recall": 0.9322,
+              "f1": 0.934
+            },
+            {
+              "regime": "Lower Thermocline (10\u201315\u00b0C)",
+              "support": 1224151,
+              "true_positives": 1110260,
+              "false_positives": 92829,
+              "false_negatives": 113891,
+              "precision": 0.9228,
+              "recall": 0.907,
+              "f1": 0.9148
+            },
+            {
+              "regime": "Core Thermocline (15\u201320\u00b0C)",
+              "support": 924135,
+              "true_positives": 761341,
+              "false_positives": 146330,
+              "false_negatives": 162794,
+              "precision": 0.8388,
+              "recall": 0.8238,
+              "f1": 0.8312
+            },
+            {
+              "regime": "Upper Thermocline (20\u201325\u00b0C)",
+              "support": 946708,
+              "true_positives": 788023,
+              "false_positives": 243146,
+              "false_negatives": 158685,
+              "precision": 0.7642,
+              "recall": 0.8324,
+              "f1": 0.7968
+            },
+            {
+              "regime": "Mixed Layer (25\u201328\u00b0C)",
+              "support": 1105694,
+              "true_positives": 877651,
+              "false_positives": 387319,
+              "false_negatives": 228043,
+              "precision": 0.6938,
+              "recall": 0.7938,
+              "f1": 0.7404
+            },
+            {
+              "regime": "Tropical Warm Pool (\u226528\u00b0C)",
+              "support": 2316383,
+              "true_positives": 2004618,
+              "false_positives": 108557,
+              "false_negatives": 311765,
+              "precision": 0.9486,
+              "recall": 0.8654,
+              "f1": 0.9051
+            }
+          ]
+        }
+      },
+      "test": {
+        "unweighted_rmse": 0.7927,
+        "classification": {
+          "confusion_matrix": [
+            [
+              756231,
+              41375,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              89264,
+              1231530,
+              55457,
+              317,
+              0,
+              0
+            ],
+            [
+              0,
+              60723,
+              793898,
+              124852,
+              949,
+              0
+            ],
+            [
+              0,
+              0,
+              90974,
+              887427,
+              101177,
+              1062
+            ],
+            [
+              0,
+              0,
+              33,
+              187516,
+              1500639,
+              50720
+            ],
+            [
+              0,
+              0,
+              0,
+              2949,
+              464610,
+              1576031
+            ]
+          ],
+          "total_evaluated_samples": 8017734,
+          "correct_count": 6745756,
+          "accuracy_pct": 84.1354,
+          "within_1_bin_count": 8012424,
+          "within_1_bin_pct": 99.9338,
+          "beyond_1_bin_count": 5310,
+          "beyond_1_bin_pct": 0.0662,
+          "cohen_kappa": 0.8062,
+          "macro_f1": 0.8467,
+          "weighted_f1": 0.8433,
+          "per_class": [
+            {
+              "regime": "Deep Water (<10\u00b0C)",
+              "support": 797606,
+              "true_positives": 756231,
+              "false_positives": 89264,
+              "false_negatives": 41375,
+              "precision": 0.8944,
+              "recall": 0.9481,
+              "f1": 0.9205
+            },
+            {
+              "regime": "Lower Thermocline (10\u201315\u00b0C)",
+              "support": 1376568,
+              "true_positives": 1231530,
+              "false_positives": 102098,
+              "false_negatives": 145038,
+              "precision": 0.9234,
+              "recall": 0.8946,
+              "f1": 0.9088
+            },
+            {
+              "regime": "Core Thermocline (15\u201320\u00b0C)",
+              "support": 980422,
+              "true_positives": 793898,
+              "false_positives": 146464,
+              "false_negatives": 186524,
+              "precision": 0.8442,
+              "recall": 0.8098,
+              "f1": 0.8266
+            },
+            {
+              "regime": "Upper Thermocline (20\u201325\u00b0C)",
+              "support": 1080640,
+              "true_positives": 887427,
+              "false_positives": 315634,
+              "false_negatives": 193213,
+              "precision": 0.7376,
+              "recall": 0.8212,
+              "f1": 0.7772
+            },
+            {
+              "regime": "Mixed Layer (25\u201328\u00b0C)",
+              "support": 1738908,
+              "true_positives": 1500639,
+              "false_positives": 566736,
+              "false_negatives": 238269,
+              "precision": 0.7259,
+              "recall": 0.863,
+              "f1": 0.7885
+            },
+            {
+              "regime": "Tropical Warm Pool (\u226528\u00b0C)",
+              "support": 2043590,
+              "true_positives": 1576031,
+              "false_positives": 51782,
+              "false_negatives": 467559,
+              "precision": 0.9682,
+              "recall": 0.7712,
+              "f1": 0.8585
+            }
+          ]
+        }
+      }
+    },
+    "B11": {
+      "validation": {
+        "unweighted_rmse": 0.8507,
+        "classification": {
+          "confusion_matrix": [
+            [
+              670561,
+              73712,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              34946,
+              1121320,
+              67301,
+              584,
+              0,
+              0
+            ],
+            [
+              0,
+              50114,
+              752889,
+              120566,
+              565,
+              1
+            ],
+            [
+              0,
+              8,
+              93068,
+              770526,
+              81452,
+              1654
+            ],
+            [
+              0,
+              0,
+              161,
+              129856,
+              824688,
+              150989
+            ],
+            [
+              0,
+              0,
+              0,
+              2342,
+              324743,
+              1989298
+            ]
+          ],
+          "total_evaluated_samples": 7261344,
+          "correct_count": 6129282,
+          "accuracy_pct": 84.4097,
+          "within_1_bin_count": 7256029,
+          "within_1_bin_pct": 99.9268,
+          "beyond_1_bin_count": 5315,
+          "beyond_1_bin_pct": 0.0732,
+          "cohen_kappa": 0.8068,
+          "macro_f1": 0.8388,
+          "weighted_f1": 0.8463,
+          "per_class": [
+            {
+              "regime": "Deep Water (<10\u00b0C)",
+              "support": 744273,
+              "true_positives": 670561,
+              "false_positives": 34946,
+              "false_negatives": 73712,
+              "precision": 0.9505,
+              "recall": 0.901,
+              "f1": 0.9251
+            },
+            {
+              "regime": "Lower Thermocline (10\u201315\u00b0C)",
+              "support": 1224151,
+              "true_positives": 1121320,
+              "false_positives": 123834,
+              "false_negatives": 102831,
+              "precision": 0.9005,
+              "recall": 0.916,
+              "f1": 0.9082
+            },
+            {
+              "regime": "Core Thermocline (15\u201320\u00b0C)",
+              "support": 924135,
+              "true_positives": 752889,
+              "false_positives": 160530,
+              "false_negatives": 171246,
+              "precision": 0.8243,
+              "recall": 0.8147,
+              "f1": 0.8194
+            },
+            {
+              "regime": "Upper Thermocline (20\u201325\u00b0C)",
+              "support": 946708,
+              "true_positives": 770526,
+              "false_positives": 253348,
+              "false_negatives": 176182,
+              "precision": 0.7526,
+              "recall": 0.8139,
+              "f1": 0.782
+            },
+            {
+              "regime": "Mixed Layer (25\u201328\u00b0C)",
+              "support": 1105694,
+              "true_positives": 824688,
+              "false_positives": 406760,
+              "false_negatives": 281006,
+              "precision": 0.6697,
+              "recall": 0.7459,
+              "f1": 0.7057
+            },
+            {
+              "regime": "Tropical Warm Pool (\u226528\u00b0C)",
+              "support": 2316383,
+              "true_positives": 1989298,
+              "false_positives": 152644,
+              "false_negatives": 327085,
+              "precision": 0.9287,
+              "recall": 0.8588,
+              "f1": 0.8924
+            }
+          ]
+        }
+      },
+      "test": {
+        "unweighted_rmse": 0.8015,
+        "classification": {
+          "confusion_matrix": [
+            [
+              738475,
+              59131,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              54693,
+              1249717,
+              72154,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              50025,
+              804180,
+              125588,
+              629,
+              0
+            ],
+            [
+              0,
+              0,
+              102496,
+              891571,
+              85972,
+              601
+            ],
+            [
+              0,
+              0,
+              12,
+              227370,
+              1437111,
+              74415
+            ],
+            [
+              0,
+              0,
+              0,
+              5207,
+              419417,
+              1618966
+            ]
+          ],
+          "total_evaluated_samples": 8017734,
+          "correct_count": 6740020,
+          "accuracy_pct": 84.0639,
+          "within_1_bin_count": 8011281,
+          "within_1_bin_pct": 99.9195,
+          "beyond_1_bin_count": 6453,
+          "beyond_1_bin_pct": 0.0805,
+          "cohen_kappa": 0.8054,
+          "macro_f1": 0.8459,
+          "weighted_f1": 0.8429,
+          "per_class": [
+            {
+              "regime": "Deep Water (<10\u00b0C)",
+              "support": 797606,
+              "true_positives": 738475,
+              "false_positives": 54693,
+              "false_negatives": 59131,
+              "precision": 0.931,
+              "recall": 0.9259,
+              "f1": 0.9284
+            },
+            {
+              "regime": "Lower Thermocline (10\u201315\u00b0C)",
+              "support": 1376568,
+              "true_positives": 1249717,
+              "false_positives": 109156,
+              "false_negatives": 126851,
+              "precision": 0.9197,
+              "recall": 0.9078,
+              "f1": 0.9137
+            },
+            {
+              "regime": "Core Thermocline (15\u201320\u00b0C)",
+              "support": 980422,
+              "true_positives": 804180,
+              "false_positives": 174662,
+              "false_negatives": 176242,
+              "precision": 0.8216,
+              "recall": 0.8202,
+              "f1": 0.8209
+            },
+            {
+              "regime": "Upper Thermocline (20\u201325\u00b0C)",
+              "support": 1080640,
+              "true_positives": 891571,
+              "false_positives": 358169,
+              "false_negatives": 189069,
+              "precision": 0.7134,
+              "recall": 0.825,
+              "f1": 0.7652
+            },
+            {
+              "regime": "Mixed Layer (25\u201328\u00b0C)",
+              "support": 1738908,
+              "true_positives": 1437111,
+              "false_positives": 506018,
+              "false_negatives": 301797,
+              "precision": 0.7396,
+              "recall": 0.8264,
+              "f1": 0.7806
+            },
+            {
+              "regime": "Tropical Warm Pool (\u226528\u00b0C)",
+              "support": 2043590,
+              "true_positives": 1618966,
+              "false_positives": 75016,
+              "false_negatives": 424624,
+              "precision": 0.9557,
+              "recall": 0.7922,
+              "f1": 0.8663
+            }
+          ]
+        }
+      }
+    }
+  },
+  "hybrid_d1_reproduction": {
+    "max_absolute_difference": 1.9073486328125e-06,
+    "is_exact_match": true,
+    "reproduced_test_rmse": 0.7927
+  }
+}
