@@ -1,0 +1,30 @@
+{
+  "artifact_file": "b9_train_climatology.npz",
+  "sha256": "8233d6821a92898f4c9d28981b0738e61715852957eb81825db4595d680268f2",
+  "definition": "Training-only spatial-depth mean profile T_clim(lat, lon, depth) across Days 0..252",
+  "train_days_range": [
+    0,
+    252
+  ],
+  "n_train_samples": 2871550,
+  "global_depth_clim": [
+    28.662195205688477,
+    28.581140518188477,
+    28.55826759338379,
+    28.433774948120117,
+    28.166385650634766,
+    27.278736114501953,
+    25.69380760192871,
+    23.554311752319336,
+    21.108779907226562,
+    18.84396743774414,
+    15.867849349975586,
+    13.223950386047363,
+    11.309648513793945,
+    9.866474151611328,
+    7.80183219909668
+  ],
+  "n_valid_spatial_columns": 11350,
+  "created_at": "2026-10-25T06:49:02Z",
+  "provenance": "Fitted strictly on permissible train split targets. Zero validation or test targets."
+}

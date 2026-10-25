@@ -1322,8 +1322,14 @@ BASELINE_REGISTRY = {
     "B7_temporal_model": B7_TemporalModel,
     "B8": B8_EmbeddingModel,
     "B8_embedding": B8_EmbeddingModel,
-    "B8_spatiotemporal_embedding": B8_EmbeddingModel
+    "B8_spatiotemporal_embedding": B8_EmbeddingModel,
+    "B9": lambda **kw: _get_b9_model(**kw),
+    "B9_residual": lambda **kw: _get_b9_model(**kw)
 }
+
+def _get_b9_model(**kwargs):
+    from models.b9_residual import B9_ResidualEmbeddingModel
+    return B9_ResidualEmbeddingModel(**kwargs)
 
 def get_baseline_model(model_id_or_name, **kwargs):
     """Instantiates a baseline model by ID or standard identifier."""
