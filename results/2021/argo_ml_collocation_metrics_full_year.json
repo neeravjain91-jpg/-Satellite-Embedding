@@ -1,0 +1,69 @@
+{
+  "total_points": 2827,
+  "unique_profiles": 88,
+  "glorys": {
+    "overall_rmse": 0.7269,
+    "overall_mae": 0.4814,
+    "overall_bias": 0.0858,
+    "surface_0_30m_rmse": 0.7224,
+    "surface_0_30m_bias": 0.0641,
+    "thermocline_50_200m_rmse": 0.9163,
+    "thermocline_50_200m_bias": 0.2318,
+    "deep_300_1000m_rmse": 0.4886,
+    "deep_300_1000m_bias": -0.0456,
+    "arabian_sea_rmse": 0.7295,
+    "bay_of_bengal_rmse": 0.6528
+  },
+  "b8": {
+    "overall_rmse": 1.1667,
+    "overall_mae": 0.8283,
+    "overall_bias": -0.0531,
+    "surface_0_30m_rmse": 1.0061,
+    "surface_0_30m_bias": -0.203,
+    "thermocline_50_200m_rmse": 1.4338,
+    "thermocline_50_200m_bias": 0.0027,
+    "deep_300_1000m_rmse": 0.8925,
+    "deep_300_1000m_bias": -0.0685,
+    "arabian_sea_rmse": 1.1916,
+    "bay_of_bengal_rmse": 0.7039
+  },
+  "b10": {
+    "overall_rmse": 1.8867,
+    "overall_mae": 1.4048,
+    "overall_bias": -0.546,
+    "surface_0_30m_rmse": 1.3152,
+    "surface_0_30m_bias": 0.3444,
+    "thermocline_50_200m_rmse": 2.0679,
+    "thermocline_50_200m_bias": -0.2445,
+    "deep_300_1000m_rmse": 1.827,
+    "deep_300_1000m_bias": -1.0468,
+    "arabian_sea_rmse": 1.9121,
+    "bay_of_bengal_rmse": 1.2044
+  },
+  "hybrid": {
+    "overall_rmse": 1.8516,
+    "overall_mae": 1.3646,
+    "overall_bias": -0.5993,
+    "surface_0_30m_rmse": 0.9962,
+    "surface_0_30m_bias": -0.0565,
+    "thermocline_50_200m_rmse": 2.0406,
+    "thermocline_50_200m_bias": -0.2635,
+    "deep_300_1000m_rmse": 1.827,
+    "deep_300_1000m_bias": -1.0468,
+    "arabian_sea_rmse": 1.8759,
+    "bay_of_bengal_rmse": 1.1778
+  },
+  "b11": {
+    "overall_rmse": 1.8806,
+    "overall_mae": 1.3786,
+    "overall_bias": -0.6131,
+    "surface_0_30m_rmse": 1.0639,
+    "surface_0_30m_bias": -0.0591,
+    "thermocline_50_200m_rmse": 2.0961,
+    "thermocline_50_200m_bias": -0.3296,
+    "deep_300_1000m_rmse": 1.8233,
+    "deep_300_1000m_bias": -1.0143,
+    "arabian_sea_rmse": 1.9082,
+    "bay_of_bengal_rmse": 1.1795
+  }
+}

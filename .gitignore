@@ -22,6 +22,7 @@ data/interim/*
 data/processed/*.zarr/
 data/processed/*.nc
 results/2019/predictions/
+results/2021/predictions/
 
 # Logs
 logs/*.log

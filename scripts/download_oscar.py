@@ -267,6 +267,35 @@ def download_and_subset_oscar(granule_info, bbox=(5.0, 30.0, 45.0, 105.0), outpu
     staging_dir = os.path.join(output_dir, f"_staging_{t_start}")
     os.makedirs(staging_dir, exist_ok=True)
 
+    # Direct streaming optimization via PO.DAAC protected cloud archive
+    date_compact = t_start.replace("-", "")
+    direct_url = f"https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/OSCAR_L4_OC_FINAL_V2.0/oscar_currents_final_{date_compact}.nc"
+    tmp_direct = os.path.join(output_dir, f"_dl_{date_compact}.nc")
+    try:
+        with requests.Session() as s:
+            with s.get(direct_url, stream=True, timeout=(15, 60)) as r:
+                if r.status_code == 200:
+                    with open(tmp_direct, "wb") as f_out:
+                        for chunk in r.iter_content(chunk_size=512 * 1024):
+                            if chunk:
+                                f_out.write(chunk)
+                    with xr.open_dataset(tmp_direct) as ds:
+                        sub = subset_oscar_dataset(ds, bbox=bbox)
+                        sub.to_netcdf(out_file)
+                    if os.path.exists(tmp_direct):
+                        try: os.remove(tmp_direct)
+                        except Exception: pass
+                    if os.path.exists(out_file) and os.path.getsize(out_file) > 100000:
+                        manifest_mgr.update_status(chunk_key, "COMPLETE", output_file=out_file)
+                        print(f"[COMPLETE] OSCAR granule {t_start} saved via direct stream to {out_file}")
+                        if os.path.exists(staging_dir):
+                            shutil.rmtree(staging_dir, ignore_errors=True)
+                        return out_file
+    except Exception as e:
+        if os.path.exists(tmp_direct):
+            try: os.remove(tmp_direct)
+            except Exception: pass
+
     cmd = build_podaac_downloader_cmd(
         collection=COLLECTION_SHORTNAME,
         output_dir=staging_dir,
@@ -373,71 +402,19 @@ def download_oscar_period(start_date, end_date, bbox=(5.0, 30.0, 45.0, 105.0), o
             continue
 
         print(f"[OSCAR BATCH] Downloading {len(missing_dates)} missing granules for {m_start_str} to {m_end_str}...")
-        staging_dir = os.path.join(output_dir, f"_staging_{m_start_str}_{m_end_str}")
-        os.makedirs(staging_dir, exist_ok=True)
+        import concurrent.futures
+        def _fetch_oscar(d_str):
+            return download_and_subset_oscar(d_str, bbox=bbox, output_dir=output_dir, manifest_mgr=manifest_mgr)
 
-        cmd = build_podaac_downloader_cmd(
-            collection=COLLECTION_SHORTNAME,
-            output_dir=staging_dir,
-            start_date=m_start_str,
-            end_date=m_end_str
-        )
-
-        try:
-            print(f"[PO.DAAC BATCH] Executing: {' '.join(cmd)}")
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
-            combined_output = (proc.stdout or "") + " " + (proc.stderr or "")
-
-            if proc.returncode != 0:
-                if "netrc" in combined_output.lower() or "401" in combined_output:
-                    raise PermissionError(f"PO.DAAC downloader authentication error:\n{combined_output.strip()}")
-                print(f"[WARN] Batch download returned non-zero code {proc.returncode}. Output: {combined_output.strip()[:300]}")
-
-            downloaded_nc = [
-                f for f in glob.glob(os.path.join(staging_dir, "**", "*.nc"), recursive=True)
-                if not f.endswith(".tmp.nc")
-            ]
-
-            for raw_file in downloaded_nc:
-                bname = os.path.basename(raw_file)
-                # Format: oscar_currents_final_YYYYMMDD.nc
-                date_part = bname.replace("oscar_currents_final_", "").replace(".nc", "").strip()
-                if len(date_part) == 8 and date_part.isdigit():
-                    f_date = f"{date_part[:4]}-{date_part[4:6]}-{date_part[6:8]}"
-                else:
-                    continue
-
-                out_f = os.path.join(output_dir, f"oscar_{f_date}.nc")
-                chk_key = manifest_mgr.get_chunk_key("OSCAR", "u_v", f_date, f_date)
-
-                if f_date in missing_dates:
-                    try:
-                        with xr.open_dataset(raw_file) as ds:
-                            sub = subset_oscar_dataset(ds, bbox=bbox)
-                            sub.to_netcdf(out_f)
-
-                        if os.path.exists(out_f) and os.path.getsize(out_f) > 0:
-                            manifest_mgr.update_status(chk_key, "COMPLETE", output_file=out_f)
-                            print(f"[COMPLETE] OSCAR granule {f_date} saved to {out_f}")
-                            results.append(out_f)
-                            missing_dates.remove(f_date)
-                    except Exception as e:
-                        print(f"[ERROR] Failed to subset {raw_file}: {e}")
-
-            shutil.rmtree(staging_dir, ignore_errors=True)
-
-            # Fallback for any dates still missing
-            for d in list(missing_dates):
-                f = download_and_subset_oscar(d, bbox=bbox, output_dir=output_dir, manifest_mgr=manifest_mgr)
-                results.append(f)
-
-        except Exception as e:
-            if os.path.exists(staging_dir):
-                shutil.rmtree(staging_dir, ignore_errors=True)
-            print(f"[ERROR] Batch download failed for {m_start_str} to {m_end_str}: {e}. Retrying daily fallback...")
-            for d in missing_dates:
-                f = download_and_subset_oscar(d, bbox=bbox, output_dir=output_dir, manifest_mgr=manifest_mgr)
-                results.append(f)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+            fut_map = {executor.submit(_fetch_oscar, d): d for d in missing_dates}
+            for fut in concurrent.futures.as_completed(fut_map):
+                d_val = fut_map[fut]
+                try:
+                    res_path = fut.result()
+                    results.append(res_path)
+                except Exception as e:
+                    print(f"[ERROR] OSCAR failed for {d_val}: {e}")
 
         curr = m_end + pd.Timedelta(days=1)
 

@@ -1,6 +1,11 @@
 # LEAKAGE-SAFE OUT-OF-YEAR GENERALIZATION REPORT
 ## Rigorous Empirical Evaluation of Subsurface Ocean Temperature Reconstruction Models on Independent Year 2019 Observations
 
+> [!NOTE] Post-Hoc Methodological Audit & Correction (Dated 2026-10-26)
+> A formal post-hoc audit of sample duration vs calendar matching, empirical bootstrap exceedance reporting ($p < 0.001$), direct ML model vs in-situ ARGO sensor matchups ($N=2,915$), and precise scientific conclusions is documented in:
+> [`reports/exploratory/GENERALIZATION_2019_METHODS_CORRECTION.md`](file:///C:/Users/ASUS/Downloads/code/reports/exploratory/GENERALIZATION_2019_METHODS_CORRECTION.md).
+> All measured numerical results below remain strictly preserved from the frozen 2019 evaluation artifacts.
+
 - **Target Domain**: North Indian Ocean ($5.00^\circ\text{N}–30.00^\circ\text{N}, 45.00^\circ\text{E}–105.00^\circ\text{E}$, regular $0.25^\circ \times 0.25^\circ$ grid, 15 canonical depths: $0\text{--}1000\text{ m}$)
 - **Evaluation Period (Evaluation A)**: 1 January 2019 to 9 September 2019 (252 consecutive calendar days, strictly calendar-matched to 2020 Days 0–252)
 - **Evaluated Domain Samples**: 2,860,433 valid oceanic columns ($38,121,578$ depth-valid measurement points)

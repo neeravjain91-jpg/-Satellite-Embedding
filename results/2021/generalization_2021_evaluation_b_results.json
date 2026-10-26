@@ -1,0 +1,907 @@
+{
+  "metadata": {
+    "evaluation_period": "Evaluation_B",
+    "start_date": "2021-01-01",
+    "end_date": "2021-12-31",
+    "days_count": 365,
+    "total_column_samples": 4142750,
+    "evaluated_at": "2026-10-26T15:22:38Z",
+    "frozen_artifacts_verified": {
+      "b8_checkpoint_sha256": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+      "b10_checkpoint_sha256": "70c5d0caf5fd4826d61f2f33c033e33ca478c82045d17444575c0d5cdd5eb576",
+      "b11_checkpoint_sha256": "4108ec6b7e60ef8ded946044c600ad2a7d83f0eed6094a77add25f3418cc81a3",
+      "hybrid_d1_locked_config_sha256": "46842dd37c4aa4c8e5c7e0af491e642bcaa76a27a11acb84d7d82b28321c0c63",
+      "climatology_prior_sha256": "8233d6821a92898f4c9d28981b0738e61715852957eb81825db4595d680268f2",
+      "scaler_stats_sha256": "b8e8d63e1891a5d05c98e0540d5fd57a134d8dcfacf468896e28d401336a1199"
+    }
+  },
+  "model_metrics": {
+    "B1_Climatology": {
+      "overall_unweighted_rmse": 1.6509,
+      "overall_unweighted_mae": 1.2818,
+      "overall_unweighted_bias": -0.0153,
+      "pooled_rmse": 1.6984,
+      "pooled_mae": 1.2842,
+      "pooled_bias": -0.0085,
+      "surface_rmse_0_30m": 1.6591,
+      "thermocline_rmse_50_200m": 2.0546,
+      "deep_rmse_300_1000m": 1.2962,
+      "deep_inversion_pct": 0.0091,
+      "interface_continuity": {
+        "step_bias": 0.0,
+        "step_rmse": 0.0,
+        "interface_inversion_pct": 0.02
+      },
+      "regional_rmse": {
+        "arabian_sea": 1.7411,
+        "bay_of_bengal": 1.5038
+      },
+      "depth_wise_rmse": [
+        1.7063,
+        1.6826,
+        1.6451,
+        1.5984,
+        1.585,
+        1.7399,
+        2.0887,
+        2.2242,
+        2.1599,
+        2.0446,
+        1.7356,
+        1.4237,
+        1.1304,
+        1.0783,
+        0.92
+      ],
+      "depth_wise_mae": [
+        1.2225,
+        1.2056,
+        1.1905,
+        1.1844,
+        1.2097,
+        1.4014,
+        1.7134,
+        1.7577,
+        1.7169,
+        1.6378,
+        1.3739,
+        1.1018,
+        0.8941,
+        0.8682,
+        0.7497
+      ],
+      "depth_wise_bias": [
+        0.2096,
+        0.1961,
+        0.1799,
+        0.1318,
+        0.0586,
+        -0.1484,
+        -0.324,
+        -0.3222,
+        -0.202,
+        -0.112,
+        -0.045,
+        -0.0065,
+        0.0306,
+        0.0391,
+        0.0846
+      ],
+      "thermal_regimes": {
+        "confusion_matrix": [
+          [
+            5026687,
+            534037,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1327207,
+            6210998,
+            1150985,
+            4452,
+            5,
+            17
+          ],
+          [
+            391,
+            576451,
+            4403095,
+            1102102,
+            36887,
+            19671
+          ],
+          [
+            0,
+            779,
+            1190846,
+            4887372,
+            1637126,
+            744101
+          ],
+          [
+            0,
+            0,
+            12660,
+            1234709,
+            3901141,
+            5071852
+          ],
+          [
+            0,
+            0,
+            24,
+            93265,
+            2605586,
+            13444024
+          ]
+        ],
+        "exact_accuracy_pct": 68.59,
+        "within_1_bin_pct": 98.35,
+        "severe_outliers_count": 912252,
+        "severe_outliers_pct": 1.6521,
+        "cohen_kappa": 0.6094,
+        "macro_f1": 0.6841,
+        "per_regime_breakdown": {
+          "Deep Water (<10\u00b0C)": {
+            "sample_count": 5560724,
+            "accuracy_pct": 90.4,
+            "rmse": 0.9813,
+            "bias": 0.4369
+          },
+          "Lower Thermocline (10\u201315\u00b0C)": {
+            "sample_count": 8693664,
+            "accuracy_pct": 71.44,
+            "rmse": 1.2212,
+            "bias": 0.1695
+          },
+          "Core Thermocline (15\u201320\u00b0C)": {
+            "sample_count": 6138597,
+            "accuracy_pct": 71.73,
+            "rmse": 2.1228,
+            "bias": 0.3493
+          },
+          "Upper Thermocline (20\u201325\u00b0C)": {
+            "sample_count": 8460224,
+            "accuracy_pct": 57.77,
+            "rmse": 2.441,
+            "bias": 0.3906
+          },
+          "Mixed Layer (25\u201328\u00b0C)": {
+            "sample_count": 10220362,
+            "accuracy_pct": 38.17,
+            "rmse": 1.7867,
+            "bias": 0.3969
+          },
+          "Tropical Warm Pool (\u226528\u00b0C)": {
+            "sample_count": 16142899,
+            "accuracy_pct": 83.28,
+            "rmse": 1.3691,
+            "bias": -0.8596
+          }
+        }
+      },
+      "model_name": "B1 2020 Spatial-Depth Climatology Prior"
+    },
+    "B8": {
+      "overall_unweighted_rmse": 0.8873,
+      "overall_unweighted_mae": 0.6617,
+      "overall_unweighted_bias": -0.1359,
+      "pooled_rmse": 0.9521,
+      "pooled_mae": 0.653,
+      "pooled_bias": -0.1417,
+      "surface_rmse_0_30m": 0.5445,
+      "thermocline_rmse_50_200m": 1.3624,
+      "deep_rmse_300_1000m": 0.7441,
+      "deep_inversion_pct": 0.0791,
+      "interface_continuity": {
+        "step_bias": 0.1107,
+        "step_rmse": 0.797,
+        "interface_inversion_pct": 13.81
+      },
+      "regional_rmse": {
+        "arabian_sea": 1.0199,
+        "bay_of_bengal": 0.8193
+      },
+      "depth_wise_rmse": [
+        0.5148,
+        0.5097,
+        0.5176,
+        0.6291,
+        0.7935,
+        1.0772,
+        1.4696,
+        1.5711,
+        1.3966,
+        1.2561,
+        1.0431,
+        0.814,
+        0.6266,
+        0.5729,
+        0.5183
+      ],
+      "depth_wise_mae": [
+        0.368,
+        0.36,
+        0.3662,
+        0.432,
+        0.5592,
+        0.7899,
+        1.1213,
+        1.2124,
+        1.0779,
+        0.971,
+        0.7973,
+        0.5894,
+        0.4516,
+        0.4285,
+        0.4003
+      ],
+      "depth_wise_bias": [
+        -0.1294,
+        -0.1279,
+        -0.1602,
+        -0.199,
+        -0.2275,
+        -0.331,
+        -0.4591,
+        -0.4427,
+        -0.2542,
+        -0.0853,
+        0.0288,
+        0.0691,
+        0.0745,
+        0.072,
+        0.1338
+      ],
+      "thermal_regimes": {
+        "confusion_matrix": [
+          [
+            4957559,
+            603165,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            378753,
+            7769719,
+            545101,
+            91,
+            0,
+            0
+          ],
+          [
+            0,
+            495226,
+            5020848,
+            621481,
+            1042,
+            0
+          ],
+          [
+            0,
+            2572,
+            872639,
+            6821773,
+            756533,
+            6707
+          ],
+          [
+            0,
+            20,
+            6056,
+            1443869,
+            8112243,
+            658174
+          ],
+          [
+            0,
+            0,
+            0,
+            43904,
+            2343796,
+            13755199
+          ]
+        ],
+        "exact_accuracy_pct": 84.1,
+        "within_1_bin_pct": 99.89,
+        "severe_outliers_count": 60392,
+        "severe_outliers_pct": 0.1094,
+        "cohen_kappa": 0.8045,
+        "macro_f1": 0.839,
+        "per_regime_breakdown": {
+          "Deep Water (<10\u00b0C)": {
+            "sample_count": 5560724,
+            "accuracy_pct": 89.15,
+            "rmse": 0.489,
+            "bias": 0.1929
+          },
+          "Lower Thermocline (10\u201315\u00b0C)": {
+            "sample_count": 8693664,
+            "accuracy_pct": 89.37,
+            "rmse": 0.7424,
+            "bias": 0.1474
+          },
+          "Core Thermocline (15\u201320\u00b0C)": {
+            "sample_count": 6138597,
+            "accuracy_pct": 81.79,
+            "rmse": 1.1862,
+            "bias": 0.0696
+          },
+          "Upper Thermocline (20\u201325\u00b0C)": {
+            "sample_count": 8460224,
+            "accuracy_pct": 80.63,
+            "rmse": 1.3583,
+            "bias": -0.2292
+          },
+          "Mixed Layer (25\u201328\u00b0C)": {
+            "sample_count": 10220362,
+            "accuracy_pct": 79.37,
+            "rmse": 1.0675,
+            "bias": -0.4043
+          },
+          "Tropical Warm Pool (\u226528\u00b0C)": {
+            "sample_count": 16142899,
+            "accuracy_pct": 85.21,
+            "rmse": 0.7055,
+            "bias": -0.2808
+          }
+        }
+      },
+      "model_name": "B8 Certified Spatiotemporal Embedding",
+      "prediction_sha256": "04ee9ee6a88d036b85ce19de924ec2a12493f110fe53dfbb5cd662a9614e6932"
+    },
+    "B10": {
+      "overall_unweighted_rmse": 1.307,
+      "overall_unweighted_mae": 1.0236,
+      "overall_unweighted_bias": -0.149,
+      "pooled_rmse": 1.3424,
+      "pooled_mae": 1.0107,
+      "pooled_bias": -0.1453,
+      "surface_rmse_0_30m": 0.8872,
+      "thermocline_rmse_50_200m": 1.708,
+      "deep_rmse_300_1000m": 1.3001,
+      "deep_inversion_pct": 0.0153,
+      "interface_continuity": {
+        "step_bias": 0.0806,
+        "step_rmse": 0.7149,
+        "interface_inversion_pct": 11.09
+      },
+      "regional_rmse": {
+        "arabian_sea": 1.3923,
+        "bay_of_bengal": 1.2135
+      },
+      "depth_wise_rmse": [
+        0.8555,
+        0.8559,
+        0.8545,
+        0.979,
+        1.1916,
+        1.5324,
+        1.7612,
+        1.7262,
+        1.7196,
+        1.7989,
+        1.6965,
+        1.4476,
+        1.1443,
+        1.0983,
+        0.9439
+      ],
+      "depth_wise_mae": [
+        0.6438,
+        0.6435,
+        0.6474,
+        0.7266,
+        0.9103,
+        1.2243,
+        1.4103,
+        1.3413,
+        1.3541,
+        1.4369,
+        1.3361,
+        1.1155,
+        0.9007,
+        0.8884,
+        0.7746
+      ],
+      "depth_wise_bias": [
+        0.1004,
+        0.0773,
+        0.0044,
+        -0.0559,
+        -0.2109,
+        -0.3471,
+        -0.4987,
+        -0.5192,
+        -0.362,
+        -0.2657,
+        -0.1514,
+        -0.0865,
+        -0.0232,
+        0.0084,
+        0.0951
+      ],
+      "thermal_regimes": {
+        "confusion_matrix": [
+          [
+            4864870,
+            695854,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1226784,
+            6522048,
+            944548,
+            284,
+            0,
+            0
+          ],
+          [
+            382,
+            799484,
+            4582840,
+            751730,
+            4158,
+            3
+          ],
+          [
+            0,
+            6485,
+            1282060,
+            5533893,
+            1590605,
+            47181
+          ],
+          [
+            0,
+            14,
+            10421,
+            1376161,
+            7676867,
+            1156899
+          ],
+          [
+            0,
+            0,
+            17,
+            67690,
+            4111036,
+            11964156
+          ]
+        ],
+        "exact_accuracy_pct": 74.52,
+        "within_1_bin_pct": 99.75,
+        "severe_outliers_count": 136635,
+        "severe_outliers_pct": 0.2475,
+        "cohen_kappa": 0.6878,
+        "macro_f1": 0.7455,
+        "per_regime_breakdown": {
+          "Deep Water (<10\u00b0C)": {
+            "sample_count": 5560724,
+            "accuracy_pct": 87.49,
+            "rmse": 0.994,
+            "bias": 0.4359
+          },
+          "Lower Thermocline (10\u201315\u00b0C)": {
+            "sample_count": 8693664,
+            "accuracy_pct": 75.02,
+            "rmse": 1.1858,
+            "bias": 0.0555
+          },
+          "Core Thermocline (15\u201320\u00b0C)": {
+            "sample_count": 6138597,
+            "accuracy_pct": 74.66,
+            "rmse": 1.744,
+            "bias": -0.1764
+          },
+          "Upper Thermocline (20\u201325\u00b0C)": {
+            "sample_count": 8460224,
+            "accuracy_pct": 65.41,
+            "rmse": 1.8485,
+            "bias": -0.1039
+          },
+          "Mixed Layer (25\u201328\u00b0C)": {
+            "sample_count": 10220362,
+            "accuracy_pct": 75.11,
+            "rmse": 1.3242,
+            "bias": -0.145
+          },
+          "Tropical Warm Pool (\u226528\u00b0C)": {
+            "sample_count": 16142899,
+            "accuracy_pct": 74.11,
+            "rmse": 1.0041,
+            "bias": -0.4637
+          }
+        }
+      },
+      "model_name": "B10 Depth-Aware Monotonic Residual Model",
+      "prediction_sha256": "68a45a4e9d2597ab5c64d4244bee13d0375b448e7967e06ce494d431f44140f8"
+    },
+    "Hybrid_D1": {
+      "overall_unweighted_rmse": 1.1794,
+      "overall_unweighted_mae": 0.9187,
+      "overall_unweighted_bias": -0.1969,
+      "pooled_rmse": 1.253,
+      "pooled_mae": 0.8956,
+      "pooled_bias": -0.1989,
+      "surface_rmse_0_30m": 0.537,
+      "thermocline_rmse_50_200m": 1.6767,
+      "deep_rmse_300_1000m": 1.3001,
+      "deep_inversion_pct": 0.0153,
+      "interface_continuity": {
+        "step_bias": 0.0908,
+        "step_rmse": 0.7517,
+        "interface_inversion_pct": 11.63
+      },
+      "regional_rmse": {
+        "arabian_sea": 1.3084,
+        "bay_of_bengal": 1.1583
+      },
+      "depth_wise_rmse": [
+        0.5148,
+        0.5097,
+        0.5176,
+        0.6021,
+        0.8526,
+        1.3579,
+        1.7612,
+        1.7262,
+        1.7196,
+        1.7989,
+        1.6965,
+        1.4476,
+        1.1443,
+        1.0983,
+        0.9439
+      ],
+      "depth_wise_mae": [
+        0.368,
+        0.36,
+        0.3662,
+        0.4162,
+        0.6316,
+        1.0801,
+        1.4103,
+        1.3413,
+        1.3541,
+        1.4369,
+        1.3361,
+        1.1155,
+        0.9007,
+        0.8884,
+        0.7746
+      ],
+      "depth_wise_bias": [
+        -0.1294,
+        -0.1279,
+        -0.1602,
+        -0.1704,
+        -0.2192,
+        -0.3439,
+        -0.4987,
+        -0.5192,
+        -0.362,
+        -0.2657,
+        -0.1514,
+        -0.0865,
+        -0.0232,
+        0.0084,
+        0.0951
+      ],
+      "thermal_regimes": {
+        "confusion_matrix": [
+          [
+            4864870,
+            695854,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1226784,
+            6522053,
+            944560,
+            267,
+            0,
+            0
+          ],
+          [
+            382,
+            799518,
+            4595486,
+            741631,
+            1580,
+            0
+          ],
+          [
+            0,
+            6485,
+            1283758,
+            5914302,
+            1243998,
+            11681
+          ],
+          [
+            0,
+            14,
+            10443,
+            1483891,
+            8215488,
+            510526
+          ],
+          [
+            0,
+            0,
+            17,
+            63167,
+            3097691,
+            12982024
+          ]
+        ],
+        "exact_accuracy_pct": 78.05,
+        "within_1_bin_pct": 99.83,
+        "severe_outliers_count": 94036,
+        "severe_outliers_pct": 0.1703,
+        "cohen_kappa": 0.7309,
+        "macro_f1": 0.7718,
+        "per_regime_breakdown": {
+          "Deep Water (<10\u00b0C)": {
+            "sample_count": 5560724,
+            "accuracy_pct": 87.49,
+            "rmse": 0.994,
+            "bias": 0.4359
+          },
+          "Lower Thermocline (10\u201315\u00b0C)": {
+            "sample_count": 8693664,
+            "accuracy_pct": 75.02,
+            "rmse": 1.1858,
+            "bias": 0.0554
+          },
+          "Core Thermocline (15\u201320\u00b0C)": {
+            "sample_count": 6138597,
+            "accuracy_pct": 74.86,
+            "rmse": 1.7318,
+            "bias": -0.1853
+          },
+          "Upper Thermocline (20\u201325\u00b0C)": {
+            "sample_count": 8460224,
+            "accuracy_pct": 69.91,
+            "rmse": 1.7329,
+            "bias": -0.2376
+          },
+          "Mixed Layer (25\u201328\u00b0C)": {
+            "sample_count": 10220362,
+            "accuracy_pct": 80.38,
+            "rmse": 1.1984,
+            "bias": -0.4377
+          },
+          "Tropical Warm Pool (\u226528\u00b0C)": {
+            "sample_count": 16142899,
+            "accuracy_pct": 80.42,
+            "rmse": 0.8055,
+            "bias": -0.3882
+          }
+        }
+      },
+      "model_name": "Hybrid D1 Depth-Blended Ensemble",
+      "prediction_sha256": "38e7c389d2b832625ba52d43b3f41d44bf36518fb7b71ffd79e1c87dc2728a87"
+    },
+    "B11": {
+      "overall_unweighted_rmse": 1.1806,
+      "overall_unweighted_mae": 0.9155,
+      "overall_unweighted_bias": -0.1726,
+      "pooled_rmse": 1.2604,
+      "pooled_mae": 0.8913,
+      "pooled_bias": -0.1709,
+      "surface_rmse_0_30m": 0.5101,
+      "thermocline_rmse_50_200m": 1.703,
+      "deep_rmse_300_1000m": 1.3013,
+      "deep_inversion_pct": 0.0191,
+      "interface_continuity": {
+        "step_bias": -0.006,
+        "step_rmse": 1.134,
+        "interface_inversion_pct": 20.69
+      },
+      "regional_rmse": {
+        "arabian_sea": 1.3214,
+        "bay_of_bengal": 1.1539
+      },
+      "depth_wise_rmse": [
+        0.4693,
+        0.47,
+        0.4749,
+        0.6139,
+        0.8296,
+        1.5073,
+        1.7632,
+        1.7316,
+        1.7187,
+        1.7907,
+        1.6926,
+        1.4463,
+        1.159,
+        1.1027,
+        0.9385
+      ],
+      "depth_wise_mae": [
+        0.3283,
+        0.3266,
+        0.3283,
+        0.4107,
+        0.5594,
+        1.2101,
+        1.413,
+        1.3485,
+        1.3593,
+        1.4317,
+        1.3293,
+        1.1096,
+        0.9206,
+        0.8902,
+        0.7667
+      ],
+      "depth_wise_bias": [
+        -0.019,
+        -0.011,
+        -0.0242,
+        -0.0898,
+        -0.1455,
+        -0.3623,
+        -0.539,
+        -0.5769,
+        -0.4544,
+        -0.3279,
+        -0.158,
+        -0.0937,
+        0.0539,
+        0.0314,
+        0.1277
+      ],
+      "thermal_regimes": {
+        "confusion_matrix": [
+          [
+            4928475,
+            632249,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1251155,
+            6489621,
+            952393,
+            495,
+            0,
+            0
+          ],
+          [
+            382,
+            790677,
+            4633137,
+            712197,
+            2204,
+            0
+          ],
+          [
+            0,
+            4137,
+            1353457,
+            5943516,
+            1146728,
+            12386
+          ],
+          [
+            0,
+            2,
+            8985,
+            1568608,
+            7895439,
+            747328
+          ],
+          [
+            0,
+            0,
+            20,
+            71303,
+            2729224,
+            13342352
+          ]
+        ],
+        "exact_accuracy_pct": 78.3,
+        "within_1_bin_pct": 99.82,
+        "severe_outliers_count": 99914,
+        "severe_outliers_pct": 0.1809,
+        "cohen_kappa": 0.7337,
+        "macro_f1": 0.7731,
+        "per_regime_breakdown": {
+          "Deep Water (<10\u00b0C)": {
+            "sample_count": 5560724,
+            "accuracy_pct": 88.63,
+            "rmse": 1.0079,
+            "bias": 0.4734
+          },
+          "Lower Thermocline (10\u201315\u00b0C)": {
+            "sample_count": 8693664,
+            "accuracy_pct": 74.65,
+            "rmse": 1.174,
+            "bias": 0.0874
+          },
+          "Core Thermocline (15\u201320\u00b0C)": {
+            "sample_count": 6138597,
+            "accuracy_pct": 75.48,
+            "rmse": 1.7101,
+            "bias": -0.2207
+          },
+          "Upper Thermocline (20\u201325\u00b0C)": {
+            "sample_count": 8460224,
+            "accuracy_pct": 70.25,
+            "rmse": 1.7537,
+            "bias": -0.3279
+          },
+          "Mixed Layer (25\u201328\u00b0C)": {
+            "sample_count": 10220362,
+            "accuracy_pct": 77.25,
+            "rmse": 1.2161,
+            "bias": -0.4181
+          },
+          "Tropical Warm Pool (\u226528\u00b0C)": {
+            "sample_count": 16142899,
+            "accuracy_pct": 82.65,
+            "rmse": 0.8256,
+            "bias": -0.2741
+          }
+        }
+      },
+      "model_name": "B11 Unified Dual-Branch Model",
+      "prediction_sha256": "3469fdb0ea0f46bcfcc45b02e382e113e55fc2da5b00be225e3a70a5a13cb76c"
+    }
+  },
+  "paired_bootstrap_vs_b8": {
+    "B10": {
+      "n_bootstraps": 1000,
+      "block_size_days": 7,
+      "mean_difference_rmse": 0.4196,
+      "ci_95_lower": 0.3993,
+      "ci_95_upper": 0.4413,
+      "p_value_raw": 0.0,
+      "p_value_display": "< 0.001",
+      "empirical_exceedances": 0,
+      "is_statistically_significant": true,
+      "candidate_name": "B10 Depth-Aware Residual"
+    },
+    "Hybrid_D1": {
+      "n_bootstraps": 1000,
+      "block_size_days": 7,
+      "mean_difference_rmse": 0.2919,
+      "ci_95_lower": 0.2781,
+      "ci_95_upper": 0.3068,
+      "p_value_raw": 0.0,
+      "p_value_display": "< 0.001",
+      "empirical_exceedances": 0,
+      "is_statistically_significant": true,
+      "candidate_name": "Hybrid D1 Depth Blended"
+    },
+    "B11": {
+      "n_bootstraps": 1000,
+      "block_size_days": 7,
+      "mean_difference_rmse": 0.293,
+      "ci_95_lower": 0.2815,
+      "ci_95_upper": 0.3051,
+      "p_value_raw": 0.0,
+      "p_value_display": "< 0.001",
+      "empirical_exceedances": 0,
+      "is_statistically_significant": true,
+      "candidate_name": "B11 Unified Dual-Branch"
+    }
+  }
+}

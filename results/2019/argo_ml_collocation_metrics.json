@@ -1,0 +1,128 @@
+{
+  "matched_points_count": 2915,
+  "unique_profiles_count": 119,
+  "overall_vs_argo": {
+    "GLORYS Reference": {
+      "rmse_degC": 0.6801,
+      "mae_degC": 0.4354,
+      "bias_degC": 0.0441,
+      "corr_r": 0.9952
+    },
+    "Certified B8": {
+      "rmse_degC": 1.1763,
+      "mae_degC": 0.8091,
+      "bias_degC": 0.0533,
+      "corr_r": 0.9854
+    },
+    "B10 Residual": {
+      "rmse_degC": 1.4329,
+      "mae_degC": 1.0451,
+      "bias_degC": -0.3246,
+      "corr_r": 0.9801
+    },
+    "Hybrid D1": {
+      "rmse_degC": 1.4128,
+      "mae_degC": 1.0159,
+      "bias_degC": -0.3569,
+      "corr_r": 0.9807
+    },
+    "B11 Dual-Branch": {
+      "rmse_degC": 1.4154,
+      "mae_degC": 1.0123,
+      "bias_degC": -0.3632,
+      "corr_r": 0.9806
+    }
+  },
+  "strata_breakdown_vs_argo": {
+    "Surface (0-30m)": {
+      "count": 376,
+      "models": {
+        "GLORYS Reference": {
+          "rmse_degC": 0.4296,
+          "mae_degC": 0.2791,
+          "bias_degC": 0.0147
+        },
+        "Certified B8": {
+          "rmse_degC": 0.7268,
+          "mae_degC": 0.4749,
+          "bias_degC": -0.2355
+        },
+        "B10 Residual": {
+          "rmse_degC": 0.9063,
+          "mae_degC": 0.6323,
+          "bias_degC": 0.0342
+        },
+        "Hybrid D1": {
+          "rmse_degC": 0.6974,
+          "mae_degC": 0.439,
+          "bias_degC": -0.1883
+        },
+        "B11 Dual-Branch": {
+          "rmse_degC": 0.6452,
+          "mae_degC": 0.3802,
+          "bias_degC": -0.0692
+        }
+      }
+    },
+    "Thermocline (50-200m)": {
+      "count": 1262,
+      "models": {
+        "GLORYS Reference": {
+          "rmse_degC": 0.9096,
+          "mae_degC": 0.666,
+          "bias_degC": 0.1824
+        },
+        "Certified B8": {
+          "rmse_degC": 1.4481,
+          "mae_degC": 1.1043,
+          "bias_degC": 0.1457
+        },
+        "B10 Residual": {
+          "rmse_degC": 1.539,
+          "mae_degC": 1.2107,
+          "bias_degC": -0.0864
+        },
+        "Hybrid D1": {
+          "rmse_degC": 1.5283,
+          "mae_degC": 1.2008,
+          "bias_degC": -0.0948
+        },
+        "B11 Dual-Branch": {
+          "rmse_degC": 1.5674,
+          "mae_degC": 1.2364,
+          "bias_degC": -0.1845
+        }
+      }
+    },
+    "Deep (300-1000m)": {
+      "count": 1277,
+      "models": {
+        "GLORYS Reference": {
+          "rmse_degC": 0.4286,
+          "mae_degC": 0.2535,
+          "bias_degC": -0.0839
+        },
+        "Certified B8": {
+          "rmse_degC": 0.9645,
+          "mae_degC": 0.6158,
+          "bias_degC": 0.047
+        },
+        "B10 Residual": {
+          "rmse_degC": 1.4507,
+          "mae_degC": 1.003,
+          "bias_degC": -0.6656
+        },
+        "Hybrid D1": {
+          "rmse_degC": 1.4507,
+          "mae_degC": 1.003,
+          "bias_degC": -0.6656
+        },
+        "B11 Dual-Branch": {
+          "rmse_degC": 1.4221,
+          "mae_degC": 0.977,
+          "bias_degC": -0.6264
+        }
+      }
+    }
+  }
+}
