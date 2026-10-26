@@ -39,7 +39,9 @@ def download_and_process_ccmp_day(date_str, bbox=(5.0, 30.0, 45.0, 105.0), outpu
     year_str = f"Y{dt.year}"
     month_str = f"M{dt.month:02d}"
     day_file = f"CCMP_Wind_Analysis_{dt.strftime('%Y%m%d')}_V03.1_L4.nc"
-    url = f"{REMSS_BASE_URL}/{year_str}/{month_str}/{day_file}"
+    podaac_url = f"https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/CCMP_WINDS_10M6HR_L4_V3.1/{day_file}"
+    remss_url = f"{REMSS_BASE_URL}/{year_str}/{month_str}/{day_file}"
+    url = podaac_url
     
     chunk_key = manifest_mgr.get_chunk_key("CCMP", "uwnd_vwnd", date_str, date_str)
     out_file = os.path.join(output_dir, f"ccmp_daily_{date_str}.nc")
@@ -64,13 +66,25 @@ def download_and_process_ccmp_day(date_str, bbox=(5.0, 30.0, 45.0, 105.0), outpu
     print(f"[DOWNLOADING] Fetching real CCMP observation for {date_str} from {url}...")
     
     def _fetch():
-        with requests.get(url, stream=True, timeout=(15, 120)) as r:
+        # Try NASA Earthdata PO.DAAC protected cloud archive first
+        try:
+            with requests.Session() as s:
+                with s.get(podaac_url, stream=True, timeout=(15, 60)) as r:
+                    if r.status_code == 200:
+                        with open(tmp_raw, 'wb') as f_out:
+                            for chunk in r.iter_content(chunk_size=512*1024):
+                                if chunk:
+                                    f_out.write(chunk)
+                        return
+        except Exception:
+            pass
+        # Fallback to RemSS HTTP server
+        with requests.get(remss_url, stream=True, timeout=(15, 60)) as r:
             r.raise_for_status()
-            with open(tmp_raw, "wb") as f:
+            with open(tmp_raw, 'wb') as f_out:
                 for chunk in r.iter_content(chunk_size=512*1024):
                     if chunk:
-                        f.write(chunk)
-
+                        f_out.write(chunk)
     try:
         retry_with_backoff(_fetch, max_retries=5, initial_delay=3.0, backoff_factor=1.5)
         

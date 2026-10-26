@@ -281,16 +281,16 @@ def check_pilot_completeness(start_date="2020-01-01", end_date="2020-01-07",
     pilot_certifiable = len(missing_or_failed) == 0
     return pilot_certifiable, source_status, missing_or_failed
 
-def run_download_pipeline(mode="pilot", exit_on_failure=True):
+def run_download_pipeline(mode="pilot", start_date=None, end_date=None, exit_on_failure=True):
     config = load_config()
     print("=" * 70)
     print(f"STARTING DATA ACQUISITION PIPELINE [MODE: {mode.upper()}]")
     print("=" * 70)
 
     # 1. Pilot-First Gate Enforcement
-    if mode == "full-year" and not is_pilot_acceptance_certified():
+    if (mode == "full-year" or mode.startswith("year")) and not is_pilot_acceptance_certified():
         raise PermissionError(
-            "[PILOT ACCEPTANCE GATE] Full-year 2020 acquisition is strictly locked until the 7-day authentic pilot has been downloaded, harmonized, and certified through all 3 QA gates.\n"
+            "[PILOT ACCEPTANCE GATE] Full-year acquisition is strictly locked until the 7-day authentic pilot has been downloaded, harmonized, and certified through all 3 QA gates.\n"
             "Run 'python scripts/download_all.py --pilot' and 'python scripts/harmonize_and_validate.py' first."
         )
 
@@ -302,7 +302,9 @@ def run_download_pipeline(mode="pilot", exit_on_failure=True):
     print(f"[PASS] Pre-flight disk check: {free_gb:.2f} GB available (minimum required: {config['size_control']['min_free_disk_gb']} GB)")
 
     # 4. Determine date bounds
-    if mode == "pilot":
+    if start_date is not None and end_date is not None:
+        pass
+    elif mode == "pilot":
         start_date = config["scientific_problem"]["temporal"]["pilot_start"]
         end_date = config["scientific_problem"]["temporal"]["pilot_end"]
     elif mode == "full-year":
@@ -428,7 +430,22 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Acquisition pipeline runner")
     parser.add_argument("--pilot", action="store_true", help="Run 7-day pilot")
     parser.add_argument("--full-year", action="store_true", help="Run full 1-year acquisition")
+    parser.add_argument("--year", type=int, default=None, help="Calendar year to acquire (e.g. 2019, 2020)")
+    parser.add_argument("--start-date", type=str, default=None, help="Custom start date (YYYY-MM-DD)")
+    parser.add_argument("--end-date", type=str, default=None, help="Custom end date (YYYY-MM-DD)")
     args = parser.parse_args()
     
-    mode = "full-year" if args.full_year else "pilot"
-    run_download_pipeline(mode, exit_on_failure=True)
+    start_date = args.start_date
+    end_date = args.end_date
+    if args.year is not None:
+        mode = f"year-{args.year}"
+        if start_date is None:
+            start_date = f"{args.year}-01-01"
+        if end_date is None:
+            end_date = f"{args.year}-12-31"
+    elif args.full_year:
+        mode = "full-year"
+    else:
+        mode = "pilot"
+        
+    run_download_pipeline(mode=mode, start_date=start_date, end_date=end_date, exit_on_failure=True)

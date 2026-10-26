@@ -21,6 +21,7 @@ data/raw/argo/*.csv
 data/interim/*
 data/processed/*.zarr/
 data/processed/*.nc
+results/2019/predictions/
 
 # Logs
 logs/*.log

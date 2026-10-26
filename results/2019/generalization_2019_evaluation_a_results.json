@@ -1,0 +1,731 @@
+{
+  "metadata": {
+    "evaluation_period": "Evaluation_A",
+    "start_date": "2019-01-01",
+    "end_date": "2019-09-09",
+    "days_count": 252,
+    "total_column_samples": 2860433,
+    "evaluated_at": "2026-10-26T11:53:02Z",
+    "frozen_artifacts_verified": {
+      "b8_checkpoint_sha256": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+      "b10_checkpoint_sha256": "70c5d0caf5fd4826d61f2f33c033e33ca478c82045d17444575c0d5cdd5eb576",
+      "b11_checkpoint_sha256": "4108ec6b7e60ef8ded946044c600ad2a7d83f0eed6094a77add25f3418cc81a3",
+      "hybrid_d1_locked_config_sha256": "46842dd37c4aa4c8e5c7e0af491e642bcaa76a27a11acb84d7d82b28321c0c63",
+      "climatology_prior_sha256": "8233d6821a92898f4c9d28981b0738e61715852957eb81825db4595d680268f2",
+      "scaler_stats_sha256": "b8e8d63e1891a5d05c98e0540d5fd57a134d8dcfacf468896e28d401336a1199"
+    }
+  },
+  "model_metrics": {
+    "B1_Climatology": {
+      "overall_unweighted_rmse": 1.6778,
+      "overall_unweighted_mae": 1.3014,
+      "overall_unweighted_bias": 0.137,
+      "pooled_rmse": 1.7311,
+      "pooled_mae": 1.3098,
+      "pooled_bias": 0.1347,
+      "surface_rmse_0_30m": 1.7962,
+      "thermocline_rmse_50_200m": 1.9546,
+      "deep_rmse_300_1000m": 1.1145,
+      "depth_rmses": [
+        1.8695,
+        1.8473,
+        1.8068,
+        1.7531,
+        1.7045,
+        1.6865,
+        1.8863,
+        2.1527,
+        2.2299,
+        2.0924,
+        1.6797,
+        1.3078,
+        1.1249,
+        1.0941,
+        0.9313
+      ],
+      "depth_maes": [
+        1.3898,
+        1.373,
+        1.354,
+        1.3358,
+        1.3214,
+        1.3129,
+        1.461,
+        1.6625,
+        1.7497,
+        1.6681,
+        1.3524,
+        1.0355,
+        0.8799,
+        0.8807,
+        0.745
+      ],
+      "depth_biases": [
+        0.1233,
+        0.1206,
+        0.117,
+        0.0922,
+        0.0465,
+        -0.0374,
+        -0.0002,
+        0.1905,
+        0.3585,
+        0.3789,
+        0.2796,
+        0.1346,
+        0.0795,
+        0.0992,
+        0.0727
+      ],
+      "upper_inversion_pct": 1.0917,
+      "deep_inversion_pct": 0.0091,
+      "interface_continuity": {
+        "step_bias": 0.0,
+        "step_rmse": 0.0,
+        "interface_inversion_pct": 0.0194
+      },
+      "thermal_regimes": {
+        "confusion_matrix": [
+          [
+            3547296,
+            468275,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            839599,
+            4297110,
+            987097,
+            13471,
+            208,
+            3
+          ],
+          [
+            173,
+            289943,
+            3089502,
+            1008970,
+            31491,
+            24974
+          ],
+          [
+            0,
+            44,
+            578565,
+            3369210,
+            1114742,
+            555503
+          ],
+          [
+            0,
+            0,
+            10364,
+            638559,
+            2951893,
+            3433795
+          ],
+          [
+            0,
+            0,
+            0,
+            24910,
+            1549742,
+            9297083
+          ]
+        ],
+        "total_valid_samples": 38122522,
+        "exact_accuracy_pct": 69.65,
+        "within_1_bin_pct": 98.27,
+        "within_1_count": 37461381,
+        "severe_outliers_pct": 1.7343,
+        "severe_outliers_count": 661141,
+        "cohen_kappa": 0.6233,
+        "macro_f1": 0.6927,
+        "weighted_f1": 0.6898
+      },
+      "regional_rmse": {
+        "arabian_sea": 1.6322,
+        "bay_of_bengal": 1.5778
+      },
+      "model_name": "B1 2020 Spatial-Depth Climatology Prior"
+    },
+    "B8": {
+      "overall_unweighted_rmse": 0.8484,
+      "overall_unweighted_mae": 0.6367,
+      "overall_unweighted_bias": -0.0272,
+      "pooled_rmse": 0.9022,
+      "pooled_mae": 0.6287,
+      "pooled_bias": -0.0391,
+      "surface_rmse_0_30m": 0.5785,
+      "thermocline_rmse_50_200m": 1.2242,
+      "deep_rmse_300_1000m": 0.6221,
+      "depth_rmses": [
+        0.4886,
+        0.4805,
+        0.4948,
+        0.6238,
+        0.8049,
+        1.0741,
+        1.3132,
+        1.3954,
+        1.3396,
+        1.2274,
+        0.9957,
+        0.7736,
+        0.6007,
+        0.5928,
+        0.5211
+      ],
+      "depth_maes": [
+        0.3488,
+        0.3389,
+        0.3482,
+        0.4264,
+        0.579,
+        0.8194,
+        1.0237,
+        1.093,
+        1.0356,
+        0.9544,
+        0.7644,
+        0.5676,
+        0.4332,
+        0.4372,
+        0.3814
+      ],
+      "depth_biases": [
+        -0.1107,
+        -0.1004,
+        -0.1296,
+        -0.1784,
+        -0.2547,
+        -0.4344,
+        -0.5133,
+        -0.2979,
+        0.0376,
+        0.2687,
+        0.394,
+        0.3225,
+        0.2092,
+        0.2115,
+        0.1674
+      ],
+      "upper_inversion_pct": 16.3658,
+      "deep_inversion_pct": 0.0746,
+      "interface_continuity": {
+        "step_bias": -0.0965,
+        "step_rmse": 0.8331,
+        "interface_inversion_pct": 9.6068
+      },
+      "thermal_regimes": {
+        "confusion_matrix": [
+          [
+            3500861,
+            514710,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            165419,
+            5388985,
+            581940,
+            1144,
+            0,
+            0
+          ],
+          [
+            0,
+            160099,
+            3690170,
+            594268,
+            515,
+            1
+          ],
+          [
+            0,
+            47,
+            417585,
+            4835991,
+            358023,
+            6418
+          ],
+          [
+            0,
+            0,
+            384,
+            1080830,
+            5550095,
+            403302
+          ],
+          [
+            0,
+            0,
+            1,
+            19242,
+            1300437,
+            9552055
+          ]
+        ],
+        "total_valid_samples": 38122522,
+        "exact_accuracy_pct": 85.3,
+        "within_1_bin_pct": 99.93,
+        "within_1_count": 38094770,
+        "severe_outliers_pct": 0.0728,
+        "severe_outliers_count": 27752,
+        "cohen_kappa": 0.8197,
+        "macro_f1": 0.8492,
+        "weighted_f1": 0.855
+      },
+      "regional_rmse": {
+        "arabian_sea": 0.9066,
+        "bay_of_bengal": 0.6953
+      },
+      "model_name": "B8 Certified Spatiotemporal Embedding",
+      "prediction_sha256": "ce9ad57da7184971d204b43624c3af77746647ee49fd820ad454da9e568abb95"
+    },
+    "B10": {
+      "overall_unweighted_rmse": 1.284,
+      "overall_unweighted_mae": 1.0056,
+      "overall_unweighted_bias": -0.0212,
+      "pooled_rmse": 1.3147,
+      "pooled_mae": 0.9936,
+      "pooled_bias": -0.0198,
+      "surface_rmse_0_30m": 0.966,
+      "thermocline_rmse_50_200m": 1.6565,
+      "deep_rmse_300_1000m": 1.1226,
+      "depth_rmses": [
+        0.8402,
+        0.8516,
+        0.8694,
+        1.0318,
+        1.2369,
+        1.5328,
+        1.6383,
+        1.682,
+        1.7655,
+        1.7604,
+        1.5603,
+        1.3005,
+        1.1302,
+        1.1067,
+        0.9531
+      ],
+      "depth_maes": [
+        0.6401,
+        0.6451,
+        0.6499,
+        0.7389,
+        0.9138,
+        1.2118,
+        1.3054,
+        1.3196,
+        1.4117,
+        1.4251,
+        1.2612,
+        1.0213,
+        0.8831,
+        0.8914,
+        0.7656
+      ],
+      "depth_biases": [
+        0.1365,
+        0.1165,
+        0.0838,
+        0.0475,
+        -0.0985,
+        -0.2895,
+        -0.3996,
+        -0.2647,
+        -0.0331,
+        0.0604,
+        0.1039,
+        0.0451,
+        0.0321,
+        0.0651,
+        0.0763
+      ],
+      "upper_inversion_pct": 16.4389,
+      "deep_inversion_pct": 0.019,
+      "interface_continuity": {
+        "step_bias": -0.1125,
+        "step_rmse": 0.8101,
+        "interface_inversion_pct": 12.4291
+      },
+      "thermal_regimes": {
+        "confusion_matrix": [
+          [
+            3472165,
+            543406,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            788258,
+            4471394,
+            877275,
+            561,
+            0,
+            0
+          ],
+          [
+            173,
+            397670,
+            3396967,
+            645352,
+            4803,
+            88
+          ],
+          [
+            0,
+            429,
+            711741,
+            3832501,
+            1041591,
+            31802
+          ],
+          [
+            0,
+            0,
+            1892,
+            946370,
+            5287827,
+            798522
+          ],
+          [
+            0,
+            0,
+            1,
+            31775,
+            2055104,
+            8784855
+          ]
+        ],
+        "total_valid_samples": 38122522,
+        "exact_accuracy_pct": 76.72,
+        "within_1_bin_pct": 99.81,
+        "within_1_count": 38050998,
+        "severe_outliers_pct": 0.1876,
+        "severe_outliers_count": 71524,
+        "cohen_kappa": 0.7148,
+        "macro_f1": 0.7615,
+        "weighted_f1": 0.7701
+      },
+      "regional_rmse": {
+        "arabian_sea": 1.2705,
+        "bay_of_bengal": 1.2133
+      },
+      "model_name": "B10 Depth-Aware Monotonic Residual Model",
+      "prediction_sha256": "b33c115faea5815546d4e51bf8c8d4a9662b239b38e1021a2e6f3cd1f2cd17f8"
+    },
+    "Hybrid_D1": {
+      "overall_unweighted_rmse": 1.1453,
+      "overall_unweighted_mae": 0.8942,
+      "overall_unweighted_bias": -0.0856,
+      "pooled_rmse": 1.2146,
+      "pooled_mae": 0.8713,
+      "pooled_bias": -0.0912,
+      "surface_rmse_0_30m": 0.5876,
+      "thermocline_rmse_50_200m": 1.625,
+      "deep_rmse_300_1000m": 1.1226,
+      "depth_rmses": [
+        0.4886,
+        0.4805,
+        0.4948,
+        0.6051,
+        0.8692,
+        1.3438,
+        1.6383,
+        1.682,
+        1.7655,
+        1.7604,
+        1.5603,
+        1.3005,
+        1.1302,
+        1.1067,
+        0.9531
+      ],
+      "depth_maes": [
+        0.3488,
+        0.3389,
+        0.3482,
+        0.404,
+        0.6258,
+        1.0623,
+        1.3054,
+        1.3196,
+        1.4117,
+        1.4251,
+        1.2612,
+        1.0213,
+        0.8831,
+        0.8914,
+        0.7656
+      ],
+      "depth_biases": [
+        -0.1107,
+        -0.1004,
+        -0.1296,
+        -0.1332,
+        -0.1766,
+        -0.3185,
+        -0.3996,
+        -0.2647,
+        -0.0331,
+        0.0604,
+        0.1039,
+        0.0451,
+        0.0321,
+        0.0651,
+        0.0763
+      ],
+      "upper_inversion_pct": 19.3835,
+      "deep_inversion_pct": 0.019,
+      "interface_continuity": {
+        "step_bias": -0.061,
+        "step_rmse": 0.8681,
+        "interface_inversion_pct": 13.6058
+      },
+      "thermal_regimes": {
+        "confusion_matrix": [
+          [
+            3472165,
+            543406,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            788258,
+            4471395,
+            877277,
+            558,
+            0,
+            0
+          ],
+          [
+            173,
+            397746,
+            3414361,
+            630785,
+            1986,
+            2
+          ],
+          [
+            0,
+            429,
+            713118,
+            4135162,
+            757011,
+            12344
+          ],
+          [
+            0,
+            0,
+            1893,
+            1037667,
+            5636074,
+            358977
+          ],
+          [
+            0,
+            0,
+            1,
+            28837,
+            1629127,
+            9213770
+          ]
+        ],
+        "total_valid_samples": 38122522,
+        "exact_accuracy_pct": 79.59,
+        "within_1_bin_pct": 99.88,
+        "within_1_count": 38076299,
+        "severe_outliers_pct": 0.1212,
+        "severe_outliers_count": 46223,
+        "cohen_kappa": 0.7502,
+        "macro_f1": 0.7846,
+        "weighted_f1": 0.7987
+      },
+      "regional_rmse": {
+        "arabian_sea": 1.1277,
+        "bay_of_bengal": 1.1258
+      },
+      "model_name": "Hybrid D1 Depth-Blended Ensemble",
+      "prediction_sha256": "b1815608cd5e051267ef7005bf2d96bb1c430f44d67c439ab0e11b2062c7b678"
+    },
+    "B11": {
+      "overall_unweighted_rmse": 1.1363,
+      "overall_unweighted_mae": 0.8852,
+      "overall_unweighted_bias": -0.0802,
+      "pooled_rmse": 1.2121,
+      "pooled_mae": 0.8613,
+      "pooled_bias": -0.0826,
+      "surface_rmse_0_30m": 0.5467,
+      "thermocline_rmse_50_200m": 1.6381,
+      "deep_rmse_300_1000m": 1.1205,
+      "depth_rmses": [
+        0.4471,
+        0.4494,
+        0.4614,
+        0.5993,
+        0.7762,
+        1.4826,
+        1.6135,
+        1.6721,
+        1.7524,
+        1.7468,
+        1.5615,
+        1.2958,
+        1.1417,
+        1.1053,
+        0.9392
+      ],
+      "depth_maes": [
+        0.3119,
+        0.3103,
+        0.3114,
+        0.3885,
+        0.5304,
+        1.1808,
+        1.2864,
+        1.319,
+        1.4136,
+        1.4157,
+        1.2517,
+        1.0118,
+        0.8994,
+        0.892,
+        0.7547
+      ],
+      "depth_biases": [
+        -0.0293,
+        -0.0183,
+        -0.0201,
+        -0.0625,
+        -0.136,
+        -0.3218,
+        -0.4492,
+        -0.3406,
+        -0.1551,
+        -0.0432,
+        0.0588,
+        0.0183,
+        0.0977,
+        0.0864,
+        0.1118
+      ],
+      "upper_inversion_pct": 23.6048,
+      "deep_inversion_pct": 0.0213,
+      "interface_continuity": {
+        "step_bias": -0.1093,
+        "step_rmse": 1.2438,
+        "interface_inversion_pct": 20.6914
+      },
+      "thermal_regimes": {
+        "confusion_matrix": [
+          [
+            3513786,
+            501785,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            794895,
+            4470939,
+            871264,
+            390,
+            0,
+            0
+          ],
+          [
+            173,
+            402685,
+            3450363,
+            588766,
+            3066,
+            0
+          ],
+          [
+            0,
+            207,
+            771239,
+            4157467,
+            677516,
+            11635
+          ],
+          [
+            0,
+            0,
+            1863,
+            1076741,
+            5498902,
+            457105
+          ],
+          [
+            0,
+            0,
+            1,
+            30851,
+            1444800,
+            9396083
+          ]
+        ],
+        "total_valid_samples": 38122522,
+        "exact_accuracy_pct": 79.97,
+        "within_1_bin_pct": 99.87,
+        "within_1_count": 38074336,
+        "severe_outliers_pct": 0.1264,
+        "severe_outliers_count": 48186,
+        "cohen_kappa": 0.7547,
+        "macro_f1": 0.7876,
+        "weighted_f1": 0.802
+      },
+      "regional_rmse": {
+        "arabian_sea": 1.1315,
+        "bay_of_bengal": 1.095
+      },
+      "model_name": "B11 Unified Dual-Branch Model",
+      "prediction_sha256": "31c7c9abff1af310c1bfc5a893fa3cc0d134ef5e4a91b88d9fbea6fa3e8e4452"
+    }
+  },
+  "paired_bootstrap_vs_b8": {
+    "B10": {
+      "n_bootstraps": 1000,
+      "block_size_days": 7,
+      "mean_difference_rmse": 0.436,
+      "ci_95_lower": 0.4199,
+      "ci_95_upper": 0.4534,
+      "p_value": 0.0,
+      "is_statistically_significant": true,
+      "candidate_name": "B10 Depth-Aware Residual"
+    },
+    "Hybrid_D1": {
+      "n_bootstraps": 1000,
+      "block_size_days": 7,
+      "mean_difference_rmse": 0.2971,
+      "ci_95_lower": 0.2835,
+      "ci_95_upper": 0.3109,
+      "p_value": 0.0,
+      "is_statistically_significant": true,
+      "candidate_name": "Hybrid D1 Depth Blended"
+    },
+    "B11": {
+      "n_bootstraps": 1000,
+      "block_size_days": 7,
+      "mean_difference_rmse": 0.2881,
+      "ci_95_lower": 0.2744,
+      "ci_95_upper": 0.3028,
+      "p_value": 0.0,
+      "is_statistically_significant": true,
+      "candidate_name": "B11 Unified Dual-Branch"
+    }
+  }
+}
