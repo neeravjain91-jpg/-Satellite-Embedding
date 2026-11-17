@@ -1,0 +1,2766 @@
+{
+  "protocol": "Strict Zero-Leakage 15-Depth Evaluation Across Four Model Candidates",
+  "depth_groups": {
+    "surface_0_30m": {
+      "depth_levels_m": [
+        0.0,
+        5.0,
+        10.0,
+        20.0,
+        30.0
+      ],
+      "depth_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "oceanographic_description": "Mixed layer and epipelagic boundary directly influenced by wind stress, solar insolation, and air-sea heat fluxes"
+    },
+    "thermocline_50_200m": {
+      "depth_levels_m": [
+        50.0,
+        75.0,
+        100.0,
+        125.0,
+        150.0,
+        200.0
+      ],
+      "depth_indices": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "oceanographic_description": "Permanent and seasonal pycnocline/thermocline characterised by severe vertical temperature gradients, internal wave heaving, and remote planetary wave propagation"
+    },
+    "deep_300_1000m": {
+      "depth_levels_m": [
+        300.0,
+        500.0,
+        700.0,
+        1000.0
+      ],
+      "depth_indices": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "oceanographic_description": "Mesopelagic zone characterised by stable stratification, near-monotonic vertical cooling, and weak surface coupling"
+    }
+  },
+  "regions": {
+    "arabian_sea": "5.0\u00b0N\u201325.0\u00b0N, 45.0\u00b0E\u201377.0\u00b0E",
+    "bay_of_bengal": "5.0\u00b0N\u201325.0\u00b0N, 80.0\u00b0E\u2013100.0\u00b0E"
+  },
+  "horizons": {
+    "2020_test": {
+      "description": "2020 Frozen Test Partition (53 calendar days, 9 Nov \u2013 31 Dec 2020)",
+      "days_count": 53,
+      "column_samples_count": 601550,
+      "total_valid_targets": 8017734,
+      "models": {
+        "B8": {
+          "overall_unweighted_rmse": 0.9797,
+          "overall_unweighted_mae": 0.7364,
+          "overall_unweighted_bias": -0.0234,
+          "pooled_rmse": 1.0642,
+          "pooled_mae": 0.7269,
+          "pooled_bias": -0.0401,
+          "total_valid_targets": 8017734,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.632,
+              "mae": 0.4542,
+              "bias": -0.3226,
+              "valid_targets": 2952206
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.4827,
+              "mae": 1.1144,
+              "bias": 0.14,
+              "valid_targets": 3112743
+            },
+            "deep_300_1000m": {
+              "rmse": 0.7364,
+              "mae": 0.5213,
+              "bias": 0.0996,
+              "valid_targets": 1952785
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 1.2155,
+              "mae": 0.8528,
+              "bias": 0.0591,
+              "valid_targets": 4963397
+            },
+            "bay_of_bengal": {
+              "rmse": 0.739,
+              "mae": 0.5132,
+              "bias": -0.1937,
+              "valid_targets": 2764003
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 601550,
+              "rmse": 0.4415,
+              "mae": 0.3375,
+              "bias": -0.1355
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 601550,
+              "rmse": 0.4612,
+              "mae": 0.3592,
+              "bias": -0.2069
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 594395,
+              "rmse": 0.491,
+              "mae": 0.3749,
+              "bias": -0.264
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 584590,
+              "rmse": 0.6772,
+              "mae": 0.5064,
+              "bias": -0.4325
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 570121,
+              "rmse": 0.9576,
+              "mae": 0.7066,
+              "bias": -0.5902
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 547649,
+              "rmse": 1.3963,
+              "mae": 0.9895,
+              "bias": -0.3794
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 526926,
+              "rmse": 1.8108,
+              "mae": 1.3765,
+              "bias": 0.0992
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 513941,
+              "rmse": 1.6963,
+              "mae": 1.3043,
+              "bias": 0.2661
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 511397,
+              "rmse": 1.4157,
+              "mae": 1.0913,
+              "bias": 0.3325
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 508482,
+              "rmse": 1.2729,
+              "mae": 1.0165,
+              "bias": 0.279
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 504348,
+              "rmse": 1.1945,
+              "mae": 0.9051,
+              "bias": 0.283
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 500214,
+              "rmse": 0.9627,
+              "mae": 0.6886,
+              "bias": 0.1596
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 491946,
+              "rmse": 0.6587,
+              "mae": 0.4802,
+              "bias": 0.085
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 486010,
+              "rmse": 0.6631,
+              "mae": 0.4733,
+              "bias": 0.0411
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 474615,
+              "rmse": 0.5953,
+              "mae": 0.4367,
+              "bias": 0.1113
+            }
+          ],
+          "prediction_file": "results/exploratory/b8_test_predictions.npy",
+          "prediction_sha256": "980f9c00f9f0bb05d02e44455a988cab7dd311c2aab03abf92d082b80b1060bd"
+        },
+        "B10": {
+          "overall_unweighted_rmse": 0.8672,
+          "overall_unweighted_mae": 0.6608,
+          "overall_unweighted_bias": -0.0937,
+          "pooled_rmse": 0.9482,
+          "pooled_mae": 0.6641,
+          "pooled_bias": -0.0971,
+          "total_valid_targets": 8017734,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.8084,
+              "mae": 0.5984,
+              "bias": -0.1539,
+              "valid_targets": 2952206
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.2627,
+              "mae": 0.9557,
+              "bias": -0.0723,
+              "valid_targets": 3112743
+            },
+            "deep_300_1000m": {
+              "rmse": 0.4027,
+              "mae": 0.2986,
+              "bias": -0.0507,
+              "valid_targets": 1952785
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 0.9568,
+              "mae": 0.6792,
+              "bias": 0.0063,
+              "valid_targets": 4963397
+            },
+            "bay_of_bengal": {
+              "rmse": 0.9234,
+              "mae": 0.6266,
+              "bias": -0.2959,
+              "valid_targets": 2764003
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 601550,
+              "rmse": 0.7616,
+              "mae": 0.5698,
+              "bias": 0.0872
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 601550,
+              "rmse": 0.737,
+              "mae": 0.5595,
+              "bias": 0.0154
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 594395,
+              "rmse": 0.7337,
+              "mae": 0.5589,
+              "bias": -0.1077
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 584590,
+              "rmse": 0.7911,
+              "mae": 0.5832,
+              "bias": -0.2639
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 570121,
+              "rmse": 0.9982,
+              "mae": 0.7263,
+              "bias": -0.5223
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 547649,
+              "rmse": 1.2723,
+              "mae": 0.9616,
+              "bias": -0.4062
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 526926,
+              "rmse": 1.5056,
+              "mae": 1.1329,
+              "bias": 0.0103
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 513941,
+              "rmse": 1.4734,
+              "mae": 1.1327,
+              "bias": 0.0749
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 511397,
+              "rmse": 1.2923,
+              "mae": 1.0182,
+              "bias": 0.0212
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 508482,
+              "rmse": 1.1086,
+              "mae": 0.8886,
+              "bias": -0.0717
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 504348,
+              "rmse": 0.7547,
+              "mae": 0.5881,
+              "bias": -0.0412
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 500214,
+              "rmse": 0.5208,
+              "mae": 0.387,
+              "bias": -0.0556
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 491946,
+              "rmse": 0.3283,
+              "mae": 0.2502,
+              "bias": -0.0457
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 486010,
+              "rmse": 0.365,
+              "mae": 0.2784,
+              "bias": -0.0976
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 474615,
+              "rmse": 0.365,
+              "mae": 0.2765,
+              "bias": -0.0027
+            }
+          ],
+          "prediction_file": "results/exploratory/b10_test_predictions.npy",
+          "prediction_sha256": "804848cf343d380a8b7ec5a27187146022d5ec729d95c89a2fc85f75ef18d167"
+        },
+        "Hybrid_D1": {
+          "overall_unweighted_rmse": 0.7927,
+          "overall_unweighted_mae": 0.6081,
+          "overall_unweighted_bias": -0.1447,
+          "pooled_rmse": 0.8882,
+          "pooled_mae": 0.6055,
+          "pooled_bias": -0.1539,
+          "total_valid_targets": 8017734,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.609,
+              "mae": 0.4438,
+              "bias": -0.3093,
+              "valid_targets": 2952206
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.2565,
+              "mae": 0.9514,
+              "bias": -0.0713,
+              "valid_targets": 3112743
+            },
+            "deep_300_1000m": {
+              "rmse": 0.4027,
+              "mae": 0.2986,
+              "bias": -0.0507,
+              "valid_targets": 1952785
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 0.8861,
+              "mae": 0.611,
+              "bias": -0.0561,
+              "valid_targets": 4963397
+            },
+            "bay_of_bengal": {
+              "rmse": 0.8918,
+              "mae": 0.5947,
+              "bias": -0.3193,
+              "valid_targets": 2764003
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 601550,
+              "rmse": 0.4415,
+              "mae": 0.3375,
+              "bias": -0.1355
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 601550,
+              "rmse": 0.4612,
+              "mae": 0.3592,
+              "bias": -0.2069
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 594395,
+              "rmse": 0.491,
+              "mae": 0.3749,
+              "bias": -0.264
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 584590,
+              "rmse": 0.6433,
+              "mae": 0.4806,
+              "bias": -0.3988
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 570121,
+              "rmse": 0.9025,
+              "mae": 0.6791,
+              "bias": -0.5562
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 547649,
+              "rmse": 1.2369,
+              "mae": 0.9372,
+              "bias": -0.4008
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 526926,
+              "rmse": 1.5056,
+              "mae": 1.1329,
+              "bias": 0.0103
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 513941,
+              "rmse": 1.4734,
+              "mae": 1.1327,
+              "bias": 0.0749
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 511397,
+              "rmse": 1.2923,
+              "mae": 1.0182,
+              "bias": 0.0212
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 508482,
+              "rmse": 1.1086,
+              "mae": 0.8886,
+              "bias": -0.0717
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 504348,
+              "rmse": 0.7547,
+              "mae": 0.5881,
+              "bias": -0.0412
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 500214,
+              "rmse": 0.5208,
+              "mae": 0.387,
+              "bias": -0.0556
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 491946,
+              "rmse": 0.3283,
+              "mae": 0.2502,
+              "bias": -0.0457
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 486010,
+              "rmse": 0.365,
+              "mae": 0.2784,
+              "bias": -0.0976
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 474615,
+              "rmse": 0.365,
+              "mae": 0.2765,
+              "bias": -0.0027
+            }
+          ],
+          "prediction_file": "results/exploratory/hybrid_candidate_d1_test_predictions.npy",
+          "prediction_sha256": "1128c3cfc0ac2d6ad80e2085c6285f02930a0a9d8d9adc3b6f86657576e0efd9"
+        },
+        "B11": {
+          "overall_unweighted_rmse": 0.8015,
+          "overall_unweighted_mae": 0.6074,
+          "overall_unweighted_bias": -0.1194,
+          "pooled_rmse": 0.9066,
+          "pooled_mae": 0.6037,
+          "pooled_bias": -0.1263,
+          "total_valid_targets": 8017734,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.6232,
+              "mae": 0.4141,
+              "bias": -0.2025,
+              "valid_targets": 2952206
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.2839,
+              "mae": 0.9779,
+              "bias": -0.1409,
+              "valid_targets": 3112743
+            },
+            "deep_300_1000m": {
+              "rmse": 0.4001,
+              "mae": 0.2938,
+              "bias": 0.0121,
+              "valid_targets": 1952785
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 0.91,
+              "mae": 0.6143,
+              "bias": -0.0256,
+              "valid_targets": 4963397
+            },
+            "bay_of_bengal": {
+              "rmse": 0.9001,
+              "mae": 0.583,
+              "bias": -0.2992,
+              "valid_targets": 2764003
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 601550,
+              "rmse": 0.4119,
+              "mae": 0.3021,
+              "bias": -0.0269
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 601550,
+              "rmse": 0.4055,
+              "mae": 0.2949,
+              "bias": -0.0342
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 594395,
+              "rmse": 0.428,
+              "mae": 0.3061,
+              "bias": -0.1035
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 584590,
+              "rmse": 0.6432,
+              "mae": 0.4595,
+              "bias": -0.3246
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 570121,
+              "rmse": 1.0214,
+              "mae": 0.7241,
+              "bias": -0.5431
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 547649,
+              "rmse": 1.3339,
+              "mae": 1.0379,
+              "bias": -0.6144
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 526926,
+              "rmse": 1.4956,
+              "mae": 1.1402,
+              "bias": -0.1908
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 513941,
+              "rmse": 1.4874,
+              "mae": 1.137,
+              "bias": -0.0249
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 511397,
+              "rmse": 1.3183,
+              "mae": 1.038,
+              "bias": 0.0016
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 508482,
+              "rmse": 1.1195,
+              "mae": 0.8911,
+              "bias": -0.0109
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 504348,
+              "rmse": 0.7904,
+              "mae": 0.6075,
+              "bias": 0.0317
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 500214,
+              "rmse": 0.5197,
+              "mae": 0.3857,
+              "bias": -0.0107
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 491946,
+              "rmse": 0.3294,
+              "mae": 0.2478,
+              "bias": 0.0502
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 486010,
+              "rmse": 0.3513,
+              "mae": 0.2629,
+              "bias": -0.0414
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 474615,
+              "rmse": 0.3676,
+              "mae": 0.2761,
+              "bias": 0.0515
+            }
+          ],
+          "prediction_file": "results/exploratory/b11_test_predictions.npy",
+          "prediction_sha256": "9b744dd6d96d1b4de8ab63f146b67cc1f45488dfd5c8b696ef2c407ede1cab59"
+        }
+      }
+    },
+    "2019_evalA": {
+      "description": "2019 Evaluation A (252 calendar-matched days, 1 Jan \u2013 9 Sep 2019)",
+      "days_count": 252,
+      "column_samples_count": 2860433,
+      "total_valid_targets": 38122522,
+      "models": {
+        "B8": {
+          "overall_unweighted_rmse": 0.8484,
+          "overall_unweighted_mae": 0.6367,
+          "overall_unweighted_bias": -0.0272,
+          "pooled_rmse": 0.9022,
+          "pooled_mae": 0.6287,
+          "pooled_bias": -0.0391,
+          "total_valid_targets": 38122522,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.5892,
+              "mae": 0.4065,
+              "bias": -0.1536,
+              "valid_targets": 14037370
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.232,
+              "mae": 0.9478,
+              "bias": -0.0986,
+              "valid_targets": 14800212
+            },
+            "deep_300_1000m": {
+              "rmse": 0.6306,
+              "mae": 0.4561,
+              "bias": 0.2287,
+              "valid_targets": 9284940
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 0.9627,
+              "mae": 0.6807,
+              "bias": -0.0446,
+              "valid_targets": 23599548
+            },
+            "bay_of_bengal": {
+              "rmse": 0.7788,
+              "mae": 0.5362,
+              "bias": -0.0281,
+              "valid_targets": 13142518
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 2860433,
+              "rmse": 0.4886,
+              "mae": 0.3488,
+              "bias": -0.1107
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 2860433,
+              "rmse": 0.4805,
+              "mae": 0.3389,
+              "bias": -0.1004
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 2826180,
+              "rmse": 0.4948,
+              "mae": 0.3482,
+              "bias": -0.1296
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 2779560,
+              "rmse": 0.6238,
+              "mae": 0.4264,
+              "bias": -0.1784
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 2710764,
+              "rmse": 0.8049,
+              "mae": 0.579,
+              "bias": -0.2547
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 2603916,
+              "rmse": 1.0741,
+              "mae": 0.8194,
+              "bias": -0.4344
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 2505384,
+              "rmse": 1.3132,
+              "mae": 1.0237,
+              "bias": -0.5133
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 2443644,
+              "rmse": 1.3954,
+              "mae": 1.093,
+              "bias": -0.2979
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 2431548,
+              "rmse": 1.3396,
+              "mae": 1.0356,
+              "bias": 0.0376
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 2417688,
+              "rmse": 1.2274,
+              "mae": 0.9544,
+              "bias": 0.2687
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 2398032,
+              "rmse": 0.9957,
+              "mae": 0.7644,
+              "bias": 0.394
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 2378376,
+              "rmse": 0.7736,
+              "mae": 0.5676,
+              "bias": 0.3225
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 2339064,
+              "rmse": 0.6007,
+              "mae": 0.4332,
+              "bias": 0.2092
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 2310840,
+              "rmse": 0.5928,
+              "mae": 0.4372,
+              "bias": 0.2115
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 2256660,
+              "rmse": 0.5211,
+              "mae": 0.3814,
+              "bias": 0.1674
+            }
+          ],
+          "prediction_file": "results/2019/predictions/b8_evaluation_a_predictions.npy",
+          "prediction_sha256": "ce9ad57da7184971d204b43624c3af77746647ee49fd820ad454da9e568abb95"
+        },
+        "B10": {
+          "overall_unweighted_rmse": 1.284,
+          "overall_unweighted_mae": 1.0056,
+          "overall_unweighted_bias": -0.0212,
+          "pooled_rmse": 1.3147,
+          "pooled_mae": 0.9936,
+          "pooled_bias": -0.0198,
+          "total_valid_targets": 38122522,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.9747,
+              "mae": 0.7155,
+              "bias": 0.0588,
+              "valid_targets": 14037370
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.6576,
+              "mae": 1.3211,
+              "bias": -0.141,
+              "valid_targets": 14800212
+            },
+            "deep_300_1000m": {
+              "rmse": 1.1316,
+              "mae": 0.892,
+              "bias": 0.0544,
+              "valid_targets": 9284940
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 1.3127,
+              "mae": 0.9775,
+              "bias": -0.1612,
+              "valid_targets": 23599548
+            },
+            "bay_of_bengal": {
+              "rmse": 1.2694,
+              "mae": 0.9955,
+              "bias": 0.2041,
+              "valid_targets": 13142518
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 2860433,
+              "rmse": 0.8402,
+              "mae": 0.6401,
+              "bias": 0.1365
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 2860433,
+              "rmse": 0.8516,
+              "mae": 0.6451,
+              "bias": 0.1165
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 2826180,
+              "rmse": 0.8694,
+              "mae": 0.6499,
+              "bias": 0.0838
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 2779560,
+              "rmse": 1.0318,
+              "mae": 0.7389,
+              "bias": 0.0475
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 2710764,
+              "rmse": 1.2369,
+              "mae": 0.9138,
+              "bias": -0.0985
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 2603916,
+              "rmse": 1.5328,
+              "mae": 1.2118,
+              "bias": -0.2895
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 2505384,
+              "rmse": 1.6383,
+              "mae": 1.3054,
+              "bias": -0.3996
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 2443644,
+              "rmse": 1.682,
+              "mae": 1.3196,
+              "bias": -0.2647
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 2431548,
+              "rmse": 1.7655,
+              "mae": 1.4117,
+              "bias": -0.0331
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 2417688,
+              "rmse": 1.7604,
+              "mae": 1.4251,
+              "bias": 0.0604
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 2398032,
+              "rmse": 1.5603,
+              "mae": 1.2612,
+              "bias": 0.1039
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 2378376,
+              "rmse": 1.3005,
+              "mae": 1.0213,
+              "bias": 0.0451
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 2339064,
+              "rmse": 1.1302,
+              "mae": 0.8831,
+              "bias": 0.0321
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 2310840,
+              "rmse": 1.1067,
+              "mae": 0.8914,
+              "bias": 0.0651
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 2256660,
+              "rmse": 0.9531,
+              "mae": 0.7656,
+              "bias": 0.0763
+            }
+          ],
+          "prediction_file": "results/2019/predictions/b10_evaluation_a_predictions.npy",
+          "prediction_sha256": "b33c115faea5815546d4e51bf8c8d4a9662b239b38e1021a2e6f3cd1f2cd17f8"
+        },
+        "Hybrid_D1": {
+          "overall_unweighted_rmse": 1.1453,
+          "overall_unweighted_mae": 0.8942,
+          "overall_unweighted_bias": -0.0856,
+          "pooled_rmse": 1.2146,
+          "pooled_mae": 0.8713,
+          "pooled_bias": -0.0912,
+          "total_valid_targets": 38122522,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.6028,
+              "mae": 0.4111,
+              "bias": -0.1296,
+              "valid_targets": 14037370
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.6285,
+              "mae": 1.2948,
+              "bias": -0.1461,
+              "valid_targets": 14800212
+            },
+            "deep_300_1000m": {
+              "rmse": 1.1316,
+              "mae": 0.892,
+              "bias": 0.0544,
+              "valid_targets": 9284940
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 1.2129,
+              "mae": 0.8531,
+              "bias": -0.331,
+              "valid_targets": 23599548
+            },
+            "bay_of_bengal": {
+              "rmse": 1.2157,
+              "mae": 0.9093,
+              "bias": 0.32,
+              "valid_targets": 13142518
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 2860433,
+              "rmse": 0.4886,
+              "mae": 0.3488,
+              "bias": -0.1107
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 2860433,
+              "rmse": 0.4805,
+              "mae": 0.3389,
+              "bias": -0.1004
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 2826180,
+              "rmse": 0.4948,
+              "mae": 0.3482,
+              "bias": -0.1296
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 2779560,
+              "rmse": 0.6051,
+              "mae": 0.404,
+              "bias": -0.1332
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 2710764,
+              "rmse": 0.8692,
+              "mae": 0.6258,
+              "bias": -0.1766
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 2603916,
+              "rmse": 1.3438,
+              "mae": 1.0623,
+              "bias": -0.3185
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 2505384,
+              "rmse": 1.6383,
+              "mae": 1.3054,
+              "bias": -0.3996
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 2443644,
+              "rmse": 1.682,
+              "mae": 1.3196,
+              "bias": -0.2647
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 2431548,
+              "rmse": 1.7655,
+              "mae": 1.4117,
+              "bias": -0.0331
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 2417688,
+              "rmse": 1.7604,
+              "mae": 1.4251,
+              "bias": 0.0604
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 2398032,
+              "rmse": 1.5603,
+              "mae": 1.2612,
+              "bias": 0.1039
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 2378376,
+              "rmse": 1.3005,
+              "mae": 1.0213,
+              "bias": 0.0451
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 2339064,
+              "rmse": 1.1302,
+              "mae": 0.8831,
+              "bias": 0.0321
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 2310840,
+              "rmse": 1.1067,
+              "mae": 0.8914,
+              "bias": 0.0651
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 2256660,
+              "rmse": 0.9531,
+              "mae": 0.7656,
+              "bias": 0.0763
+            }
+          ],
+          "prediction_file": "results/2019/predictions/hybrid_d1_evaluation_a_predictions.npy",
+          "prediction_sha256": "b1815608cd5e051267ef7005bf2d96bb1c430f44d67c439ab0e11b2062c7b678"
+        },
+        "B11": {
+          "overall_unweighted_rmse": 1.1363,
+          "overall_unweighted_mae": 0.8852,
+          "overall_unweighted_bias": -0.0802,
+          "pooled_rmse": 1.2121,
+          "pooled_mae": 0.8613,
+          "pooled_bias": -0.0826,
+          "total_valid_targets": 38122522,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.5588,
+              "mae": 0.3688,
+              "bias": -0.0524,
+              "valid_targets": 14037370
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.6392,
+              "mae": 1.3096,
+              "bias": -0.2119,
+              "valid_targets": 14800212
+            },
+            "deep_300_1000m": {
+              "rmse": 1.13,
+              "mae": 0.8912,
+              "bias": 0.078,
+              "valid_targets": 9284940
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 1.2301,
+              "mae": 0.853,
+              "bias": -0.3097,
+              "valid_targets": 23599548
+            },
+            "bay_of_bengal": {
+              "rmse": 1.1782,
+              "mae": 0.8817,
+              "bias": 0.3132,
+              "valid_targets": 13142518
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 2860433,
+              "rmse": 0.4471,
+              "mae": 0.3119,
+              "bias": -0.0293
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 2860433,
+              "rmse": 0.4494,
+              "mae": 0.3103,
+              "bias": -0.0183
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 2826180,
+              "rmse": 0.4614,
+              "mae": 0.3114,
+              "bias": -0.0201
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 2779560,
+              "rmse": 0.5993,
+              "mae": 0.3885,
+              "bias": -0.0625
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 2710764,
+              "rmse": 0.7762,
+              "mae": 0.5304,
+              "bias": -0.136
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 2603916,
+              "rmse": 1.4826,
+              "mae": 1.1808,
+              "bias": -0.3218
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 2505384,
+              "rmse": 1.6135,
+              "mae": 1.2864,
+              "bias": -0.4492
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 2443644,
+              "rmse": 1.6721,
+              "mae": 1.319,
+              "bias": -0.3406
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 2431548,
+              "rmse": 1.7524,
+              "mae": 1.4136,
+              "bias": -0.1551
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 2417688,
+              "rmse": 1.7468,
+              "mae": 1.4157,
+              "bias": -0.0432
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 2398032,
+              "rmse": 1.5615,
+              "mae": 1.2517,
+              "bias": 0.0588
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 2378376,
+              "rmse": 1.2958,
+              "mae": 1.0118,
+              "bias": 0.0183
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 2339064,
+              "rmse": 1.1417,
+              "mae": 0.8994,
+              "bias": 0.0977
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 2310840,
+              "rmse": 1.1053,
+              "mae": 0.892,
+              "bias": 0.0864
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 2256660,
+              "rmse": 0.9392,
+              "mae": 0.7547,
+              "bias": 0.1118
+            }
+          ],
+          "prediction_file": "results/2019/predictions/b11_evaluation_a_predictions.npy",
+          "prediction_sha256": "31c7c9abff1af310c1bfc5a893fa3cc0d134ef5e4a91b88d9fbea6fa3e8e4452"
+        }
+      }
+    },
+    "2021_evalA": {
+      "description": "2021 Evaluation A (252 calendar-matched days, 1 Jan \u2013 9 Sep 2021)",
+      "days_count": 252,
+      "column_samples_count": 2860200,
+      "total_valid_targets": 38122056,
+      "models": {
+        "B8": {
+          "overall_unweighted_rmse": 0.8151,
+          "overall_unweighted_mae": 0.6096,
+          "overall_unweighted_bias": -0.1166,
+          "pooled_rmse": 0.8655,
+          "pooled_mae": 0.6017,
+          "pooled_bias": -0.1221,
+          "total_valid_targets": 38122056,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.5655,
+              "mae": 0.396,
+              "bias": -0.1575,
+              "valid_targets": 14036904
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.1788,
+              "mae": 0.8948,
+              "bias": -0.2073,
+              "valid_targets": 14800212
+            },
+            "deep_300_1000m": {
+              "rmse": 0.614,
+              "mae": 0.4455,
+              "bias": 0.0671,
+              "valid_targets": 9284940
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 0.9133,
+              "mae": 0.6474,
+              "bias": -0.0915,
+              "valid_targets": 23599548
+            },
+            "bay_of_bengal": {
+              "rmse": 0.7735,
+              "mae": 0.5203,
+              "bias": -0.1851,
+              "valid_targets": 13142052
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 2860200,
+              "rmse": 0.5053,
+              "mae": 0.3649,
+              "bias": -0.1638
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 2860200,
+              "rmse": 0.4976,
+              "mae": 0.3535,
+              "bias": -0.1439
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 2826180,
+              "rmse": 0.4999,
+              "mae": 0.358,
+              "bias": -0.1693
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 2779560,
+              "rmse": 0.5842,
+              "mae": 0.4031,
+              "bias": -0.162
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 2710764,
+              "rmse": 0.7174,
+              "mae": 0.5058,
+              "bias": -0.1483
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 2603916,
+              "rmse": 0.8938,
+              "mae": 0.6676,
+              "bias": -0.2324
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 2505384,
+              "rmse": 1.2194,
+              "mae": 0.9449,
+              "bias": -0.37
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 2443644,
+              "rmse": 1.3941,
+              "mae": 1.084,
+              "bias": -0.3641
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 2431548,
+              "rmse": 1.3087,
+              "mae": 1.0088,
+              "bias": -0.2089
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 2417688,
+              "rmse": 1.1997,
+              "mae": 0.9218,
+              "bias": -0.0725
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 2398032,
+              "rmse": 0.9932,
+              "mae": 0.7538,
+              "bias": 0.0155
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 2378376,
+              "rmse": 0.7672,
+              "mae": 0.555,
+              "bias": 0.028
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 2339064,
+              "rmse": 0.6129,
+              "mae": 0.4335,
+              "bias": 0.0505
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 2310840,
+              "rmse": 0.5418,
+              "mae": 0.403,
+              "bias": 0.0517
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 2256660,
+              "rmse": 0.4909,
+              "mae": 0.3861,
+              "bias": 0.1412
+            }
+          ],
+          "prediction_file": "results/2021/predictions/b8_evaluation_a_predictions.npy",
+          "prediction_sha256": "0c48bf816f8b61c0b2d20f147c82dc2a3e967696c1d50e8b631644736ee21f91"
+        },
+        "B10": {
+          "overall_unweighted_rmse": 1.2796,
+          "overall_unweighted_mae": 1.002,
+          "overall_unweighted_bias": -0.1272,
+          "pooled_rmse": 1.3065,
+          "pooled_mae": 0.9907,
+          "pooled_bias": -0.1231,
+          "total_valid_targets": 38122056,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.9753,
+              "mae": 0.733,
+              "bias": 0.0084,
+              "valid_targets": 14036904
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.6184,
+              "mae": 1.2803,
+              "bias": -0.3235,
+              "valid_targets": 14800212
+            },
+            "deep_300_1000m": {
+              "rmse": 1.1815,
+              "mae": 0.9187,
+              "bias": -0.0024,
+              "valid_targets": 9284940
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 1.3552,
+              "mae": 1.0072,
+              "bias": -0.2613,
+              "valid_targets": 23599548
+            },
+            "bay_of_bengal": {
+              "rmse": 1.1742,
+              "mae": 0.9394,
+              "bias": 0.0833,
+              "valid_targets": 13142052
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 2860200,
+              "rmse": 0.8612,
+              "mae": 0.6622,
+              "bias": 0.0765
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 2860200,
+              "rmse": 0.8701,
+              "mae": 0.6668,
+              "bias": 0.0602
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 2826180,
+              "rmse": 0.8782,
+              "mae": 0.6735,
+              "bias": 0.0158
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 2779560,
+              "rmse": 1.0196,
+              "mae": 0.7539,
+              "bias": -0.0026
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 2710764,
+              "rmse": 1.2143,
+              "mae": 0.9183,
+              "bias": -0.1145
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 2603916,
+              "rmse": 1.479,
+              "mae": 1.1752,
+              "bias": -0.2507
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 2505384,
+              "rmse": 1.602,
+              "mae": 1.2991,
+              "bias": -0.4358
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 2443644,
+              "rmse": 1.5867,
+              "mae": 1.2393,
+              "bias": -0.4848
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 2431548,
+              "rmse": 1.6406,
+              "mae": 1.2931,
+              "bias": -0.3545
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 2417688,
+              "rmse": 1.741,
+              "mae": 1.3874,
+              "bias": -0.2704
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 2398032,
+              "rmse": 1.6605,
+              "mae": 1.2955,
+              "bias": -0.1432
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 2378376,
+              "rmse": 1.4765,
+              "mae": 1.1287,
+              "bias": -0.0835
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 2339064,
+              "rmse": 1.1615,
+              "mae": 0.9016,
+              "bias": -0.0281
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 2310840,
+              "rmse": 1.0814,
+              "mae": 0.874,
+              "bias": 0.0014
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 2256660,
+              "rmse": 0.9216,
+              "mae": 0.7607,
+              "bias": 0.1057
+            }
+          ],
+          "prediction_file": "results/2021/predictions/b10_evaluation_a_predictions.npy",
+          "prediction_sha256": "143b273e1f3293fd64a5c3d2991b18a2a7d7e97543d69f71491c25039ebe054f"
+        },
+        "Hybrid_D1": {
+          "overall_unweighted_rmse": 1.1362,
+          "overall_unweighted_mae": 0.8846,
+          "overall_unweighted_bias": -0.1786,
+          "pooled_rmse": 1.2027,
+          "pooled_mae": 0.862,
+          "pooled_bias": -0.1804,
+          "total_valid_targets": 38122056,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.5899,
+              "mae": 0.4135,
+              "bias": -0.1479,
+              "valid_targets": 14036904
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.5875,
+              "mae": 1.2517,
+              "bias": -0.3229,
+              "valid_targets": 14800212
+            },
+            "deep_300_1000m": {
+              "rmse": 1.1815,
+              "mae": 0.9187,
+              "bias": -0.0024,
+              "valid_targets": 9284940
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 1.2495,
+              "mae": 0.8747,
+              "bias": -0.4011,
+              "valid_targets": 23599548
+            },
+            "bay_of_bengal": {
+              "rmse": 1.1198,
+              "mae": 0.8473,
+              "bias": 0.1881,
+              "valid_targets": 13142052
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 2860200,
+              "rmse": 0.5053,
+              "mae": 0.3649,
+              "bias": -0.1638
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 2860200,
+              "rmse": 0.4976,
+              "mae": 0.3535,
+              "bias": -0.1439
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 2826180,
+              "rmse": 0.4999,
+              "mae": 0.358,
+              "bias": -0.1693
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 2779560,
+              "rmse": 0.5729,
+              "mae": 0.3958,
+              "bias": -0.1301
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 2710764,
+              "rmse": 0.821,
+              "mae": 0.6043,
+              "bias": -0.1314
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 2603916,
+              "rmse": 1.2746,
+              "mae": 1.013,
+              "bias": -0.247
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 2505384,
+              "rmse": 1.602,
+              "mae": 1.2991,
+              "bias": -0.4358
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 2443644,
+              "rmse": 1.5867,
+              "mae": 1.2393,
+              "bias": -0.4848
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 2431548,
+              "rmse": 1.6406,
+              "mae": 1.2931,
+              "bias": -0.3545
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 2417688,
+              "rmse": 1.741,
+              "mae": 1.3874,
+              "bias": -0.2704
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 2398032,
+              "rmse": 1.6605,
+              "mae": 1.2955,
+              "bias": -0.1432
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 2378376,
+              "rmse": 1.4765,
+              "mae": 1.1287,
+              "bias": -0.0835
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 2339064,
+              "rmse": 1.1615,
+              "mae": 0.9016,
+              "bias": -0.0281
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 2310840,
+              "rmse": 1.0814,
+              "mae": 0.874,
+              "bias": 0.0014
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 2256660,
+              "rmse": 0.9216,
+              "mae": 0.7607,
+              "bias": 0.1057
+            }
+          ],
+          "prediction_file": "results/2021/predictions/hybrid_d1_evaluation_a_predictions.npy",
+          "prediction_sha256": "d599a9a54de713a3fd6e8992deeae1593a248cffaaad645fa708276de92bfda2"
+        },
+        "B11": {
+          "overall_unweighted_rmse": 1.1278,
+          "overall_unweighted_mae": 0.873,
+          "overall_unweighted_bias": -0.1508,
+          "pooled_rmse": 1.2035,
+          "pooled_mae": 0.8486,
+          "pooled_bias": -0.1483,
+          "total_valid_targets": 38122056,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.5296,
+              "mae": 0.3549,
+              "bias": -0.0316,
+              "valid_targets": 14036904
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.6057,
+              "mae": 1.2697,
+              "bias": -0.3636,
+              "valid_targets": 14800212
+            },
+            "deep_300_1000m": {
+              "rmse": 1.1888,
+              "mae": 0.9238,
+              "bias": 0.0185,
+              "valid_targets": 9284940
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 1.2601,
+              "mae": 0.8655,
+              "bias": -0.3653,
+              "valid_targets": 23599548
+            },
+            "bay_of_bengal": {
+              "rmse": 1.1024,
+              "mae": 0.8267,
+              "bias": 0.2247,
+              "valid_targets": 13142052
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 2860200,
+              "rmse": 0.4533,
+              "mae": 0.314,
+              "bias": -0.0485
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 2860200,
+              "rmse": 0.4537,
+              "mae": 0.3109,
+              "bias": -0.0293
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 2826180,
+              "rmse": 0.4546,
+              "mae": 0.3113,
+              "bias": -0.0275
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 2779560,
+              "rmse": 0.5562,
+              "mae": 0.3693,
+              "bias": -0.0315
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 2710764,
+              "rmse": 0.697,
+              "mae": 0.4753,
+              "bias": -0.0208
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 2603916,
+              "rmse": 1.4274,
+              "mae": 1.1343,
+              "bias": -0.234
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 2505384,
+              "rmse": 1.5841,
+              "mae": 1.2818,
+              "bias": -0.4377
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 2443644,
+              "rmse": 1.5885,
+              "mae": 1.2445,
+              "bias": -0.5297
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 2431548,
+              "rmse": 1.6443,
+              "mae": 1.3002,
+              "bias": -0.4579
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 2417688,
+              "rmse": 1.7324,
+              "mae": 1.3796,
+              "bias": -0.3516
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 2398032,
+              "rmse": 1.6553,
+              "mae": 1.2881,
+              "bias": -0.1741
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 2378376,
+              "rmse": 1.4801,
+              "mae": 1.1261,
+              "bias": -0.1138
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 2339064,
+              "rmse": 1.1779,
+              "mae": 0.923,
+              "bias": 0.0396
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 2310840,
+              "rmse": 1.0899,
+              "mae": 0.8781,
+              "bias": 0.0157
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 2256660,
+              "rmse": 0.9229,
+              "mae": 0.7583,
+              "bias": 0.139
+            }
+          ],
+          "prediction_file": "results/2021/predictions/b11_evaluation_a_predictions.npy",
+          "prediction_sha256": "2782f0df5318867f8f81136ce539b0f38e3b25fad1e28eb9d93c46c80d420983"
+        }
+      }
+    },
+    "2021_full_year": {
+      "description": "2021 Evaluation B (365 full-year calendar days, 1 Jan \u2013 31 Dec 2021)",
+      "days_count": 365,
+      "column_samples_count": 4142750,
+      "total_valid_targets": 55216470,
+      "models": {
+        "B8": {
+          "overall_unweighted_rmse": 0.8873,
+          "overall_unweighted_mae": 0.6617,
+          "overall_unweighted_bias": -0.1359,
+          "pooled_rmse": 0.9521,
+          "pooled_mae": 0.653,
+          "pooled_bias": -0.1417,
+          "total_valid_targets": 55216470,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.6007,
+              "mae": 0.4156,
+              "bias": -0.168,
+              "valid_targets": 20331230
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.316,
+              "mae": 0.9939,
+              "bias": -0.2601,
+              "valid_targets": 21436815
+            },
+            "deep_300_1000m": {
+              "rmse": 0.6447,
+              "mae": 0.4687,
+              "bias": 0.0869,
+              "valid_targets": 13448425
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 1.0199,
+              "mae": 0.7118,
+              "bias": -0.1151,
+              "valid_targets": 34181885
+            },
+            "bay_of_bengal": {
+              "rmse": 0.8193,
+              "mae": 0.5479,
+              "bias": -0.1963,
+              "valid_targets": 19035115
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 4142750,
+              "rmse": 0.5148,
+              "mae": 0.368,
+              "bias": -0.1294
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 4142750,
+              "rmse": 0.5097,
+              "mae": 0.36,
+              "bias": -0.1279
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 4093475,
+              "rmse": 0.5176,
+              "mae": 0.3662,
+              "bias": -0.1602
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 4025950,
+              "rmse": 0.6291,
+              "mae": 0.432,
+              "bias": -0.199
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 3926305,
+              "rmse": 0.7935,
+              "mae": 0.5592,
+              "bias": -0.2275
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 3771545,
+              "rmse": 1.0772,
+              "mae": 0.7899,
+              "bias": -0.331
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 3628830,
+              "rmse": 1.4696,
+              "mae": 1.1213,
+              "bias": -0.4591
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 3539405,
+              "rmse": 1.5711,
+              "mae": 1.2124,
+              "bias": -0.4427
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 3521885,
+              "rmse": 1.3966,
+              "mae": 1.0779,
+              "bias": -0.2542
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 3501810,
+              "rmse": 1.2561,
+              "mae": 0.971,
+              "bias": -0.0853
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 3473340,
+              "rmse": 1.0431,
+              "mae": 0.7973,
+              "bias": 0.0288
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 3444870,
+              "rmse": 0.814,
+              "mae": 0.5894,
+              "bias": 0.0691
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 3387930,
+              "rmse": 0.6266,
+              "mae": 0.4516,
+              "bias": 0.0745
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 3347050,
+              "rmse": 0.5729,
+              "mae": 0.4285,
+              "bias": 0.072
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 3268575,
+              "rmse": 0.5183,
+              "mae": 0.4003,
+              "bias": 0.1338
+            }
+          ],
+          "prediction_file": "results/2021/predictions/b8_evaluation_b_predictions.npy",
+          "prediction_sha256": "04ee9ee6a88d036b85ce19de924ec2a12493f110fe53dfbb5cd662a9614e6932"
+        },
+        "B10": {
+          "overall_unweighted_rmse": 1.307,
+          "overall_unweighted_mae": 1.0236,
+          "overall_unweighted_bias": -0.149,
+          "pooled_rmse": 1.3424,
+          "pooled_mae": 1.0107,
+          "pooled_bias": -0.1453,
+          "total_valid_targets": 55216470,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.9536,
+              "mae": 0.7123,
+              "bias": -0.0147,
+              "valid_targets": 20331230
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.7062,
+              "mae": 1.3493,
+              "bias": -0.3586,
+              "valid_targets": 21436815
+            },
+            "deep_300_1000m": {
+              "rmse": 1.1762,
+              "mae": 0.922,
+              "bias": -0.0028,
+              "valid_targets": 13448425
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 1.3923,
+              "mae": 1.0242,
+              "bias": -0.3013,
+              "valid_targets": 34181885
+            },
+            "bay_of_bengal": {
+              "rmse": 1.2135,
+              "mae": 0.9666,
+              "bias": 0.0854,
+              "valid_targets": 19035115
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 4142750,
+              "rmse": 0.8555,
+              "mae": 0.6438,
+              "bias": 0.1004
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 4142750,
+              "rmse": 0.8559,
+              "mae": 0.6435,
+              "bias": 0.0773
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 4093475,
+              "rmse": 0.8545,
+              "mae": 0.6474,
+              "bias": 0.0044
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 4025950,
+              "rmse": 0.979,
+              "mae": 0.7266,
+              "bias": -0.0559
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 3926305,
+              "rmse": 1.1916,
+              "mae": 0.9103,
+              "bias": -0.2109
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 3771545,
+              "rmse": 1.5324,
+              "mae": 1.2243,
+              "bias": -0.3471
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 3628830,
+              "rmse": 1.7612,
+              "mae": 1.4103,
+              "bias": -0.4987
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 3539405,
+              "rmse": 1.7262,
+              "mae": 1.3413,
+              "bias": -0.5192
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 3521885,
+              "rmse": 1.7196,
+              "mae": 1.3541,
+              "bias": -0.362
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 3501810,
+              "rmse": 1.7989,
+              "mae": 1.4369,
+              "bias": -0.2657
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 3473340,
+              "rmse": 1.6965,
+              "mae": 1.3361,
+              "bias": -0.1514
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 3444870,
+              "rmse": 1.4476,
+              "mae": 1.1155,
+              "bias": -0.0865
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 3387930,
+              "rmse": 1.1443,
+              "mae": 0.9007,
+              "bias": -0.0232
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 3347050,
+              "rmse": 1.0983,
+              "mae": 0.8884,
+              "bias": 0.0084
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 3268575,
+              "rmse": 0.9439,
+              "mae": 0.7746,
+              "bias": 0.0951
+            }
+          ],
+          "prediction_file": "results/2021/predictions/b10_evaluation_b_predictions.npy",
+          "prediction_sha256": "68a45a4e9d2597ab5c64d4244bee13d0375b448e7967e06ce494d431f44140f8"
+        },
+        "Hybrid_D1": {
+          "overall_unweighted_rmse": 1.1794,
+          "overall_unweighted_mae": 0.9187,
+          "overall_unweighted_bias": -0.1969,
+          "pooled_rmse": 1.253,
+          "pooled_mae": 0.8956,
+          "pooled_bias": -0.1989,
+          "total_valid_targets": 55216470,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.6107,
+              "mae": 0.4265,
+              "bias": -0.1608,
+              "valid_targets": 20331230
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.6799,
+              "mae": 1.3239,
+              "bias": -0.3581,
+              "valid_targets": 21436815
+            },
+            "deep_300_1000m": {
+              "rmse": 1.1762,
+              "mae": 0.922,
+              "bias": -0.0028,
+              "valid_targets": 13448425
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 1.3084,
+              "mae": 0.9133,
+              "bias": -0.4322,
+              "valid_targets": 34181885
+            },
+            "bay_of_bengal": {
+              "rmse": 1.1583,
+              "mae": 0.8738,
+              "bias": 0.1925,
+              "valid_targets": 19035115
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 4142750,
+              "rmse": 0.5148,
+              "mae": 0.368,
+              "bias": -0.1294
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 4142750,
+              "rmse": 0.5097,
+              "mae": 0.36,
+              "bias": -0.1279
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 4093475,
+              "rmse": 0.5176,
+              "mae": 0.3662,
+              "bias": -0.1602
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 4025950,
+              "rmse": 0.6021,
+              "mae": 0.4162,
+              "bias": -0.1704
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 3926305,
+              "rmse": 0.8526,
+              "mae": 0.6316,
+              "bias": -0.2192
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 3771545,
+              "rmse": 1.3579,
+              "mae": 1.0801,
+              "bias": -0.3439
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 3628830,
+              "rmse": 1.7612,
+              "mae": 1.4103,
+              "bias": -0.4987
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 3539405,
+              "rmse": 1.7262,
+              "mae": 1.3413,
+              "bias": -0.5192
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 3521885,
+              "rmse": 1.7196,
+              "mae": 1.3541,
+              "bias": -0.362
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 3501810,
+              "rmse": 1.7989,
+              "mae": 1.4369,
+              "bias": -0.2657
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 3473340,
+              "rmse": 1.6965,
+              "mae": 1.3361,
+              "bias": -0.1514
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 3444870,
+              "rmse": 1.4476,
+              "mae": 1.1155,
+              "bias": -0.0865
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 3387930,
+              "rmse": 1.1443,
+              "mae": 0.9007,
+              "bias": -0.0232
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 3347050,
+              "rmse": 1.0983,
+              "mae": 0.8884,
+              "bias": 0.0084
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 3268575,
+              "rmse": 0.9439,
+              "mae": 0.7746,
+              "bias": 0.0951
+            }
+          ],
+          "prediction_file": "results/2021/predictions/hybrid_d1_evaluation_b_predictions.npy",
+          "prediction_sha256": "38e7c389d2b832625ba52d43b3f41d44bf36518fb7b71ffd79e1c87dc2728a87"
+        },
+        "B11": {
+          "overall_unweighted_rmse": 1.1806,
+          "overall_unweighted_mae": 0.9155,
+          "overall_unweighted_bias": -0.1726,
+          "pooled_rmse": 1.2604,
+          "pooled_mae": 0.8913,
+          "pooled_bias": -0.1709,
+          "total_valid_targets": 55216470,
+          "aggregates": {
+            "surface_0_30m": {
+              "rmse": 0.5855,
+              "mae": 0.3889,
+              "bias": -0.0569,
+              "valid_targets": 20331230
+            },
+            "thermocline_50_200m": {
+              "rmse": 1.7013,
+              "mae": 1.3473,
+              "bias": -0.404,
+              "valid_targets": 21436815
+            },
+            "deep_300_1000m": {
+              "rmse": 1.1794,
+              "mae": 0.924,
+              "bias": 0.0285,
+              "valid_targets": 13448425
+            }
+          },
+          "regions": {
+            "arabian_sea": {
+              "rmse": 1.3214,
+              "mae": 0.9117,
+              "bias": -0.3995,
+              "valid_targets": 34181885
+            },
+            "bay_of_bengal": {
+              "rmse": 1.1539,
+              "mae": 0.8644,
+              "bias": 0.2217,
+              "valid_targets": 19035115
+            }
+          },
+          "per_depth": [
+            {
+              "depth_index": 0,
+              "depth_m": 0.0,
+              "valid_target_count": 4142750,
+              "rmse": 0.4693,
+              "mae": 0.3283,
+              "bias": -0.019
+            },
+            {
+              "depth_index": 1,
+              "depth_m": 5.0,
+              "valid_target_count": 4142750,
+              "rmse": 0.47,
+              "mae": 0.3266,
+              "bias": -0.011
+            },
+            {
+              "depth_index": 2,
+              "depth_m": 10.0,
+              "valid_target_count": 4093475,
+              "rmse": 0.4749,
+              "mae": 0.3283,
+              "bias": -0.0242
+            },
+            {
+              "depth_index": 3,
+              "depth_m": 20.0,
+              "valid_target_count": 4025950,
+              "rmse": 0.6139,
+              "mae": 0.4107,
+              "bias": -0.0898
+            },
+            {
+              "depth_index": 4,
+              "depth_m": 30.0,
+              "valid_target_count": 3926305,
+              "rmse": 0.8296,
+              "mae": 0.5594,
+              "bias": -0.1455
+            },
+            {
+              "depth_index": 5,
+              "depth_m": 50.0,
+              "valid_target_count": 3771545,
+              "rmse": 1.5073,
+              "mae": 1.2101,
+              "bias": -0.3623
+            },
+            {
+              "depth_index": 6,
+              "depth_m": 75.0,
+              "valid_target_count": 3628830,
+              "rmse": 1.7632,
+              "mae": 1.413,
+              "bias": -0.539
+            },
+            {
+              "depth_index": 7,
+              "depth_m": 100.0,
+              "valid_target_count": 3539405,
+              "rmse": 1.7316,
+              "mae": 1.3485,
+              "bias": -0.5769
+            },
+            {
+              "depth_index": 8,
+              "depth_m": 125.0,
+              "valid_target_count": 3521885,
+              "rmse": 1.7187,
+              "mae": 1.3593,
+              "bias": -0.4544
+            },
+            {
+              "depth_index": 9,
+              "depth_m": 150.0,
+              "valid_target_count": 3501810,
+              "rmse": 1.7907,
+              "mae": 1.4317,
+              "bias": -0.3279
+            },
+            {
+              "depth_index": 10,
+              "depth_m": 200.0,
+              "valid_target_count": 3473340,
+              "rmse": 1.6926,
+              "mae": 1.3293,
+              "bias": -0.158
+            },
+            {
+              "depth_index": 11,
+              "depth_m": 300.0,
+              "valid_target_count": 3444870,
+              "rmse": 1.4463,
+              "mae": 1.1096,
+              "bias": -0.0937
+            },
+            {
+              "depth_index": 12,
+              "depth_m": 500.0,
+              "valid_target_count": 3387930,
+              "rmse": 1.159,
+              "mae": 0.9206,
+              "bias": 0.0539
+            },
+            {
+              "depth_index": 13,
+              "depth_m": 700.0,
+              "valid_target_count": 3347050,
+              "rmse": 1.1027,
+              "mae": 0.8902,
+              "bias": 0.0314
+            },
+            {
+              "depth_index": 14,
+              "depth_m": 1000.0,
+              "valid_target_count": 3268575,
+              "rmse": 0.9385,
+              "mae": 0.7667,
+              "bias": 0.1277
+            }
+          ],
+          "prediction_file": "results/2021/predictions/b11_evaluation_b_predictions.npy",
+          "prediction_sha256": "3469fdb0ea0f46bcfcc45b02e382e113e55fc2da5b00be225e3a70a5a13cb76c"
+        }
+      }
+    }
+  }
+}

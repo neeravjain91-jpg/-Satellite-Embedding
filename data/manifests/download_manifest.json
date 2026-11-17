@@ -13529,7 +13529,7 @@
     "status": "COMPLETE",
     "retry_count": 0,
     "error": null,
-    "timestamp": "2026-10-26T07:39:48.232202+00:00"
+    "timestamp": "2026-11-17T11:26:31.510040+00:00"
   },
   "GLORYS_THETAO_2019-02-01_2019-02-28": {
     "chunk_key": "GLORYS_THETAO_2019-02-01_2019-02-28",
@@ -31765,12 +31765,12 @@
     "bbox": "(5.0, 30.0, 45.0, 105.0)",
     "depth_range": "(0.0, 1000.0)",
     "output_file": "data/raw/argo/argo_profiles_2021-01-01_2021-09-09.csv",
-    "size": 64815377,
-    "checksum": "12056be4acaed126fa8a8e79c5883db3f66cc1968f678aedb5b10515b3f178e5",
+    "size": 64815545,
+    "checksum": "7199d37b3860ae3bdc57dd23cbfd37d6d309eda1bc7dfd60c02d7a4ab8059f90",
     "status": "COMPLETE",
     "retry_count": 0,
     "error": null,
-    "timestamp": "2026-10-26T14:21:48.612732+00:00"
+    "timestamp": "2026-11-17T11:23:24.087984+00:00"
   },
   "OSTIA_ANALYSED_SST_2021-09-10_2021-09-30": {
     "chunk_key": "OSTIA_ANALYSED_SST_2021-09-10_2021-09-30",
@@ -35901,6 +35901,6 @@
     "status": "COMPLETE",
     "retry_count": 0,
     "error": null,
-    "timestamp": "2026-10-26T15:02:13.694923+00:00"
+    "timestamp": "2026-11-17T11:23:52.324078+00:00"
   }
 }
