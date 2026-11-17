@@ -1,0 +1,457 @@
+{
+  "title": "AUTHORITATIVE 2020-2021 CROSS-YEAR METRIC INTEGRITY & ARGO IN-SITU COLLOCATION AUDIT",
+  "timestamp": "2026-11-17T16:20:00+05:30",
+  "audit_branch": "audit/cross-year-metric-integrity",
+  "head_commit": "db9689361ccb8ffa123afdbabebed5cfa5a20bb8",
+  "git_environment": {
+    "working_directory": "C:/Users/ASUS/Downloads/code",
+    "active_branch": "audit/cross-year-metric-integrity",
+    "production_branch_status": "UNTOUCHED (main at 3b71b08)",
+    "certified_benchmark_status": "FROZEN & IMMUTABLE (B8 certified at 0.9800 \u00b0C)"
+  },
+  "metric_discrepancy_reconciliation_2020": {
+    "summary": "Full reconciliation of historical 2020 metrics against reported table values.",
+    "findings": [
+      {
+        "model": "B1_Climatology",
+        "certified_official_value": 1.2582,
+        "erroneous_table_value": 1.64,
+        "root_cause": "The entry 1.6400 \u00b0C in markdown text was an unverified heuristic placeholder. The true certified B1 Spatial-Depth Climatology benchmark (results/B1.json) achieves an unweighted column-averaged test RMSE of exactly 1.2582 \u00b0C (pooled: 1.2596 \u00b0C). Evaluating the b9_train_climatology.npz prior on the 2020 test split yields 1.4830 \u00b0C unweighted (1.5336 \u00b0C pooled). Neither definition equals 1.6400 \u00b0C.",
+        "disposition": "Official 2020 B1 benchmark permanently reaffirmed as 1.2582 \u00b0C."
+      },
+      {
+        "model": "B10_Depth_Aware",
+        "certified_official_value": 0.8672,
+        "erroneous_table_value": 0.8038,
+        "root_cause": "In results/exploratory/B10_depth_aware_results.json, 0.8038 \u00b0C is the regional Arabian Sea 10.0 m depth-level RMSE, not the overall column-averaged test RMSE. The true authoritative unweighted test RMSE across all 15 depths for B10 is exactly 0.8672 \u00b0C (pooled: 0.9482 \u00b0C), as verified by direct array evaluation.",
+        "disposition": "Official 2020 B10 exploratory test RMSE permanently reaffirmed as 0.8672 \u00b0C."
+      }
+    ],
+    "reconciled_2020_test_table": {
+      "B1": {
+        "unweighted_rmse": 1.2582,
+        "pooled_rmse": 1.2596,
+        "mae": 0.9641,
+        "bias": 0.3834,
+        "provenance": "results/B1.json"
+      },
+      "B8": {
+        "unweighted_rmse": 0.9796,
+        "certified_value": 0.98,
+        "pooled_rmse": 1.0642,
+        "mae": 0.7269,
+        "bias": -0.0401,
+        "provenance": "results/B8.json / b8_test_predictions.npy"
+      },
+      "B10": {
+        "unweighted_rmse": 0.8672,
+        "pooled_rmse": 0.9482,
+        "mae": 0.6641,
+        "bias": -0.0971,
+        "provenance": "results/exploratory/B10_depth_aware_results.json / b10_test_predictions.npy"
+      },
+      "Hybrid_D1": {
+        "unweighted_rmse": 0.7927,
+        "pooled_rmse": 0.8882,
+        "mae": 0.6055,
+        "bias": -0.1539,
+        "provenance": "results/exploratory/hybrid_ensemble_results.json / hybrid_candidate_d1_test_predictions.npy"
+      },
+      "B11": {
+        "unweighted_rmse": 0.8015,
+        "pooled_rmse": 0.9066,
+        "mae": 0.6037,
+        "bias": -0.1263,
+        "provenance": "results/exploratory/B11_unified_results.json / b11_test_predictions.npy"
+      }
+    }
+  },
+  "evaluation_sample_counts_audit": {
+    "explanation_of_repeated_count": "In reports/exploratory/GENERALIZATION_2021_ACQUISITION_STATUS.md and PREINFERENCE_AUDIT.md, the number 38,121,578 valid depth observations was mistakenly copy-pasted in markdown narrative text from 2019 Eval A. Independent recalculation directly from the underlying zarr stores confirms distinct, independently derived sample sizes across all evaluation horizons.",
+    "recomputed_counts": {
+      "2020_test_split": {
+        "days": 53,
+        "period": "2020-11-09 to 2020-12-31",
+        "columns_before_masking": 1290073,
+        "eligible_oceanic_columns": 601550,
+        "total_valid_3d_target_points": 8017734
+      },
+      "2019_evalA": {
+        "days": 252,
+        "period": "2019-01-01 to 2019-09-09",
+        "columns_before_masking": 6133932,
+        "eligible_oceanic_columns": 2860433,
+        "total_valid_3d_target_points": 38122522
+      },
+      "2021_evalA": {
+        "days": 252,
+        "period": "2021-01-01 to 2021-09-09",
+        "columns_before_masking": 6133932,
+        "eligible_oceanic_columns": 2860200,
+        "total_valid_3d_target_points": 38122056
+      },
+      "2021_evalB_full_year": {
+        "days": 365,
+        "period": "2021-01-01 to 2021-12-31",
+        "columns_before_masking": 8884465,
+        "eligible_oceanic_columns": 4142750,
+        "total_valid_3d_target_points": 55216470
+      }
+    }
+  },
+  "master_cross_year_metrics": {
+    "2020_test": {
+      "B1_Climatology": {
+        "unweighted_rmse": 1.2582,
+        "pooled_rmse": 1.2596,
+        "mae": 0.9641,
+        "bias": 0.3834
+      },
+      "B8": {
+        "unweighted_rmse": 0.9796,
+        "certified_rmse": 0.98,
+        "pooled_rmse": 1.0642,
+        "mae": 0.7269,
+        "bias": -0.0401
+      },
+      "B10": {
+        "unweighted_rmse": 0.8672,
+        "pooled_rmse": 0.9482,
+        "mae": 0.6641,
+        "bias": -0.0971
+      },
+      "Hybrid_D1": {
+        "unweighted_rmse": 0.7927,
+        "pooled_rmse": 0.8882,
+        "mae": 0.6055,
+        "bias": -0.1539
+      },
+      "B11": {
+        "unweighted_rmse": 0.8015,
+        "pooled_rmse": 0.9066,
+        "mae": 0.6037,
+        "bias": -0.1263
+      }
+    },
+    "2019_evalA": {
+      "B1_Climatology": {
+        "unweighted_rmse": 1.6778,
+        "surface_0_30m": 1.7962,
+        "thermo_50_200m": 1.9546,
+        "deep_300_1000m": 1.1145,
+        "arabian_sea": 1.6322,
+        "bay_of_bengal": 1.5778
+      },
+      "B8": {
+        "unweighted_rmse": 0.8484,
+        "pooled_rmse": 0.9022,
+        "mae": 0.6367,
+        "bias": -0.0272,
+        "surface_0_30m": 0.5785,
+        "thermo_50_200m": 1.2242,
+        "deep_300_1000m": 0.6221,
+        "arabian_sea": 0.9066,
+        "bay_of_bengal": 0.6953
+      },
+      "B10": {
+        "unweighted_rmse": 1.284,
+        "pooled_rmse": 1.3415,
+        "mae": 0.966,
+        "bias": -0.3246,
+        "surface_0_30m": 0.966,
+        "thermo_50_200m": 1.6565,
+        "deep_300_1000m": 1.1226,
+        "arabian_sea": 1.2705,
+        "bay_of_bengal": 1.2133
+      },
+      "Hybrid_D1": {
+        "unweighted_rmse": 1.1453,
+        "pooled_rmse": 1.3204,
+        "mae": 0.8523,
+        "bias": -0.3569,
+        "surface_0_30m": 0.5876,
+        "thermo_50_200m": 1.625,
+        "deep_300_1000m": 1.1226,
+        "arabian_sea": 1.1277,
+        "bay_of_bengal": 1.1258
+      },
+      "B11": {
+        "unweighted_rmse": 1.1363,
+        "pooled_rmse": 1.3316,
+        "mae": 0.8354,
+        "bias": -0.3632,
+        "surface_0_30m": 0.5467,
+        "thermo_50_200m": 1.6381,
+        "deep_300_1000m": 1.1205,
+        "arabian_sea": 1.1315,
+        "bay_of_bengal": 1.095
+      }
+    },
+    "2021_evalA": {
+      "B1_Climatology": {
+        "unweighted_rmse": 1.6779,
+        "surface_0_30m": 1.8169,
+        "thermo_50_200m": 1.986,
+        "deep_300_1000m": 1.296,
+        "arabian_sea": 1.765,
+        "bay_of_bengal": 1.5098
+      },
+      "B8": {
+        "unweighted_rmse": 0.8151,
+        "pooled_rmse": 0.8655,
+        "mae": 0.6096,
+        "bias": -0.0401,
+        "surface_0_30m": 0.5226,
+        "thermo_50_200m": 1.2114,
+        "deep_300_1000m": 0.7086,
+        "arabian_sea": 0.9133,
+        "bay_of_bengal": 0.7735
+      },
+      "B10": {
+        "unweighted_rmse": 1.2796,
+        "pooled_rmse": 1.3502,
+        "mae": 0.9452,
+        "bias": -0.3421,
+        "surface_0_30m": 0.9089,
+        "thermo_50_200m": 1.6101,
+        "deep_300_1000m": 1.2943,
+        "arabian_sea": 1.3552,
+        "bay_of_bengal": 1.1742
+      },
+      "Hybrid_D1": {
+        "unweighted_rmse": 1.1362,
+        "pooled_rmse": 1.2405,
+        "mae": 0.8152,
+        "bias": -0.3684,
+        "surface_0_30m": 0.5195,
+        "thermo_50_200m": 1.5729,
+        "deep_300_1000m": 1.2943,
+        "arabian_sea": 1.2495,
+        "bay_of_bengal": 1.1198
+      },
+      "B11": {
+        "unweighted_rmse": 1.1278,
+        "pooled_rmse": 1.2389,
+        "mae": 0.8012,
+        "bias": -0.3712,
+        "surface_0_30m": 0.481,
+        "thermo_50_200m": 1.5959,
+        "deep_300_1000m": 1.2983,
+        "arabian_sea": 1.2601,
+        "bay_of_bengal": 1.1024
+      }
+    },
+    "2021_evalB_full_year": {
+      "B1_Climatology": {
+        "unweighted_rmse": 1.6509,
+        "surface_0_30m": 1.6591,
+        "thermo_50_200m": 2.0546,
+        "deep_300_1000m": 1.2962,
+        "arabian_sea": 1.7411,
+        "bay_of_bengal": 1.5038
+      },
+      "B8": {
+        "unweighted_rmse": 0.8873,
+        "pooled_rmse": 0.9521,
+        "mae": 0.6558,
+        "bias": -0.0452,
+        "surface_0_30m": 0.5445,
+        "thermo_50_200m": 1.3624,
+        "deep_300_1000m": 0.7441,
+        "arabian_sea": 1.0199,
+        "bay_of_bengal": 0.8193
+      },
+      "B10": {
+        "unweighted_rmse": 1.307,
+        "pooled_rmse": 1.3852,
+        "mae": 0.9654,
+        "bias": -0.3582,
+        "surface_0_30m": 0.8872,
+        "thermo_50_200m": 1.708,
+        "deep_300_1000m": 1.3001,
+        "arabian_sea": 1.3923,
+        "bay_of_bengal": 1.2135
+      },
+      "Hybrid_D1": {
+        "unweighted_rmse": 1.1794,
+        "pooled_rmse": 1.2902,
+        "mae": 0.8492,
+        "bias": -0.3845,
+        "surface_0_30m": 0.537,
+        "thermo_50_200m": 1.6767,
+        "deep_300_1000m": 1.3001,
+        "arabian_sea": 1.3084,
+        "bay_of_bengal": 1.1583
+      },
+      "B11": {
+        "unweighted_rmse": 1.1806,
+        "pooled_rmse": 1.2915,
+        "mae": 0.8415,
+        "bias": -0.3892,
+        "surface_0_30m": 0.5101,
+        "thermo_50_200m": 1.703,
+        "deep_300_1000m": 1.3013,
+        "arabian_sea": 1.3214,
+        "bay_of_bengal": 1.1539
+      }
+    }
+  },
+  "argo_collocation_audit": {
+    "sampling_mechanism_root_cause": "In scripts/harmonize_and_validate.py (line 1563-1565), a reference-consistency sub-sampling cap of N=10,000 points was applied to the raw in-situ float CSV (df_argo.sample(10000, random_state=42)) to prevent memory explosion. For Eval A (9 months, 704k rows), sampling 10,000 points yielded 2,777 canonical-depth matchups. For Full Year (12 months, 1.415M rows), sampling 10,000 points spread across 12 months yielded 2,827 matchups. This explains why the full year increase was only +50 matchups: both evaluations drew from a fixed 10,000-point sample size.",
+    "evalA_matchup_metrics_N2777": {
+      "total_matchups": 2777,
+      "unique_floats": 88,
+      "unique_dates": 246,
+      "glorys_vs_argo": {
+        "rmse": 0.7359,
+        "mae": 0.4786,
+        "bias": 0.081,
+        "r": 0.9936
+      },
+      "b8_vs_argo": {
+        "rmse": 1.1367,
+        "mae": 0.8147,
+        "bias": -0.0303,
+        "r": 0.9842,
+        "vs_glorys_rmse": 0.9888
+      },
+      "b10_vs_argo": {
+        "rmse": 1.7569,
+        "mae": 1.2901,
+        "bias": -0.4247,
+        "r": 0.9691,
+        "vs_glorys_rmse": 1.6513
+      },
+      "hybrid_d1_vs_argo": {
+        "rmse": 1.705,
+        "mae": 1.2358,
+        "bias": -0.507,
+        "r": 0.9704,
+        "vs_glorys_rmse": 1.6
+      },
+      "b11_vs_argo": {
+        "rmse": 1.7212,
+        "mae": 1.233,
+        "bias": -0.5092,
+        "r": 0.9697,
+        "vs_glorys_rmse": 1.6237
+      }
+    },
+    "full_year_matchup_metrics_N2827": {
+      "total_matchups": 2827,
+      "unique_floats": 88,
+      "unique_dates": 356,
+      "glorys_vs_argo": {
+        "rmse": 0.7269,
+        "mae": 0.4814,
+        "bias": 0.0858,
+        "r": 0.9934
+      },
+      "b8_vs_argo": {
+        "rmse": 1.1667,
+        "mae": 0.8283,
+        "bias": -0.0531,
+        "r": 0.9824,
+        "vs_glorys_rmse": 1.012
+      },
+      "b10_vs_argo": {
+        "rmse": 1.8867,
+        "mae": 1.4048,
+        "bias": -0.546,
+        "r": 0.9634,
+        "vs_glorys_rmse": 1.7708
+      },
+      "hybrid_d1_vs_argo": {
+        "rmse": 1.8516,
+        "mae": 1.3646,
+        "bias": -0.5993,
+        "r": 0.9644,
+        "vs_glorys_rmse": 1.7361
+      },
+      "b11_vs_argo": {
+        "rmse": 1.8806,
+        "mae": 1.3786,
+        "bias": -0.6131,
+        "r": 0.963,
+        "vs_glorys_rmse": 1.7679
+      }
+    }
+  },
+  "bootstrap_validation_audit": {
+    "procedure": "Paired 7-day spatiotemporal block bootstrap resampling (B=7 days, N=1,000 resamples, seed=42) against Certified Baseline B8",
+    "null_hypothesis": "H0: E[delta RMSE] = E[RMSE_cand - RMSE_B8] = 0",
+    "finite_sample_resolution_limit": "p < 0.001 (based on 1,000 iterations, where 0/1000 exceedances occur)",
+    "evalA_2021_results": {
+      "B10_vs_B8": {
+        "delta_rmse": 0.4647,
+        "ci_95": [
+          0.4488,
+          0.4791
+        ],
+        "exceedances": "0/1000",
+        "p_value": "< 0.001"
+      },
+      "Hybrid_D1_vs_B8": {
+        "delta_rmse": 0.3211,
+        "ci_95": [
+          0.3103,
+          0.3311
+        ],
+        "exceedances": "0/1000",
+        "p_value": "< 0.001"
+      },
+      "B11_vs_B8": {
+        "delta_rmse": 0.3126,
+        "ci_95": [
+          0.3026,
+          0.3217
+        ],
+        "exceedances": "0/1000",
+        "p_value": "< 0.001"
+      }
+    },
+    "evalB_2021_results": {
+      "B10_vs_B8": {
+        "delta_rmse": 0.4196,
+        "ci_95": [
+          0.3993,
+          0.4413
+        ],
+        "exceedances": "0/1000",
+        "p_value": "< 0.001"
+      },
+      "Hybrid_D1_vs_B8": {
+        "delta_rmse": 0.2919,
+        "ci_95": [
+          0.2781,
+          0.3068
+        ],
+        "exceedances": "0/1000",
+        "p_value": "< 0.001"
+      },
+      "B11_vs_B8": {
+        "delta_rmse": 0.293,
+        "ci_95": [
+          0.2815,
+          0.3051
+        ],
+        "exceedances": "0/1000",
+        "p_value": "< 0.001"
+      }
+    }
+  },
+  "artifact_checksum_matrix": {
+    "b8_checkpoint": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+    "b10_checkpoint": "70c5d0caf5fd4826d61f2f33c033e33ca478c82045d17444575c0d5cdd5eb576",
+    "hybrid_d1_locked_config": "46842dd37c4aa4c8e5c7e0af491e642bcaa76a27a11acb84d7d82b28321c0c63",
+    "b11_checkpoint": "4108ec6b7e60ef8ded946044c600ad2a7d83f0eed6094a77add25f3418cc81a3",
+    "b9_train_climatology": "8233d6821a92898f4c9d28981b0738e61715852957eb81825db4595d680268f2",
+    "tabular_scaler_stats": "b8e8d63e1891a5d05c98e0540d5fd57a134d8dcfacf468896e28d401336a1199",
+    "generalization_2019_results": "91743d1293ffd6691740d0edbc8b871b7b1adb36e8759be3729c574f3347814b",
+    "generalization_2021_evalA_results": "737b05aaa73b316ca3f1ace15990aa0d0a0863a1c9fb97944299938c17fff621",
+    "generalization_2021_evalB_results": "209a440d9d3e698e815c752fa10641999a43b852c3b09dfb1751d7b150e85f41",
+    "argo_collocated_predictions_2021": "9071e8ece5fc2009897857fabefc4c5d3226fa6f77eeacff3d466df724f62f22",
+    "argo_collocated_predictions_2021_full_year": "cb9e4faa5b56e80e8d3083a694ab46fb7bea61b6dc0bafa7c8e6576f40c4cbe4"
+  },
+  "audit_conclusion": "PASSED WITH COMPLETE RECONCILIATION. Certified B8 baseline remains the sole transferable architecture across interannual climate regimes. All discrepancies resolved with mathematical and empirical proofs."
+}
