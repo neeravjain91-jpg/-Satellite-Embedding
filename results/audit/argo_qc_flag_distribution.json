@@ -1,0 +1,271 @@
+{
+  "metadata": {
+    "audit_title": "Complete Independent ARGO Quality Control Flag Distribution Audit",
+    "audit_timestamp": "2026-11-17T18:33:26.250131+00:00",
+    "source_archive": "IFREMER ERDDAP tabledap/ArgoFloats",
+    "query_endpoint": "https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats.csv",
+    "query_bbox": {
+      "lat_min": 5.0,
+      "lat_max": 30.0,
+      "lon_min": 45.0,
+      "lon_max": 105.0
+    },
+    "query_pressure_dbar": {
+      "pres_min": 0.0,
+      "pres_max": 1000.0
+    },
+    "available_qc_variables_in_erddap": [
+      "chla_qc",
+      "doxy_qc",
+      "molar_doxy_qc",
+      "nitrate_qc",
+      "position_qc",
+      "pres_adjusted_qc",
+      "pres_qc",
+      "profile_pres_qc",
+      "profile_psal_qc",
+      "profile_temp_qc",
+      "psal_adjusted_qc",
+      "psal_qc",
+      "temp_adjusted_qc",
+      "temp_doxy_qc",
+      "temp_qc",
+      "time_qc",
+      "turbidity_qc"
+    ],
+    "acquisition_script_inspected": "scripts/download_argo.py",
+    "acquisition_script_findings": {
+      "requested_columns": [
+        "platform_number",
+        "time",
+        "latitude",
+        "longitude",
+        "pres",
+        "temp",
+        "temp_qc"
+      ],
+      "pres_qc_requested_during_acquisition": false,
+      "position_qc_requested_during_acquisition": false,
+      "time_qc_requested_during_acquisition": false,
+      "prefilter_logic_lines_116_118": "df['quality_flag'] = pd.to_numeric(df['quality_flag'], errors='coerce').fillna(1).astype(int); df = df[df['quality_flag'].isin([1, 2])]",
+      "critical_methodological_disclosure": "scripts/download_argo.py only requested temp_qc (omitting pres_qc, position_qc, and time_qc), coerced non-numeric/missing temp_qc values to flag 1 via .fillna(1) (0 missing rows occurred in 2021), and prefiltered to quality_flag in {1, 2} prior to writing CSVs to disk. Therefore, the local CSV files in data/raw/argo/ are QC-prefiltered downloaded observations, NOT raw unfiltered ARGO data."
+    },
+    "prior_audit_extension_note": "The prior audit artifact (reconciled_argo_validation.json) sampled only January 2021 (92,329 unfiltered records). This closeout audit expands that to the COMPLETE 12-month 2021 Full Year live ERDDAP query (1,452,380 unfiltered records), reconciling bit-for-bit (1,405,355 + 9,746 = 1,415,101) with the frozen on-disk CSV."
+  },
+  "unfiltered_erddap_source_2021_full_year": {
+    "temporal_window": "2021-01-01T00:00:00Z to 2021-12-31T23:59:59Z",
+    "total_unfiltered_observations": 1452380,
+    "monthly_unfiltered_counts": {
+      "2021-01": 92329,
+      "2021-02": 82901,
+      "2021-03": 89320,
+      "2021-04": 81919,
+      "2021-05": 140818,
+      "2021-06": 144356,
+      "2021-07": 153503,
+      "2021-08": 141225,
+      "2021-09": 134650,
+      "2021-10": 142796,
+      "2021-11": 128407,
+      "2021-12": 120156
+    },
+    "temp_nan_count": 0,
+    "pres_nan_count": 0,
+    "temp_qc_distribution": {
+      "1": 1405355,
+      "2": 9746,
+      "3": 23061,
+      "4": 14218
+    },
+    "pres_qc_distribution": {
+      "1": 1442423,
+      "4": 9957
+    },
+    "position_qc_distribution": {
+      "1": 1439447,
+      "4": 1,
+      "8": 12932
+    },
+    "time_qc_distribution": {
+      "1": 1452380
+    },
+    "filter_retention_and_rejection": {
+      "strict_temp_qc_in_1_2": {
+        "retained": 1415101,
+        "rejected": 37279,
+        "retention_pct": 97.4332,
+        "missing_or_invalid_flag_count": 0
+      },
+      "strict_pres_qc_in_1_2": {
+        "retained": 1442423,
+        "rejected": 9957,
+        "retention_pct": 99.3144,
+        "missing_or_invalid_flag_count": 0
+      },
+      "strict_position_qc_in_1_2": {
+        "retained": 1439447,
+        "rejected": 12933,
+        "retention_pct": 99.1095,
+        "missing_or_invalid_flag_count": 0
+      },
+      "strict_time_qc_in_1_2": {
+        "retained": 1452380,
+        "rejected": 0,
+        "retention_pct": 100.0,
+        "missing_or_invalid_flag_count": 0
+      },
+      "download_argo_py_simulated_filter_with_fillna_1": {
+        "retained": 1415101,
+        "rejected": 37279,
+        "retention_pct": 97.4332,
+        "missing_or_non_numeric_temp_qc_coerced_to_1": 0,
+        "retained_with_nan_temp": 0,
+        "retained_but_failing_strict_pres_or_pos_qc": 11436
+      },
+      "combined_strict_temp_pres_pos_in_1_2": {
+        "retained": 1403665,
+        "rejected": 48715,
+        "retention_pct": 96.6459
+      },
+      "combined_strict_all_four_in_1_2": {
+        "retained": 1403665,
+        "rejected": 48715,
+        "retention_pct": 96.6459
+      },
+      "combined_breakdown": {
+        "temp_and_pres_good": 1415101,
+        "temp_good_but_pres_not_good": 0,
+        "temp_good_but_pos_not_good": 11436,
+        "temp_good_but_pres_or_pos_not_good": 11436
+      }
+    },
+    "combined_qc_tuple_counts": {
+      "temp=1|pres=1|pos=1": 1393919,
+      "temp=3|pres=1|pos=1": 22562,
+      "temp=1|pres=1|pos=8": 11436,
+      "temp=2|pres=1|pos=1": 9746,
+      "temp=4|pres=4|pos=1": 8986,
+      "temp=4|pres=1|pos=1": 4234,
+      "temp=4|pres=4|pos=8": 970,
+      "temp=3|pres=1|pos=8": 499,
+      "temp=4|pres=1|pos=8": 27,
+      "temp=4|pres=4|pos=4": 1
+    }
+  },
+  "five_stage_pipeline_funnel_2021_full_year": {
+    "stage_1_unfiltered_source_observations_live_erddap": 1452380,
+    "stage_2_qc_prefiltered_downloaded_observations_on_disk": 1415101,
+    "stage_2_vs_live_simulated_delta": 0,
+    "stage_2_delta_explanation": "Small difference (if any) between live ERDDAP query and frozen local CSV reflects routine delayed-mode ARGO GDAC archive updates/reprocessing on IFREMER ERDDAP between original acquisition and this independent closeout query.",
+    "stage_3_mapped_to_valid_model_ocean_columns": 1408201,
+    "stage_4_canonical_depth_matches_pre_dedup": 395346,
+    "stage_5_final_deduplicated_profile_depth_matchups": 49033
+  },
+  "on_disk_frozen_datasets_audit": {
+    "2021_full_year": {
+      "downloaded_csv_path": "data/raw/argo/argo_profiles_2021-01-01_2021-12-31.csv",
+      "downloaded_csv_sha256": "cdec4bc6fb4bf9c064703456410bd5bf1b418cb534f26a2a27764fec6a51e869",
+      "downloaded_csv_columns": [
+        "argo_id",
+        "time",
+        "latitude",
+        "longitude",
+        "depth",
+        "observed_temperature",
+        "quality_flag"
+      ],
+      "qc_prefiltered_downloaded_rows": 1415101,
+      "downloaded_quality_flag_distribution": {
+        "1": 1405355,
+        "2": 9746
+      },
+      "downloaded_temp_nan_count": 0,
+      "pres_qc_present_on_disk": false,
+      "position_qc_present_on_disk": false,
+      "time_qc_present_on_disk": false,
+      "mapped_to_model_ocean_columns": 1408201,
+      "canonical_depth_matches_pre_dedup": 395346,
+      "final_deduplicated_matchups": 49033,
+      "verified_unique_profile_depth_keys": 49033,
+      "duplicate_keys_count": 0,
+      "unique_floats": 90,
+      "unique_profiles": 3825,
+      "final_matchups_quality_flag_distribution": {
+        "1": 48823,
+        "2": 210
+      },
+      "collocated_csv_path": "data/processed/argo_collocated_predictions_2021_full_year_complete.csv",
+      "collocated_csv_sha256": "0047e3655f1662c3835cea9c6064780c7afa4c04a6d9366dd9fa651aa5fc0e0c"
+    },
+    "2021_evalA": {
+      "downloaded_csv_path": "data/raw/argo/argo_profiles_2021-01-01_2021-09-09.csv",
+      "downloaded_csv_sha256": "7199d37b3860ae3bdc57dd23cbfd37d6d309eda1bc7dfd60c02d7a4ab8059f90",
+      "downloaded_csv_columns": [
+        "argo_id",
+        "time",
+        "latitude",
+        "longitude",
+        "depth",
+        "observed_temperature",
+        "quality_flag"
+      ],
+      "qc_prefiltered_downloaded_rows": 936894,
+      "downloaded_quality_flag_distribution": {
+        "1": 927148,
+        "2": 9746
+      },
+      "downloaded_temp_nan_count": 0,
+      "pres_qc_present_on_disk": false,
+      "position_qc_present_on_disk": false,
+      "time_qc_present_on_disk": false,
+      "mapped_to_model_ocean_columns": 931104,
+      "canonical_depth_matches_pre_dedup": 262146,
+      "final_deduplicated_matchups": 34423,
+      "verified_unique_profile_depth_keys": 34423,
+      "duplicate_keys_count": 0,
+      "unique_floats": 90,
+      "unique_profiles": 2689,
+      "final_matchups_quality_flag_distribution": {
+        "1": 34213,
+        "2": 210
+      },
+      "collocated_csv_path": "data/processed/argo_collocated_predictions_2021_evalA_complete.csv",
+      "collocated_csv_sha256": "0387047a4d947e46688cda930d1f85e08fe50c4add81baa432469dbe2b8f039c"
+    },
+    "2019_evalA": {
+      "downloaded_csv_path": "data/raw/argo/argo_profiles_2019-01-01_2019-09-09.csv",
+      "downloaded_csv_sha256": "6ae1efb8b81ad138c22d773a98c25ac9a69257a51cadccb7bc37945bc29c3f04",
+      "downloaded_csv_columns": [
+        "argo_id",
+        "time",
+        "latitude",
+        "longitude",
+        "depth",
+        "observed_temperature",
+        "quality_flag"
+      ],
+      "qc_prefiltered_downloaded_rows": 781508,
+      "downloaded_quality_flag_distribution": {
+        "1": 771760,
+        "2": 9748
+      },
+      "downloaded_temp_nan_count": 0,
+      "pres_qc_present_on_disk": false,
+      "position_qc_present_on_disk": false,
+      "time_qc_present_on_disk": false,
+      "mapped_to_model_ocean_columns": 768190,
+      "canonical_depth_matches_pre_dedup": 218353,
+      "final_deduplicated_matchups": 37700,
+      "verified_unique_profile_depth_keys": 37700,
+      "duplicate_keys_count": 0,
+      "unique_floats": 125,
+      "unique_profiles": 2880,
+      "final_matchups_quality_flag_distribution": {
+        "1": 37515,
+        "2": 185
+      },
+      "collocated_csv_path": "data/processed/argo_collocated_predictions_2019_evalA_complete.csv",
+      "collocated_csv_sha256": "1ed63398ab510d252e5228f4a57c137ffe1dfc16048f660ff35dec503a2eb734"
+    }
+  }
+}

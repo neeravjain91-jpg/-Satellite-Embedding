@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "audit_title": "Final Epistemic Claim-Evidence Classification Matrix",
+    "audit_timestamp": "2026-11-17T18:36:45.712926+00:00",
+    "allowed_categories": [
+      "Directly demonstrated",
+      "Supported interpretation",
+      "Hypothesis requiring testing",
+      "Unsupported"
+    ],
+    "scoped_model_selection_statement": "B8 is the canonical model for the current evaluated research system. Other models are not selected for the current production baseline because of their weaker generalization and ARGO performance."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "topic": "Hybrid D1's 2020 advantage",
+      "empirical_statement": "On the frozen 2020 test partition (Days 313-365, N=601,550 columns), Locked Hybrid D1 achieves lower unweighted depth-wise RMSE (0.7927 C) than B8 (0.979638 C unrounded / 0.9797 C rounded-depth mean; Delta = -0.1870 C, 14-day block bootstrap 95% CI [-0.2134, -0.1399] C, p_two_sided = 0.001998).",
+      "classification": "Directly demonstrated",
+      "causal_guardrail": "The numerical superiority of Hybrid D1 on the 2020 test partition is directly demonstrated. However, attributing that advantage exclusively to intra-annual background persistence is a Supported interpretation (see C2), not a causal proof without controlled ablation of the reference field.",
+      "supporting_artifacts": [
+        "results/audit/reconciled_four_model_depth_metrics.json",
+        "results/audit/bootstrap_complete_comparison.json"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "topic": "The 2020 training-period reference field",
+      "empirical_statement": "The static reference field used by B10, Hybrid D1, and B11 (results/exploratory/b9_train_climatology.npz) was computed strictly from Days 0-252 of calendar year 2020. Referring to it as a multi-year climatology is unsupported; it is a single-year training-period reference field. Its close statistical alignment with Days 313-365 of 2020 and divergence in 2019/2021 provides a supported interpretation for why residual architectures perform strongly within 2020 yet degrade sharply in 2019 and 2021.",
+      "classification_subclaims": {
+        "single_year_origin_of_reference_field": "Directly demonstrated",
+        "calling_reference_field_a_multi_year_climatology": "Unsupported",
+        "reference_field_mismatch_explains_residual_degradation": "Supported interpretation"
+      },
+      "classification": "Supported interpretation",
+      "causal_guardrail": "The error pattern (deep RMSE tripling from ~0.395 C in 2020 to ~1.12-1.16 C in 2019/2021) is strongly consistent with static-reference drift, but causal isolation would require retraining B10/B11 with a multi-year or dynamically updated climatology.",
+      "supporting_artifacts": [
+        "results/exploratory/b9_train_climatology.npz",
+        "results/audit/reconciled_four_model_depth_metrics.json"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "topic": "Interannual deep-ocean drift",
+      "empirical_statement": "Across 300-1000 m, B10, Hybrid D1, and B11 exhibit large error increases from 2020 (~0.392-0.395 C) to 2019 (~1.121-1.123 C) and 2021 (~1.159-1.168 C), whereas B8 remains between 0.603 C and 0.720 C across all four evaluated horizons. Attributing this interannual shift specifically to 2019 positive IOD and 2021 La Nina water-mass displacement is consistent with Indian Ocean oceanography, but the current experiments do not isolate climate-mode water-mass advection from other interannual or reanalysis shifts.",
+      "classification_subclaims": {
+        "observed_deep_error_jump_in_residual_models_2019_2021": "Directly demonstrated",
+        "attribution_to_interannual_IOD_ENSO_deep_ocean_drift": "Supported interpretation",
+        "causal_proof_that_IOD_ENSO_alone_caused_model_drift": "Unsupported"
+      },
+      "classification": "Supported interpretation",
+      "causal_guardrail": "Consistency between error patterns and known 2019/2021 climate modes does not constitute causal proof of the physical mechanism.",
+      "supporting_artifacts": [
+        "results/audit/reconciled_four_model_depth_metrics.json",
+        "results/audit/reconciled_argo_validation.json"
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "topic": "Rossby/Kelvin wave coupling",
+      "empirical_statement": "Proposing that B8 generalizes across years specifically because its Conv2D+GRU layers learn first-baroclinic mode Rossby/Kelvin wave coupling between sea surface height (eta') and pycnocline displacement (h') is a physically motivated hypothesis. No feature-attribution ablation (e.g., permuting SSH or inspecting baroclinic wave phase propagation inside B8's latent space) has been executed to test this mechanism.",
+      "classification": "Hypothesis requiring testing",
+      "causal_guardrail": "Do NOT present Rossby/Kelvin wave coupling as proven or demonstrated merely because B8 uses SSH inputs and generalizes better out-of-year. Direct ablation and wave-decomposition diagnostics are required.",
+      "supporting_artifacts": [
+        "models/baselines.py",
+        "reports/audit/FINAL_AUDIT_CLOSEOUT_ADDENDUM.md"
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "topic": "GLORYS reference error",
+      "empirical_statement": "Against 49,033 deduplicated 2021 Full Year in-situ ARGO matchups, GLORYS12V1 exhibits a pooled RMSE of 0.7520 C (MAE 0.4842 C, bias +0.0951 C, R = 0.9945; thermocline RMSE 0.9707 C). This directly demonstrates that GLORYS is an imperfect assimilated numerical product rather than exact ocean ground truth. Characterizing GLORYS as an 'absolute ground-truth ceiling' or hard mathematical lower bound on ML error against ARGO is unsupported (an ML model trained with observational regularization or different inputs could in principle disagree with GLORYS in ways closer to ARGO).",
+      "classification_subclaims": {
+        "glorys_vs_argo_2021_rmse_0_7520_C": "Directly demonstrated",
+        "glorys_is_an_imperfect_training_proxy_with_empirical_discrepancy": "Supported interpretation",
+        "glorys_is_an_absolute_ground_truth_ceiling": "Unsupported"
+      },
+      "classification": "Directly demonstrated (empirical discrepancy) / Unsupported (absolute ceiling claim)",
+      "causal_guardrail": "Always report GLORYS vs ARGO (0.7520 C) as an empirical reanalysis reference benchmark, never as an absolute ground-truth ceiling.",
+      "supporting_artifacts": [
+        "results/audit/reconciled_argo_validation.json",
+        "results/audit/b8_glorys_argo_metric_reconciliation.json"
+      ]
+    },
+    {
+      "claim_id": "C6",
+      "topic": "Production model selection",
+      "empirical_statement": "B8 is the canonical model for the current evaluated research system. Other models (B10, Hybrid D1, B11) are not selected for the current production baseline because of their weaker out-of-year generalization and weaker in-situ ARGO performance across 2019 and 2021.",
+      "classification_subclaims": {
+        "b8_outperforms_b10_hybrid_d1_b11_in_2019_2021_glorys_and_argo": "Directly demonstrated",
+        "scoped_selection_of_b8_for_current_baseline": "Supported interpretation",
+        "permanent_indefinite_ban_on_residual_or_hybrid_architectures": "Unsupported"
+      },
+      "classification": "Directly demonstrated (comparative ranking) / Scoped engineering decision",
+      "causal_guardrail": "Replaces prior overstated 'permanently barred from production deployment' phrasing. Future residual or dual-branch designs trained with multi-year climatologies or observational constraints remain valid hypotheses requiring independent testing.",
+      "authoritative_scoped_decision": "B8 is the canonical model for the current evaluated research system. Other models are not selected for the current production baseline because of their weaker generalization and ARGO performance.",
+      "supporting_artifacts": [
+        "results/audit/reconciled_master_performance_matrix.json",
+        "results/audit/bootstrap_complete_comparison.json"
+      ]
+    }
+  ]
+}

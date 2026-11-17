@@ -1,0 +1,169 @@
+{
+  "manifest_version": "2.0-closeout",
+  "manifest_title": "Final Audit Closeout Versioned Reconciliation & Provenance Manifest (v2)",
+  "audit_timestamp": "2026-11-17T18:42:32.047557+00:00",
+  "git_branch": "audit/final-metric-reconciliation",
+  "parent_audit_commit": "578ee8ffdff58c3ae95f885151baadf3b9f17e63",
+  "base_research_commit": "5e55dbb",
+  "production_main_commit": "3b71b08122144224ad225c4012ec6459e457f22e",
+  "production_main_unchanged": true,
+  "previous_manifest": {
+    "version": "1.0",
+    "path": "results/audit/metric_reconciliation_manifest.json",
+    "sha256": "2ca4a4efd793a1e0611ca357f8d67d22560d346b53bd336fb90998100651bea2",
+    "preserved_unchanged": true,
+    "all_v1_artifact_checksums_verified_unchanged": true
+  },
+  "final_closeout_verdict": "CLOSED",
+  "verdict_rationale": "All 6 closeout issues and all 8 acceptance criteria are independently verified from source arrays, canonical Zarr stores, frozen ARGO CSVs, and live 12-month unfiltered IFREMER ERDDAP data with zero modification to checkpoints, prediction arrays, certified B8 benchmark, historical reports, v1 manifest, or main branch.",
+  "closeout_deliverables_checksums": {
+    "certified_b8_metric_reconciliation_json": {
+      "path": "results/audit/certified_b8_metric_reconciliation.json",
+      "sha256": "ca3630d080adce6ebd9dffb9defb06da64a9e35fe9597982e950ea74b43e9162",
+      "issue": "Issue 1"
+    },
+    "argo_qc_flag_distribution_json": {
+      "path": "results/audit/argo_qc_flag_distribution.json",
+      "sha256": "84ae630067ea9a5f3b98322d0d9ebb87ad8301f3df9c3ee38ed0f05b33f39d6a",
+      "issue": "Issue 2"
+    },
+    "b8_glorys_argo_metric_reconciliation_json": {
+      "path": "results/audit/b8_glorys_argo_metric_reconciliation.json",
+      "sha256": "b83110e2c1dccc5d568c7d82e6e2d69a8860eb06c17881276442ff5d0a3a0ec5",
+      "issue": "Issue 3"
+    },
+    "bootstrap_complete_comparison_json": {
+      "path": "results/audit/bootstrap_complete_comparison.json",
+      "sha256": "172afa57094c8189a6067ccdcd9524c27ddc65d5ae82b5f8581ef90a4dfb41a8",
+      "issue": "Issue 4"
+    },
+    "final_claim_evidence_matrix_json": {
+      "path": "results/audit/final_claim_evidence_matrix.json",
+      "sha256": "47bac6346c16e2c72c1e9ef4c51c91d4f65fec60f843fb1b92e0a1b95f267e9a",
+      "issue": "Issue 5"
+    },
+    "final_audit_closeout_addendum_md": {
+      "path": "reports/audit/FINAL_AUDIT_CLOSEOUT_ADDENDUM.md",
+      "sha256": "bf4fed45929cfb41a0dbe8b1cb82493558eca77fca8e817ded3522b2652848e2",
+      "issue": "Closeout Report (Issues 1-6)"
+    }
+  },
+  "closeout_verification_scripts_checksums": {
+    "audit_argo_unfiltered_qc_py": {
+      "path": "scripts/audit_argo_unfiltered_qc.py",
+      "sha256": "fc13fa46bfbdae26e0f173852b8d588f7e0060b7a21f97e43bad47c3c6a349de"
+    },
+    "generate_audit_closeout_artifacts_py": {
+      "path": "scripts/generate_audit_closeout_artifacts.py",
+      "sha256": "8f52ace0207e9f9d5f279d5981d383a95bd75222dbdb78a1b8024dc6445ebe93"
+    }
+  },
+  "additional_preserved_historical_artifacts": {
+    "certified_b8_json": {
+      "path": "results/B8.json",
+      "sha256": "9030942e3bc677be1bd4d3b0df707833f565a544ae69591dc9cb32a40fc707dd",
+      "unchanged": true
+    },
+    "original_research_report_md": {
+      "path": "reports/exploratory/FINAL_RESEARCH_RESULTS_AND_ARGO_VALIDATION.md",
+      "sha256": "7978cfa55318388ebe216a0b611b6a71b591ef5a1570298d8dcfa59bb4be2547",
+      "unchanged": true
+    }
+  },
+  "v1_manifest_checksum_reverification": {
+    "b8_test_predictions_npy": {
+      "path": "results/exploratory/b8_test_predictions.npy",
+      "v1_sha256": "980f9c00f9f0bb05d02e44455a988cab7dd311c2aab03abf92d082b80b1060bd",
+      "current_sha256": "980f9c00f9f0bb05d02e44455a988cab7dd311c2aab03abf92d082b80b1060bd",
+      "unchanged": true
+    },
+    "b10_test_predictions_npy": {
+      "path": "results/exploratory/b10_test_predictions.npy",
+      "v1_sha256": "804848cf343d380a8b7ec5a27187146022d5ec729d95c89a2fc85f75ef18d167",
+      "current_sha256": "804848cf343d380a8b7ec5a27187146022d5ec729d95c89a2fc85f75ef18d167",
+      "unchanged": true
+    },
+    "hybrid_candidate_d1_test_predictions_npy": {
+      "path": "results/exploratory/hybrid_candidate_d1_test_predictions.npy",
+      "v1_sha256": "1128c3cfc0ac2d6ad80e2085c6285f02930a0a9d8d9adc3b6f86657576e0efd9",
+      "current_sha256": "1128c3cfc0ac2d6ad80e2085c6285f02930a0a9d8d9adc3b6f86657576e0efd9",
+      "unchanged": true
+    },
+    "b11_test_predictions_npy": {
+      "path": "results/exploratory/b11_test_predictions.npy",
+      "v1_sha256": "9b744dd6d96d1b4de8ab63f146b67cc1f45488dfd5c8b696ef2c407ede1cab59",
+      "current_sha256": "9b744dd6d96d1b4de8ab63f146b67cc1f45488dfd5c8b696ef2c407ede1cab59",
+      "unchanged": true
+    },
+    "hybrid_d1_locked_config_json": {
+      "path": "results/exploratory/hybrid_d1_locked_config.json",
+      "v1_sha256": "46842dd37c4aa4c8e5c7e0af491e642bcaa76a27a11acb84d7d82b28321c0c63",
+      "current_sha256": "46842dd37c4aa4c8e5c7e0af491e642bcaa76a27a11acb84d7d82b28321c0c63",
+      "unchanged": true
+    },
+    "b8_checkpoint_pt": {
+      "path": "results/exploratory/b8_checkpoint.pt",
+      "v1_sha256": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+      "current_sha256": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+      "unchanged": true
+    },
+    "b10_checkpoint_pt": {
+      "path": "results/exploratory/b10_checkpoint.pt",
+      "v1_sha256": "70c5d0caf5fd4826d61f2f33c033e33ca478c82045d17444575c0d5cdd5eb576",
+      "current_sha256": "70c5d0caf5fd4826d61f2f33c033e33ca478c82045d17444575c0d5cdd5eb576",
+      "unchanged": true
+    },
+    "b11_checkpoint_pt": {
+      "path": "results/exploratory/b11_checkpoint.pt",
+      "v1_sha256": "4108ec6b7e60ef8ded946044c600ad2a7d83f0eed6094a77add25f3418cc81a3",
+      "current_sha256": "4108ec6b7e60ef8ded946044c600ad2a7d83f0eed6094a77add25f3418cc81a3",
+      "unchanged": true
+    },
+    "tabular_scaler_stats_json": {
+      "path": "data/metadata/tabular_scaler_stats.json",
+      "v1_sha256": "b8e8d63e1891a5d05c98e0540d5fd57a134d8dcfacf468896e28d401336a1199",
+      "current_sha256": "b8e8d63e1891a5d05c98e0540d5fd57a134d8dcfacf468896e28d401336a1199",
+      "unchanged": true
+    },
+    "b9_train_climatology_npz": {
+      "path": "results/exploratory/b9_train_climatology.npz",
+      "v1_sha256": "8233d6821a92898f4c9d28981b0738e61715852957eb81825db4595d680268f2",
+      "current_sha256": "8233d6821a92898f4c9d28981b0738e61715852957eb81825db4595d680268f2",
+      "unchanged": true
+    },
+    "argo_profiles_2021_full_year_csv": {
+      "path": "data/raw/argo/argo_profiles_2021-01-01_2021-12-31.csv",
+      "v1_sha256": "cdec4bc6fb4bf9c064703456410bd5bf1b418cb534f26a2a27764fec6a51e869",
+      "current_sha256": "cdec4bc6fb4bf9c064703456410bd5bf1b418cb534f26a2a27764fec6a51e869",
+      "unchanged": true
+    },
+    "argo_collocated_predictions_2021_full_year_complete_csv": {
+      "path": "data/processed/argo_collocated_predictions_2021_full_year_complete.csv",
+      "v1_sha256": "0047e3655f1662c3835cea9c6064780c7afa4c04a6d9366dd9fa651aa5fc0e0c",
+      "current_sha256": "0047e3655f1662c3835cea9c6064780c7afa4c04a6d9366dd9fa651aa5fc0e0c",
+      "unchanged": true
+    },
+    "final_metric_reconciliation_audit_md": {
+      "path": "reports/audit/FINAL_METRIC_RECONCILIATION_AUDIT.md",
+      "v1_sha256": "1c13dde8537ef936f6ad8e45e571744d931059357e5a442b30242fe0a8fdeb74",
+      "current_sha256": "1c13dde8537ef936f6ad8e45e571744d931059357e5a442b30242fe0a8fdeb74",
+      "unchanged": true
+    },
+    "final_research_results_and_argo_validation_reconciled_md": {
+      "path": "reports/exploratory/FINAL_RESEARCH_RESULTS_AND_ARGO_VALIDATION_RECONCILED.md",
+      "v1_sha256": "10cf13107dcc4c17d8e0c33e79b0fb9e6b04bd079627bc6959133af26d6f9b85",
+      "current_sha256": "10cf13107dcc4c17d8e0c33e79b0fb9e6b04bd079627bc6959133af26d6f9b85",
+      "unchanged": true
+    }
+  },
+  "closeout_acceptance_criteria": {
+    "criterion_1_certified_b8_reconciled": "PASS (0.9800 vs 0.979638 vs 0.9797 explained by training realization + intermediate 4-dec pre-rounding; 601,550 cols / 8,017,734 valid targets identical; results/B8.json untouched)",
+    "criterion_2_argo_unfiltered_qc_and_funnel": "PASS (Live 12-month 2021 ERDDAP 1,452,380 rows; exact 0-row delta vs 1,415,101 on-disk CSV; temp/pres/pos/time QC + 5-stage funnel verified)",
+    "criterion_3_b8_glorys_argo_reconciled": "PASS (0.8542 proven ungrounded transcription error across all 6 CSVs & definitions; 0.9401 C pooled N=49,033 designated authoritative)",
+    "criterion_4_five_separate_bootstrap_schemes": "PASS (Profile, Float, 3-day, 7-day, 14-day strictly separated; B=1000, seed=42, one/two-sided finite-sample p + centered-null; no p=0)",
+    "criterion_5_epistemic_matrix_and_guardrails": "PASS (All 6 topics classified; GLORYS ceiling claim retired; verbatim scoped B8 production selection statement adopted)",
+    "criterion_6_versioned_manifest_chain": "PASS (v2 manifest created referencing unchanged v1 manifest by SHA-256)",
+    "criterion_7_zero_mutation_of_frozen_history": "PASS (All 14 v1 input/output hashes verified unchanged; main 3b71b08 and commit 578ee8f preserved)",
+    "criterion_8_addendum_and_clean_commit": "PASS (FINAL_AUDIT_CLOSEOUT_ADDENDUM.md written, hashed, and ready for clean closeout commit)"
+  }
+}
