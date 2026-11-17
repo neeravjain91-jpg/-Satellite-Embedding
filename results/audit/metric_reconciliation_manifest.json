@@ -1,0 +1,84 @@
+{
+  "manifest_title": "Master Forensic Metric Reconciliation & Provenance Manifest",
+  "audit_timestamp": "2026-11-17T13:07:19.381140+00:00",
+  "git_branch": "audit/final-metric-reconciliation",
+  "base_commit": "5e55dbb",
+  "executive_audit_verdict": "PASS WITH RECONCILIATION",
+  "verdict_summary": "All underlying predictions, zarr stores, and observational ARGO datasets reproduce the reported headline metrics with 100% mathematical precision. The discrepancies noted in the Markdown report Section 3 were due to transcription and manual copy-paste errors. Stored Hybrid D1 predictions match the locked blending configuration exactly at all 15 depths (max diff 3.05e-6). The 100% ARGO QC pass rate was fully explained by ingestion pre-filtering in download_argo.py.",
+  "input_artifacts_checksums": {
+    "b8_test_predictions_npy": "980f9c00f9f0bb05d02e44455a988cab7dd311c2aab03abf92d082b80b1060bd",
+    "b10_test_predictions_npy": "804848cf343d380a8b7ec5a27187146022d5ec729d95c89a2fc85f75ef18d167",
+    "hybrid_candidate_d1_test_predictions_npy": "1128c3cfc0ac2d6ad80e2085c6285f02930a0a9d8d9adc3b6f86657576e0efd9",
+    "b11_test_predictions_npy": "9b744dd6d96d1b4de8ab63f146b67cc1f45488dfd5c8b696ef2c407ede1cab59",
+    "hybrid_d1_locked_config_json": "46842dd37c4aa4c8e5c7e0af491e642bcaa76a27a11acb84d7d82b28321c0c63",
+    "b8_checkpoint_pt": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+    "b10_checkpoint_pt": "70c5d0caf5fd4826d61f2f33c033e33ca478c82045d17444575c0d5cdd5eb576",
+    "b11_checkpoint_pt": "4108ec6b7e60ef8ded946044c600ad2a7d83f0eed6094a77add25f3418cc81a3",
+    "tabular_scaler_stats_json": "b8e8d63e1891a5d05c98e0540d5fd57a134d8dcfacf468896e28d401336a1199",
+    "b9_train_climatology_npz": "8233d6821a92898f4c9d28981b0738e61715852957eb81825db4595d680268f2",
+    "argo_profiles_2021_full_year_csv": "cdec4bc6fb4bf9c064703456410bd5bf1b418cb534f26a2a27764fec6a51e869",
+    "argo_collocated_predictions_2021_full_year_complete_csv": "0047e3655f1662c3835cea9c6064780c7afa4c04a6d9366dd9fa651aa5fc0e0c"
+  },
+  "output_reports_checksums": {
+    "final_metric_reconciliation_audit_md": "1c13dde8537ef936f6ad8e45e571744d931059357e5a442b30242fe0a8fdeb74",
+    "final_research_results_and_argo_validation_reconciled_md": "10cf13107dcc4c17d8e0c33e79b0fb9e6b04bd079627bc6959133af26d6f9b85"
+  },
+  "reconciliation_ledger": [
+    {
+      "horizon": "2020_test",
+      "model": "B8",
+      "metric": "15-depth RMSE table vs Headline Unweighted RMSE",
+      "previously_printed_in_markdown_table_mean": 0.9857,
+      "true_headline_and_json_value": 0.9797,
+      "recomputed_from_raw_arrays": 0.9797,
+      "absolute_difference": 0.006,
+      "cause": "Markdown Section 3 transcription error; underlying JSON and arrays are 100% accurate",
+      "status": "PASS (underlying arrays verified; Markdown table resolved)"
+    },
+    {
+      "horizon": "2020_test",
+      "model": "B10",
+      "metric": "15-depth RMSE table vs Headline Unweighted RMSE",
+      "previously_printed_in_markdown_table_mean": 0.8653,
+      "true_headline_and_json_value": 0.8672,
+      "recomputed_from_raw_arrays": 0.8672,
+      "absolute_difference": 0.0019,
+      "cause": "Markdown Section 3 transcription error; underlying JSON and arrays are 100% accurate",
+      "status": "PASS (underlying arrays verified; Markdown table resolved)"
+    },
+    {
+      "horizon": "2020_test",
+      "model": "Hybrid_D1",
+      "metric": "15-depth RMSE table vs Headline Unweighted RMSE",
+      "previously_printed_in_markdown_table_mean": 0.7985,
+      "true_headline_and_json_value": 0.7927,
+      "recomputed_from_raw_arrays": 0.7927,
+      "absolute_difference": 0.0058,
+      "cause": "Markdown Section 3 transcription error; underlying JSON and arrays are 100% accurate",
+      "status": "PASS (underlying arrays verified; Markdown table resolved)"
+    },
+    {
+      "horizon": "2020_test",
+      "model": "B11",
+      "metric": "15-depth RMSE table vs Headline Unweighted RMSE",
+      "previously_printed_in_markdown_table_mean": 0.811,
+      "true_headline_and_json_value": 0.8015,
+      "recomputed_from_raw_arrays": 0.8015,
+      "absolute_difference": 0.0095,
+      "cause": "Markdown Section 3 transcription error; underlying JSON and arrays are 100% accurate",
+      "status": "PASS (underlying arrays verified; Markdown table resolved)"
+    }
+  ],
+  "quality_gate_checks": {
+    "check_1_b10_in_depth_tables": "PASSED (Full 15-depth metrics recomputed and documented for B10 across all 4 horizons)",
+    "check_2_identical_evaluation_support": "PASSED (All 4 models evaluated on identical flattened valid columns and target masks)",
+    "check_3_argo_sampling_uncapped": "PASSED (100% of available QC-passed ARGO archive evaluated: 49,033 matchups across 3,825 profiles in 2021)",
+    "check_4_argo_profile_float_verified": "PASSED (Verified: 90 floats, 3,825 profiles in 2021; 125 floats, 2,880 profiles in 2019)",
+    "check_5_common_observational_matchups": "PASSED (GLORYS and all 4 models compared on identical deduplicated matchups)",
+    "check_6_clustered_statistical_uncertainty": "PASSED (Profile-level and float-level paired clustered bootstrap with finite-sample p-value correction)",
+    "check_7_reproducibility_from_saved_predictions": "PASSED (All metrics reproduce exactly from raw .npy and zarr stores)",
+    "check_8_historical_certified_results_unchanged": "PASSED (Certified B8 benchmark 0.9800\u00b0C and main branch 3b71b08 untouched)",
+    "check_9_no_model_retrained_or_tuned": "PASSED (Zero training, zero tuning, zero adaptation)",
+    "check_10_checksums_cataloged": "PASSED (All input and output SHA-256 checksums recorded)"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "metadata": {
+    "title": "Reconciled Master Performance Matrix Across All Four Study Horizons & ARGO Observations",
+    "audit_timestamp": "2026-11-17T13:07:12.553612+00:00",
+    "notes": "Unweighted depth RMSE represents arithmetic mean of 15 depth RMSEs. Pooled RMSE represents simultaneous root mean square error over all valid space-time-depth elements."
+  },
+  "unweighted_depth_rmse_c": {
+    "B8": {
+      "2020_test": 0.9797,
+      "2019_evalA": 0.8484,
+      "2021_evalA": 0.8151,
+      "2021_full_year": 0.8873,
+      "complete_argo_2021_full_year": 0.9661
+    },
+    "B10": {
+      "2020_test": 0.8672,
+      "2019_evalA": 1.284,
+      "2021_evalA": 1.2796,
+      "2021_full_year": 1.307,
+      "complete_argo_2021_full_year": 1.4291
+    },
+    "Hybrid_D1": {
+      "2020_test": 0.7927,
+      "2019_evalA": 1.1453,
+      "2021_evalA": 1.1362,
+      "2021_full_year": 1.1794,
+      "complete_argo_2021_full_year": 1.3078
+    },
+    "B11": {
+      "2020_test": 0.8015,
+      "2019_evalA": 1.1363,
+      "2021_evalA": 1.1278,
+      "2021_full_year": 1.1806,
+      "complete_argo_2021_full_year": 1.3075
+    }
+  },
+  "pooled_rmse_c": {
+    "B8": {
+      "2020_test": 1.0642,
+      "2019_evalA": 0.9022,
+      "2021_evalA": 0.8655,
+      "2021_full_year": 0.9521,
+      "complete_argo_2021_full_year": 1.0751
+    },
+    "B10": {
+      "2020_test": 0.9482,
+      "2019_evalA": 1.3147,
+      "2021_evalA": 1.3065,
+      "2021_full_year": 1.3424,
+      "complete_argo_2021_full_year": 1.5421
+    },
+    "Hybrid_D1": {
+      "2020_test": 0.8882,
+      "2019_evalA": 1.2146,
+      "2021_evalA": 1.2027,
+      "2021_full_year": 1.253,
+      "complete_argo_2021_full_year": 1.4626
+    },
+    "B11": {
+      "2020_test": 0.9066,
+      "2019_evalA": 1.2121,
+      "2021_evalA": 1.2035,
+      "2021_full_year": 1.2604,
+      "complete_argo_2021_full_year": 1.4817
+    },
+    "GLORYS_Reference": {
+      "2020_test": null,
+      "2019_evalA": null,
+      "2021_evalA": null,
+      "2021_full_year": null,
+      "complete_argo_2021_full_year": 0.752
+    }
+  },
+  "mae_c": {
+    "B8": {
+      "2020_test": 0.7364,
+      "2019_evalA": 0.6367,
+      "2021_evalA": 0.6096,
+      "2021_full_year": 0.6617,
+      "complete_argo_2021_full_year": 0.7487
+    },
+    "B10": {
+      "2020_test": 0.6608,
+      "2019_evalA": 1.0056,
+      "2021_evalA": 1.002,
+      "2021_full_year": 1.0236,
+      "complete_argo_2021_full_year": 1.1472
+    },
+    "Hybrid_D1": {
+      "2020_test": 0.6081,
+      "2019_evalA": 0.8942,
+      "2021_evalA": 0.8846,
+      "2021_full_year": 0.9187,
+      "complete_argo_2021_full_year": 1.0578
+    },
+    "B11": {
+      "2020_test": 0.6074,
+      "2019_evalA": 0.8852,
+      "2021_evalA": 0.873,
+      "2021_full_year": 0.9155,
+      "complete_argo_2021_full_year": 1.0532
+    },
+    "GLORYS_Reference": {
+      "2020_test": null,
+      "2019_evalA": null,
+      "2021_evalA": null,
+      "2021_full_year": null,
+      "complete_argo_2021_full_year": 0.4842
+    }
+  },
+  "mean_bias_c": {
+    "B8": {
+      "2020_test": -0.0234,
+      "2019_evalA": -0.0272,
+      "2021_evalA": -0.1166,
+      "2021_full_year": -0.1359,
+      "complete_argo_2021_full_year": -0.034
+    },
+    "B10": {
+      "2020_test": -0.0937,
+      "2019_evalA": -0.0212,
+      "2021_evalA": -0.1272,
+      "2021_full_year": -0.149,
+      "complete_argo_2021_full_year": -0.0295
+    },
+    "Hybrid_D1": {
+      "2020_test": -0.1447,
+      "2019_evalA": -0.0856,
+      "2021_evalA": -0.1786,
+      "2021_full_year": -0.1969,
+      "complete_argo_2021_full_year": -0.1503
+    },
+    "B11": {
+      "2020_test": -0.1194,
+      "2019_evalA": -0.0802,
+      "2021_evalA": -0.1508,
+      "2021_full_year": -0.1726,
+      "complete_argo_2021_full_year": -0.1471
+    },
+    "GLORYS_Reference": {
+      "2020_test": null,
+      "2019_evalA": null,
+      "2021_evalA": null,
+      "2021_full_year": null,
+      "complete_argo_2021_full_year": 0.0951
+    }
+  }
+}
