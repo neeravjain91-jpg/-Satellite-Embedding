@@ -1,0 +1,985 @@
+{
+  "generated_utc": "2026-11-18T17:02:15Z",
+  "corrected_bib_path": "results/remediation/bibliography/references_corrected.bib",
+  "corrected_bib_sha256": "ead3ae5ca5a07f1462fb8b66ccf4201b8feb604c90c591b21e2f766e10c336f8",
+  "historical_bib_untouched": "paper/ieee/references.bib",
+  "total_entries": 35,
+  "total_doi_entries": 33,
+  "total_doi_verified_live": 33,
+  "all_dois_verified": true,
+  "records": [
+    {
+      "index": 1,
+      "key": "lellouche2021glorys12",
+      "type": "article",
+      "doi": "10.3389/feart.2021.698876",
+      "bib_author": "Lellouche, Jean-Michel and Greiner, Eric and Bourdall{\\'e}-Badie, Romain and Garric, Gilles and Melet, Ang{\\'e}lique and Dr{\\'e}villon, Marie and Bricaud, Cl{\\'e}ment and Hamon, Mathieu and Le Galloudec, Olivier and Regnier, Charly and Candela, Tony and Testut, Charles-Emmanuel and Gasparin, Florent and Ruggiero, Giovanni and Benkiran, Mounir and Drillet, Yann and Le Traon, Pierre-Yves",
+      "bib_title": "The {Copernicus} Global 1/12$^\\circ$ Oceanic and Sea Ice {GLORYS12} Reanalysis",
+      "bib_year": "2021",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://www.frontiersin.org/articles/10.3389/feart.2021.698876/full",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "The Copernicus Global 1/12° Oceanic and Sea Ice GLORYS12 Reanalysis",
+          "container": "Frontiers in Earth Science",
+          "authors": [
+            "Jean-Michel, Lellouche",
+            "Eric, Greiner",
+            "Romain, Bourdallé-Badie",
+            "Gilles, Garric",
+            "Angélique, Melet",
+            "Marie, Drévillon",
+            "Clément, Bricaud",
+            "Mathieu, Hamon",
+            "Olivier, Le Galloudec",
+            "Charly, Regnier"
+          ],
+          "year": 2021,
+          "volume": "9",
+          "issue": null,
+          "page": "698876"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "key": "good2020ostia",
+      "type": "article",
+      "doi": "10.3390/rs12040720",
+      "bib_author": "Good, Simon and Fiedler, Emma and Mao, Chongyuan and Martin, Matthew J. and Maycock, Adam and Reid, Rebecca and Roberts-Jones, Jonah and Searle, Toby and Waters, Jennifer and While, James and Worsfold, Mark",
+      "bib_title": "The Current Configuration of the {OSTIA} System for Operational Production of Foundation Sea Surface Temperature and Ice Concentration Analyses",
+      "bib_year": "2020",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://www.mdpi.com/2072-4292/12/4/720",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "The Current Configuration of the OSTIA System for Operational Production of Foundation Sea Surface Temperature and Ice Concentration Analyses",
+          "container": "Remote Sensing",
+          "authors": [
+            "Good, Simon",
+            "Fiedler, Emma",
+            "Mao, Chongyuan",
+            "Martin, Matthew J.",
+            "Maycock, Adam",
+            "Reid, Rebecca",
+            "Roberts-Jones, Jonah",
+            "Searle, Toby",
+            "Waters, Jennifer",
+            "While, James"
+          ],
+          "year": 2020,
+          "volume": "12",
+          "issue": "4",
+          "page": "720"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "key": "donlon2012ostia",
+      "type": "article",
+      "doi": "10.1016/j.rse.2010.10.017",
+      "bib_author": "Donlon, Craig J. and Martin, Matthew and Stark, John and Roberts-Jones, Jonah and Fiedler, Emma and Wimmer, Werenfrid",
+      "bib_title": "The Operational Sea Surface Temperature and Sea Ice Analysis ({OSTIA}) System",
+      "bib_year": "2012",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://linkinghub.elsevier.com/retrieve/pii/S0034425711002197",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "The Operational Sea Surface Temperature and Sea Ice Analysis (OSTIA) system",
+          "container": "Remote Sensing of Environment",
+          "authors": [
+            "Donlon, Craig J.",
+            "Martin, Matthew",
+            "Stark, John",
+            "Roberts-Jones, Jonah",
+            "Fiedler, Emma",
+            "Wimmer, Werenfrid"
+          ],
+          "year": 2012,
+          "volume": "116",
+          "issue": null,
+          "page": "140-158"
+        }
+      }
+    },
+    {
+      "index": 4,
+      "key": "taburet2019duacs",
+      "type": "article",
+      "doi": "10.5194/os-15-1207-2019",
+      "bib_author": "",
+      "bib_title": "{DUACS DT2018}: 25 Years of Reprocessed Sea Level Altimetry Products",
+      "bib_year": "2019",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://os.copernicus.org/articles/15/1207/2019/",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "DUACS DT2018: 25 years of reprocessed  sea level altimetry products",
+          "container": "Ocean Science",
+          "authors": [
+            "Taburet, Guillaume",
+            "Sanchez-Roman, Antonio",
+            "Ballarotta, Maxime",
+            "Pujol, Marie-Isabelle",
+            "Legeais, Jean-François",
+            "Fournier, Florent",
+            "Faugere, Yannice",
+            "Dibarboure, Gerald"
+          ],
+          "year": 2019,
+          "volume": "15",
+          "issue": "5",
+          "page": "1207-1224"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "key": "droghei2018sss",
+      "type": "article",
+      "doi": "10.3389/fmars.2018.00084",
+      "bib_author": "Droghei, Riccardo and Buongiorno Nardelli, Bruno and Santoleri, Rosalia",
+      "bib_title": "A New Global Sea Surface Salinity and Density Dataset From Multivariate Observations (1993--2016)",
+      "bib_year": "2018",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "http://journal.frontiersin.org/article/10.3389/fmars.2018.00084/full",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "A New Global Sea Surface Salinity and Density Dataset From Multivariate Observations (1993–2016)",
+          "container": "Frontiers in Marine Science",
+          "authors": [
+            "Droghei, Riccardo",
+            "Buongiorno Nardelli, Bruno",
+            "Santoleri, Rosalia"
+          ],
+          "year": 2018,
+          "volume": "5",
+          "issue": null,
+          "page": "84"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "key": "bonjean2002oscar",
+      "type": "article",
+      "doi": "10.1175/1520-0485(2002)032<2938:DMAAOT>2.0.CO;2",
+      "bib_author": "Bonjean, Fabrice and Lagerloef, Gary S. E.",
+      "bib_title": "Diagnostic Model and Analysis of the Surface Currents in the Tropical {Pacific Ocean}",
+      "bib_year": "2002",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "http://journals.ametsoc.org/doi/10.1175/1520-0485(2002)032<2938:DMAAOT>2.0.CO;2",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Diagnostic Model and Analysis of the Surface Currents in the Tropical Pacific Ocean",
+          "container": "Journal of Physical Oceanography",
+          "authors": [
+            "Bonjean, Fabrice",
+            "Lagerloef, Gary S. E."
+          ],
+          "year": 2002,
+          "volume": "32",
+          "issue": "10",
+          "page": "2938-2954"
+        }
+      }
+    },
+    {
+      "index": 7,
+      "key": "atlas2011ccmp",
+      "type": "article",
+      "doi": "10.1175/2010BAMS2946.1",
+      "bib_author": "Atlas, Robert and Hoffman, Ross N. and Ardizzone, Joseph and Leidner, S. Mark and Jusem, Juan Carlos and Smith, Deborah K. and Gombos, Daniel",
+      "bib_title": "A Cross-Calibrated, Multiplatform Ocean Surface Wind Velocity Product for Meteorological and Oceanographic Applications",
+      "bib_year": "2011",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "http://journals.ametsoc.org/doi/10.1175/2010BAMS2946.1",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "A Cross-calibrated, Multiplatform Ocean Surface Wind Velocity Product for Meteorological and Oceanographic Applications",
+          "container": "Bulletin of the American Meteorological Society",
+          "authors": [
+            "Atlas, Robert",
+            "Hoffman, Ross N.",
+            "Ardizzone, Joseph",
+            "Leidner, S. Mark",
+            "Jusem, Juan Carlos",
+            "Smith, Deborah K.",
+            "Gombos, Daniel"
+          ],
+          "year": 2011,
+          "volume": "92",
+          "issue": "2",
+          "page": "157-174"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "key": "mears2019ccmp",
+      "type": "article",
+      "doi": "10.1029/2019JC015367",
+      "bib_author": "Mears, Carl A. and Scott, Joel and Wentz, Frank J. and Ricciardulli, Lucrezia and Leidner, S. Mark and Hoffman, Ross and Atlas, Robert",
+      "bib_title": "A Near-Real-Time Version of the Cross-Calibrated Multiplatform ({CCMP}) Ocean Surface Wind Velocity Data Set",
+      "bib_year": "2019",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2019JC015367",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "A Near‐Real‐Time Version of the Cross‐Calibrated Multiplatform (CCMP) Ocean Surface Wind Velocity Data Set",
+          "container": "Journal of Geophysical Research: Oceans",
+          "authors": [
+            "Mears, Carl A.",
+            "Scott, Joel",
+            "Wentz, Frank J.",
+            "Ricciardulli, Lucrezia",
+            "Leidner, S. Mark",
+            "Hoffman, Ross",
+            "Atlas, Robert"
+          ],
+          "year": 2019,
+          "volume": "124",
+          "issue": "10",
+          "page": "6997-7010"
+        }
+      }
+    },
+    {
+      "index": 9,
+      "key": "mears2022ccmp_v3",
+      "type": "article",
+      "doi": "10.3390/rs14174230",
+      "bib_author": "Mears, Carl and Lee, Tong and Ricciardulli, Lucrezia and Wang, Xiaochun and Wentz, Frank",
+      "bib_title": "Improving the Accuracy of the Cross-Calibrated Multi-Platform ({CCMP}) Ocean Vector Winds",
+      "bib_year": "2022",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://www.mdpi.com/2072-4292/14/17/4230",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Improving the Accuracy of the Cross-Calibrated Multi-Platform (CCMP) Ocean Vector Winds",
+          "container": "Remote Sensing",
+          "authors": [
+            "Mears, Carl",
+            "Lee, Tong",
+            "Ricciardulli, Lucrezia",
+            "Wang, Xiaochun",
+            "Wentz, Frank"
+          ],
+          "year": 2022,
+          "volume": "14",
+          "issue": "17",
+          "page": "4230"
+        }
+      }
+    },
+    {
+      "index": 10,
+      "key": "roemmich2019argo",
+      "type": "article",
+      "doi": "10.3389/fmars.2019.00439",
+      "bib_author": "Roemmich, Dean and Alford, Matthew H. and Claustre, Herv{\\'e} and Johnson, Kenneth and King, Brian and Moum, James and Oke, Peter and Owens, W. Brechner and others",
+      "bib_title": "On the Future of {Argo}: A Global, Full-Depth, Multi-Disciplinary Array",
+      "bib_year": "2019",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://www.frontiersin.org/article/10.3389/fmars.2019.00439/full",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "On the Future of Argo: A Global, Full-Depth, Multi-Disciplinary Array",
+          "container": "Frontiers in Marine Science",
+          "authors": [
+            "Roemmich, Dean",
+            "Alford, Matthew H.",
+            "Claustre, Hervé",
+            "Johnson, Kenneth",
+            "King, Brian",
+            "Moum, James",
+            "Oke, Peter",
+            "Owens, W. Brechner",
+            "Pouliquen, Sylvie",
+            "Purkey, Sarah"
+          ],
+          "year": 2019,
+          "volume": "6",
+          "issue": null,
+          "page": "439"
+        }
+      }
+    },
+    {
+      "index": 11,
+      "key": "wong2020argo",
+      "type": "article",
+      "doi": "10.3389/fmars.2020.00700",
+      "bib_author": "Wong, Annie P. S. and Wijffels, Susan E. and Riser, Stephen C. and Pouliquen, Sylvie and Hosoda, Shigeki and Roemmich, Dean and Gilson, John and Johnson, Gregory C. and others",
+      "bib_title": "{Argo} Data 1999--2019: Two Million Temperature-Salinity Profiles and Subsurface Velocity Observations From a Global Array of Profiling Floats",
+      "bib_year": "2020",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://www.frontiersin.org/article/10.3389/fmars.2020.00700/full",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Argo Data 1999–2019: Two Million Temperature-Salinity Profiles and Subsurface Velocity Observations From a Global Array of Profiling Floats",
+          "container": "Frontiers in Marine Science",
+          "authors": [
+            "Wong, Annie P. S.",
+            "Wijffels, Susan E.",
+            "Riser, Stephen C.",
+            "Pouliquen, Sylvie",
+            "Hosoda, Shigeki",
+            "Roemmich, Dean",
+            "Gilson, John",
+            "Johnson, Gregory C.",
+            "Martini, Kim",
+            "Murphy, David J."
+          ],
+          "year": 2020,
+          "volume": "7",
+          "issue": null,
+          "page": "700"
+        }
+      }
+    },
+    {
+      "index": 12,
+      "key": "ali2004subsurface",
+      "type": "article",
+      "doi": "10.1029/2004GL021192",
+      "bib_author": "Ali, M. M. and Swain, D. and Weller, R. A.",
+      "bib_title": "Estimation of Ocean Subsurface Thermal Structure From Surface Parameters: A Neural Network Approach",
+      "bib_year": "2004",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2004GL021192",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Estimation of ocean subsurface thermal structure from surface parameters: A neural network approach",
+          "container": "Geophysical Research Letters",
+          "authors": [
+            "Ali, M. M.",
+            "Swain, D.",
+            "Weller, R. A."
+          ],
+          "year": 2004,
+          "volume": "31",
+          "issue": "20",
+          "page": "2004GL021192"
+        }
+      }
+    },
+    {
+      "index": 13,
+      "key": "su2015indian",
+      "type": "article",
+      "doi": "10.1016/j.rse.2015.01.001",
+      "bib_author": "Su, Hua and Wu, Xiangbai and Yan, Xiao-Hai and Kidwell, Autumn",
+      "bib_title": "Estimation of Subsurface Temperature Anomaly in the {Indian Ocean} During Recent Global Surface Warming Hiatus From Satellite Measurements: A Support Vector Machine Approach",
+      "bib_year": "2015",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://linkinghub.elsevier.com/retrieve/pii/S0034425715000103",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Estimation of subsurface temperature anomaly in the Indian Ocean during recent global surface warming hiatus from satellite measurements: A support vector machine approach",
+          "container": "Remote Sensing of Environment",
+          "authors": [
+            "Su, Hua",
+            "Wu, Xiangbai",
+            "Yan, Xiao-Hai",
+            "Kidwell, Autumn"
+          ],
+          "year": 2015,
+          "volume": "160",
+          "issue": null,
+          "page": "63-71"
+        }
+      }
+    },
+    {
+      "index": 14,
+      "key": "su2018jgr",
+      "type": "article",
+      "doi": "10.1002/2017JC013631",
+      "bib_author": "Su, Hua and Li, Wene and Yan, Xiao-Hai",
+      "bib_title": "Retrieving Temperature Anomaly in the Global Subsurface and Deeper Ocean From Satellite Observations",
+      "bib_year": "2018",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2017JC013631",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Retrieving Temperature Anomaly in the Global Subsurface and Deeper Ocean From Satellite Observations",
+          "container": "Journal of Geophysical Research: Oceans",
+          "authors": [
+            "Su, Hua",
+            "Li, Wene",
+            "Yan, Xiao‐Hai"
+          ],
+          "year": 2018,
+          "volume": "123",
+          "issue": "1",
+          "page": "399-410"
+        }
+      }
+    },
+    {
+      "index": 15,
+      "key": "lu2019clustering",
+      "type": "article",
+      "doi": "10.1016/j.rse.2019.04.009",
+      "bib_author": "Lu, Wenfang and Su, Hua and Yang, Xin and Yan, Xiao-Hai",
+      "bib_title": "Subsurface Temperature Estimation From Remote Sensing Data Using a Clustering-Neural Network Method",
+      "bib_year": "2019",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://linkinghub.elsevier.com/retrieve/pii/S0034425719301464",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Subsurface temperature estimation from remote sensing data using a clustering-neural network method",
+          "container": "Remote Sensing of Environment",
+          "authors": [
+            "Lu, Wenfang",
+            "Su, Hua",
+            "Yang, Xin",
+            "Yan, Xiao-Hai"
+          ],
+          "year": 2019,
+          "volume": "229",
+          "issue": null,
+          "page": "213-222"
+        }
+      }
+    },
+    {
+      "index": 16,
+      "key": "han2019cnn",
+      "type": "article",
+      "doi": "10.1109/ACCESS.2019.2955957",
+      "bib_author": "Han, Mingxu and Feng, Yuan and Zhao, Xueli and Sun, Chunjian and Hong, Feng and Liu, Chao",
+      "bib_title": "A Convolutional Neural Network Using Surface Data to Predict Subsurface Temperatures in the {Pacific Ocean}",
+      "bib_year": "2019",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://ieeexplore.ieee.org/document/8913542/",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "A Convolutional Neural Network Using Surface Data to Predict Subsurface Temperatures in the Pacific Ocean",
+          "container": "IEEE Access",
+          "authors": [
+            "Han, Mingxu",
+            "Feng, Yuan",
+            "Zhao, Xueli",
+            "Sun, Chunjian",
+            "Hong, Feng",
+            "Liu, Chao"
+          ],
+          "year": 2019,
+          "volume": "7",
+          "issue": null,
+          "page": "172816-172829"
+        }
+      }
+    },
+    {
+      "index": 17,
+      "key": "su2021lstm",
+      "type": "article",
+      "doi": "10.1016/j.rse.2021.112465",
+      "bib_author": "Su, Hua and Zhang, Tianyi and Lin, Mengjing and Lu, Wenfang and Yan, Xiao-Hai",
+      "bib_title": "Predicting Subsurface Thermohaline Structure From Remote Sensing Data Based on Long Short-Term Memory Neural Networks",
+      "bib_year": "2021",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://linkinghub.elsevier.com/retrieve/pii/S0034425721001838",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Predicting subsurface thermohaline structure from remote sensing data based on long short-term memory neural networks",
+          "container": "Remote Sensing of Environment",
+          "authors": [
+            "Su, Hua",
+            "Zhang, Tianyi",
+            "Lin, Mengjing",
+            "Lu, Wenfang",
+            "Yan, Xiao-Hai"
+          ],
+          "year": 2021,
+          "volume": "260",
+          "issue": null,
+          "page": "112465"
+        }
+      }
+    },
+    {
+      "index": 18,
+      "key": "meng2023pgan",
+      "type": "article",
+      "doi": "10.1109/TNNLS.2021.3123968",
+      "bib_author": "Meng, Yuxin and Rigall, Eric and Chen, Xueen and Gao, Feng and Dong, Junyu and Chen, Sheng",
+      "bib_title": "Physics-Guided Generative Adversarial Networks for Sea Subsurface Temperature Prediction",
+      "bib_year": "2023",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://ieeexplore.ieee.org/document/9610615/",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Physics-Guided Generative Adversarial Networks for Sea Subsurface Temperature Prediction",
+          "container": "IEEE Transactions on Neural Networks and Learning Systems",
+          "authors": [
+            "Meng, Yuxin",
+            "Rigall, Eric",
+            "Chen, Xueen",
+            "Gao, Feng",
+            "Dong, Junyu",
+            "Chen, Sheng"
+          ],
+          "year": 2023,
+          "volume": "34",
+          "issue": "7",
+          "page": "3357-3370"
+        }
+      }
+    },
+    {
+      "index": 19,
+      "key": "cho2014gru",
+      "type": "inproceedings",
+      "doi": "10.3115/v1/D14-1179",
+      "bib_author": "Cho, Kyunghyun and van Merri{\\\"e}nboer, Bart and Gulcehre, Caglar and Bahdanau, Dzmitry and Bougares, Fethi and Schwenk, Holger and Bengio, Yoshua",
+      "bib_title": "Learning Phrase Representations Using {RNN} Encoder--Decoder for Statistical Machine Translation",
+      "bib_year": "2014",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "http://aclweb.org/anthology/D14-1179",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+          "container": "Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+          "authors": [
+            "Cho, Kyunghyun",
+            "van Merrienboer, Bart",
+            "Gulcehre, Caglar",
+            "Bahdanau, Dzmitry",
+            "Bougares, Fethi",
+            "Schwenk, Holger",
+            "Bengio, Yoshua"
+          ],
+          "year": 2014,
+          "volume": null,
+          "issue": null,
+          "page": "1724-1734"
+        }
+      }
+    },
+    {
+      "index": 20,
+      "key": "mcdougall2011gsw",
+      "type": "article",
+      "doi": null,
+      "bib_author": "McDougall, Trevor J. and Barker, Paul M.",
+      "bib_title": "Getting Started With {TEOS-10} and the {Gibbs Seawater (GSW)} Oceanographic Toolbox",
+      "bib_year": "2011",
+      "live_verification": {
+        "doi_resolves": null,
+        "note": "Non-DOI standard monograph / JSTOR classic"
+      }
+    },
+    {
+      "index": 21,
+      "key": "schott2001monsoon",
+      "type": "article",
+      "doi": "10.1016/S0079-6611(01)00083-0",
+      "bib_author": "Schott, Friedrich A. and McCreary, Julian P.",
+      "bib_title": "The Monsoon Circulation of the {Indian Ocean}",
+      "bib_year": "2001",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://linkinghub.elsevier.com/retrieve/pii/S0079661101000830",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "The monsoon circulation of the Indian Ocean",
+          "container": "Progress in Oceanography",
+          "authors": [
+            "Schott, Friedrich A.",
+            "McCreary, Julian P."
+          ],
+          "year": 2001,
+          "volume": "51",
+          "issue": "1",
+          "page": "1-123"
+        }
+      }
+    },
+    {
+      "index": 22,
+      "key": "saji1999iod",
+      "type": "article",
+      "doi": "10.1038/43854",
+      "bib_author": "Saji, N. H. and Goswami, B. N. and Vinayachandran, P. N. and Yamagata, T.",
+      "bib_title": "A Dipole Mode in the Tropical {Indian Ocean}",
+      "bib_year": "1999",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://www.nature.com/articles/43854",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "A dipole mode in the tropical Indian Ocean",
+          "container": "Nature",
+          "authors": [
+            "Saji, N. H.",
+            "Goswami, B. N.",
+            "Vinayachandran, P. N.",
+            "Yamagata, T."
+          ],
+          "year": 1999,
+          "volume": "401",
+          "issue": "6751",
+          "page": "360-363"
+        }
+      }
+    },
+    {
+      "index": 23,
+      "key": "thadathil2007barrier",
+      "type": "article",
+      "doi": "10.1029/2006JC003651",
+      "bib_author": "Thadathil, Pankajakshan and Muraleedharan, P. M. and Rao, R. R. and Somayajulu, Y. K. and Reddy, G. V. and Revichandran, C.",
+      "bib_title": "Observed Seasonal Variability of Barrier Layer in the {Bay of Bengal}",
+      "bib_year": "2007",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2006JC003651",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Observed seasonal variability of barrier layer in the Bay of Bengal",
+          "container": "Journal of Geophysical Research: Oceans",
+          "authors": [
+            "Thadathil, Pankajakshan",
+            "Muraleedharan, P. M.",
+            "Rao, R. R.",
+            "Somayajulu, Y. K.",
+            "Reddy, G. V.",
+            "Revichandran, C."
+          ],
+          "year": 2007,
+          "volume": "112",
+          "issue": "C2",
+          "page": "2006JC003651"
+        }
+      }
+    },
+    {
+      "index": 24,
+      "key": "kunsch1989bootstrap",
+      "type": "article",
+      "doi": "10.1214/aos/1176347265",
+      "bib_author": "K{\\\"u}nsch, Hans R.",
+      "bib_title": "The Jackknife and the Bootstrap for General Stationary Observations",
+      "bib_year": "1989",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://projecteuclid.org/journals/annals-of-statistics/volume-17/issue-3/The-Jackknife-and-the-Bootstrap-for-General-Stationary-Observations/10.1214/aos/1176347265.full",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "The Jackknife and the Bootstrap for General Stationary Observations",
+          "container": "The Annals of Statistics",
+          "authors": [
+            "Kunsch, Hans R."
+          ],
+          "year": 1989,
+          "volume": "17",
+          "issue": "3",
+          "page": "1217-1241"
+        }
+      }
+    },
+    {
+      "index": 25,
+      "key": "politis1994stationary",
+      "type": "article",
+      "doi": "10.1080/01621459.1994.10476870",
+      "bib_author": "Politis, Dimitris N. and Romano, Joseph P.",
+      "bib_title": "The Stationary Bootstrap",
+      "bib_year": "1994",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://www.tandfonline.com/doi/full/10.1080/01621459.1994.10476870",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "The Stationary Bootstrap",
+          "container": "Journal of the American Statistical Association",
+          "authors": [
+            "Politis, Dimitris N.",
+            "Romano, Joseph P."
+          ],
+          "year": 1994,
+          "volume": "89",
+          "issue": "428",
+          "page": "1303-1313"
+        }
+      }
+    },
+    {
+      "index": 26,
+      "key": "hall1991bootstrap",
+      "type": "article",
+      "doi": "10.2307/2532163",
+      "bib_author": "Hall, Peter and Wilson, Susan R.",
+      "bib_title": "Two Guidelines for Bootstrap Hypothesis Testing",
+      "bib_year": "1991",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://www.jstor.org/stable/2532163?origin=crossref",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Two Guidelines for Bootstrap Hypothesis Testing",
+          "container": "Biometrics",
+          "authors": [
+            "Hall, Peter",
+            "Wilson, Susan R."
+          ],
+          "year": 1991,
+          "volume": "47",
+          "issue": "2",
+          "page": "757"
+        }
+      }
+    },
+    {
+      "index": 27,
+      "key": "holm1979bonferroni",
+      "type": "article",
+      "doi": null,
+      "bib_author": "Holm, Sture",
+      "bib_title": "A Simple Sequentially Rejective Multiple Test Procedure",
+      "bib_year": "1979",
+      "live_verification": {
+        "doi_resolves": null,
+        "note": "Non-DOI standard monograph / JSTOR classic"
+      }
+    },
+    {
+      "index": 28,
+      "key": "phipson2010pvalue",
+      "type": "article",
+      "doi": "10.2202/1544-6115.1585",
+      "bib_author": "Phipson, Belinda and Smyth, Gordon K.",
+      "bib_title": "Permutation {P}-Values Should Never Be Zero: Calculating Exact {P}-Values When Permutations Are Randomly Drawn",
+      "bib_year": "2010",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://www.degruyterbrill.com/document/doi/10.2202/1544-6115.1585/html",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Permutation P-values Should Never Be Zero: Calculating Exact P-values When Permutations Are Randomly Drawn",
+          "container": "Statistical Applications in Genetics and Molecular Biology",
+          "authors": [
+            "Phipson, Belinda",
+            "Smyth, Gordon K"
+          ],
+          "year": 2010,
+          "volume": "9",
+          "issue": "1",
+          "page": null
+        }
+      }
+    },
+    {
+      "index": 29,
+      "key": "cmems_glorys12_product",
+      "type": "misc",
+      "doi": "10.48670/moi-00021",
+      "bib_author": "{European Union-Copernicus Marine Service}",
+      "bib_title": "Global Ocean Physics Reanalysis (\\nolinkurl{GLOBAL_MULTIYEAR_PHY_001_030}) [Dataset]",
+      "bib_year": "2018",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://resources.marine.copernicus.eu/product-detail/GLOBAL_MULTIYEAR_PHY_001_030/INFORMATION",
+        "registry": {
+          "source": "datacite",
+          "found": true,
+          "title": "Global Ocean Physics Reanalysis",
+          "publisher": "Mercator Ocean International",
+          "authors": [
+            "European Union-Copernicus Marine Service"
+          ],
+          "year": 2018
+        }
+      }
+    },
+    {
+      "index": 30,
+      "key": "cmems_ostia_product",
+      "type": "misc",
+      "doi": "10.48670/moi-00168",
+      "bib_author": "{European Union-Copernicus Marine Service}",
+      "bib_title": "Global Ocean {OSTIA} Sea Surface Temperature and Sea Ice Reprocessed (\\nolinkurl{SST_GLO_SST_L4_REP_OBSERVATIONS_010_011}) [Dataset]",
+      "bib_year": "2015",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://resources.marine.copernicus.eu/product-detail/SST_GLO_SST_L4_REP_OBSERVATIONS_010_011/INFORMATION",
+        "registry": {
+          "source": "datacite",
+          "found": true,
+          "title": "Global Ocean OSTIA Sea Surface Temperature and Sea Ice Reprocessed",
+          "publisher": "Mercator Ocean International",
+          "authors": [
+            "European Union-Copernicus Marine Service"
+          ],
+          "year": 2015
+        }
+      }
+    },
+    {
+      "index": 31,
+      "key": "cmems_sss_product",
+      "type": "misc",
+      "doi": "10.48670/moi-00051",
+      "bib_author": "{European Union-Copernicus Marine Service}",
+      "bib_title": "Multi Observation Global Ocean Sea Surface Salinity and Sea Surface Density (\\nolinkurl{MULTIOBS_GLO_PHY_S_SURFACE_MYNRT_015_013}) [Dataset]",
+      "bib_year": "2020",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://resources.marine.copernicus.eu/product-detail/MULTIOBS_GLO_PHY_S_SURFACE_MYNRT_015_013/INFORMATION",
+        "registry": {
+          "source": "datacite",
+          "found": true,
+          "title": "Multi Observation Global Ocean Sea Surface Salinity and Sea Surface Density",
+          "publisher": "Mercator Ocean International",
+          "authors": [
+            "European Union-Copernicus Marine Service"
+          ],
+          "year": 2020
+        }
+      }
+    },
+    {
+      "index": 32,
+      "key": "cmems_duacs_product",
+      "type": "misc",
+      "doi": "10.48670/moi-00145",
+      "bib_author": "{Copernicus Climate Change Service}",
+      "bib_title": "Global Ocean Gridded {L4} Sea Surface Heights and Derived Variables Reprocessed (\\nolinkurl{SEALEVEL_GLO_PHY_CLIMATE_L4_MY_008_057}) [Dataset]",
+      "bib_year": "2021",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://resources.marine.copernicus.eu/product-detail/SEALEVEL_GLO_PHY_CLIMATE_L4_MY_008_057/INFORMATION",
+        "registry": {
+          "source": "datacite",
+          "found": true,
+          "title": "GLOBAL OCEAN GRIDDED L4 SEA SURFACE HEIGHTS AND DERIVED VARIABLES REPROCESSED (COPERNICUS CLIMATE CHANGE SERVICE)",
+          "publisher": "Mercator Ocean International ",
+          "authors": [
+            "Copernicus Climate Change Service"
+          ],
+          "year": 2021
+        }
+      }
+    },
+    {
+      "index": 33,
+      "key": "dohan2021oscar_product",
+      "type": "misc",
+      "doi": "10.5067/OSCAR-25F20",
+      "bib_author": "Dohan, Kathleen",
+      "bib_title": "Ocean Surface Current Analyses Real-Time ({OSCAR}) Surface Currents -- Final 0.25 Degree (Version 2.0, \\nolinkurl{OSCAR_L4_OC_FINAL_V2.0}) [Dataset]",
+      "bib_year": "2021",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://earthdata.nasa.gov/data/catalog/pocloud-oscar-l4-oc-final-v2.0-2.0",
+        "registry": {
+          "source": "datacite",
+          "found": true,
+          "title": "Ocean Surface Current Analyses Real-time (OSCAR) Surface Currents - Final 0.25 Degree (Version 2.0)",
+          "publisher": "NASA Physical Oceanography Distributed Active Archive Center",
+          "authors": [
+            "Dohan,  Kathleen"
+          ],
+          "year": 2021
+        }
+      }
+    },
+    {
+      "index": 34,
+      "key": "mears2022ccmp_product",
+      "type": "misc",
+      "doi": "10.5067/CCMP-6HW10M-L4V31",
+      "bib_author": "Mears, Carl and Lee, Tong and Ricciardulli, Lucrezia and Wang, Xiaochun and Wentz, Frank",
+      "bib_title": "{RSS} Cross-Calibrated Multi-Platform ({CCMP}) 6-Hourly Ocean Vector Wind Analysis on 0.25 Deg Grid, Version 3.1 (\\nolinkurl{CCMP_WINDS_10M6HR_L4_V3.1}) [Dataset]",
+      "bib_year": "2024",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://earthdata.nasa.gov/data/catalog/pocloud-ccmp-winds-10m6hr-l4-v3.1-3.1",
+        "registry": {
+          "source": "datacite",
+          "found": true,
+          "title": "RSS CCMP 6-Hourly 10 Meter Surface Winds Level 4 Version 3.1",
+          "publisher": "NASA Physical Oceanography Distributed Active Archive Center",
+          "authors": [
+            "RSS"
+          ],
+          "year": 2024
+        }
+      }
+    },
+    {
+      "index": 35,
+      "key": "argo2024gdac_product",
+      "type": "misc",
+      "doi": "10.17882/42182",
+      "bib_author": "{Argo}",
+      "bib_title": "Argo Float Data and Metadata From Global Data Assembly Centre ({Argo GDAC}) via {IFREMER ERDDAP} (\\nolinkurl{tabledap/ArgoFloats}) [Dataset]",
+      "bib_year": "2024",
+      "live_verification": {
+        "doi_resolves": true,
+        "target_url": "https://www.seanoe.org/data/00311/42182/",
+        "registry": {
+          "source": "crossref",
+          "found": true,
+          "title": "Argo ﬂoat data and metadata from Global Data Assembly Centre (Argo GDAC)",
+          "container": "",
+          "authors": [],
+          "year": null,
+          "volume": null,
+          "issue": null,
+          "page": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2027 @@
+{
+  "generated_utc": "2026-11-18T18:33:00Z",
+  "precision": "float64 internal accumulation across all metrics",
+  "canonical_basin_definitions": {
+    "arabian_sea": {
+      "name": "Arabian Sea",
+      "lat_bounds": [
+        5.0,
+        30.0
+      ],
+      "lon_bounds": [
+        45.0,
+        77.5
+      ],
+      "lon_rule": "45.00 <= lon <= 77.50",
+      "lat_rule": "5.00 <= lat <= 30.00"
+    },
+    "bay_of_bengal": {
+      "name": "Bay of Bengal",
+      "lat_bounds": [
+        5.0,
+        30.0
+      ],
+      "lon_bounds": [
+        77.5,
+        105.0
+      ],
+      "lon_rule": "77.50 < lon <= 105.00",
+      "lat_rule": "5.00 <= lat <= 30.00"
+    }
+  },
+  "multi_seed_summary_reference": "results/remediation/experiments/experiment_registry.json",
+  "horizons": {
+    "2020_test": {
+      "n_days": 53,
+      "n_columns": 601550,
+      "n_valid_3d": 8017734,
+      "models": {
+        "B8_frozen": {
+          "unweighted_15depth_rmse": 0.979638,
+          "pooled_3d_rmse": 1.064236,
+          "unweighted_15depth_mae": 0.736446,
+          "pooled_3d_mae": 0.726867,
+          "unweighted_15depth_bias": -0.02345,
+          "pooled_3d_bias": -0.040149,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.632025,
+            "thermocline_50_200m": 1.482653,
+            "deep_300_1000m": 0.736403
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 1.217783,
+            "arabian_sea_valid_targets": 5054133,
+            "bay_of_bengal": 0.731457,
+            "bay_of_bengal_valid_targets": 2963601
+          },
+          "per_depth_rmse": {
+            "0.0": 0.441469,
+            "5.0": 0.461168,
+            "10.0": 0.490982,
+            "20.0": 0.67716,
+            "30.0": 0.957558,
+            "50.0": 1.396328,
+            "75.0": 1.810771,
+            "100.0": 1.696261,
+            "125.0": 1.415688,
+            "150.0": 1.272851,
+            "200.0": 1.194489,
+            "300.0": 0.962733,
+            "500.0": 0.658702,
+            "700.0": 0.663133,
+            "1000.0": 0.59527
+          },
+          "per_depth_valid_counts": {
+            "0.0": 601550,
+            "5.0": 601550,
+            "10.0": 594395,
+            "20.0": 584590,
+            "30.0": 570121,
+            "50.0": 547649,
+            "75.0": 526926,
+            "100.0": 513941,
+            "125.0": 511397,
+            "150.0": 508482,
+            "200.0": 504348,
+            "300.0": 500214,
+            "500.0": 491946,
+            "700.0": 486010,
+            "1000.0": 474615
+          },
+          "prediction_file": "results\\remediation\\predictions\\b8_frozen_2020_test_predictions.npy",
+          "prediction_sha256": "48a7a907a9f04c39bd8be6cfced1e6da6cc2074108c64f43a5dc2aff42da7ab4"
+        },
+        "B9_corr": {
+          "unweighted_15depth_rmse": 0.867087,
+          "pooled_3d_rmse": 0.948209,
+          "unweighted_15depth_mae": 0.66056,
+          "pooled_3d_mae": 0.66382,
+          "unweighted_15depth_bias": -0.095678,
+          "pooled_3d_bias": -0.098648,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.807395,
+            "thermocline_50_200m": 1.263148,
+            "deep_300_1000m": 0.403368
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.964376,
+            "arabian_sea_valid_targets": 5054133,
+            "bay_of_bengal": 0.919982,
+            "bay_of_bengal_valid_targets": 2963601
+          },
+          "per_depth_rmse": {
+            "0.0": 0.76094,
+            "5.0": 0.737077,
+            "10.0": 0.731244,
+            "20.0": 0.790015,
+            "30.0": 0.996983,
+            "50.0": 1.270983,
+            "75.0": 1.506441,
+            "100.0": 1.475613,
+            "125.0": 1.293673,
+            "150.0": 1.108622,
+            "200.0": 0.753262,
+            "300.0": 0.522143,
+            "500.0": 0.328568,
+            "700.0": 0.36612,
+            "1000.0": 0.364618
+          },
+          "per_depth_valid_counts": {
+            "0.0": 601550,
+            "5.0": 601550,
+            "10.0": 594395,
+            "20.0": 584590,
+            "30.0": 570121,
+            "50.0": 547649,
+            "75.0": 526926,
+            "100.0": 513941,
+            "125.0": 511397,
+            "150.0": 508482,
+            "200.0": 504348,
+            "300.0": 500214,
+            "500.0": 491946,
+            "700.0": 486010,
+            "1000.0": 474615
+          },
+          "prediction_file": "results\\remediation\\predictions\\b9_corr_seed42_2020_test_predictions.npy",
+          "prediction_sha256": "0bf8991e183f1794cdb10d4a59fd53b63ca6d209fda17f4c89872c7dae71c6e8"
+        },
+        "B10_corr": {
+          "unweighted_15depth_rmse": 0.867169,
+          "pooled_3d_rmse": 0.948232,
+          "unweighted_15depth_mae": 0.660789,
+          "pooled_3d_mae": 0.664101,
+          "unweighted_15depth_bias": -0.093711,
+          "pooled_3d_bias": -0.097074,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.808439,
+            "thermocline_50_200m": 1.262695,
+            "deep_300_1000m": 0.402687
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.964627,
+            "arabian_sea_valid_targets": 5054133,
+            "bay_of_bengal": 0.919597,
+            "bay_of_bengal_valid_targets": 2963601
+          },
+          "per_depth_rmse": {
+            "0.0": 0.761562,
+            "5.0": 0.736978,
+            "10.0": 0.73372,
+            "20.0": 0.791094,
+            "30.0": 0.998167,
+            "50.0": 1.272306,
+            "75.0": 1.505578,
+            "100.0": 1.473361,
+            "125.0": 1.29235,
+            "150.0": 1.108649,
+            "200.0": 0.754703,
+            "300.0": 0.520752,
+            "500.0": 0.328263,
+            "700.0": 0.36504,
+            "1000.0": 0.365012
+          },
+          "per_depth_valid_counts": {
+            "0.0": 601550,
+            "5.0": 601550,
+            "10.0": 594395,
+            "20.0": 584590,
+            "30.0": 570121,
+            "50.0": 547649,
+            "75.0": 526926,
+            "100.0": 513941,
+            "125.0": 511397,
+            "150.0": 508482,
+            "200.0": 504348,
+            "300.0": 500214,
+            "500.0": 491946,
+            "700.0": 486010,
+            "1000.0": 474615
+          },
+          "prediction_file": "results\\remediation\\predictions\\b10_corr_seed42_2020_test_predictions.npy",
+          "prediction_sha256": "0bf8bfb86152a8b0a648ee31b9c5dd3f9b42a347195a523757be70e576fc32e9"
+        },
+        "Hybrid_D1_corr": {
+          "unweighted_15depth_rmse": 0.792668,
+          "pooled_3d_rmse": 0.888235,
+          "unweighted_15depth_mae": 0.608068,
+          "pooled_3d_mae": 0.605498,
+          "unweighted_15depth_bias": -0.144698,
+          "pooled_3d_bias": -0.153934,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.60896,
+            "thermocline_50_200m": 1.256484,
+            "deep_300_1000m": 0.402687
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.893083,
+            "arabian_sea_valid_targets": 5054133,
+            "bay_of_bengal": 0.879904,
+            "bay_of_bengal_valid_targets": 2963601
+          },
+          "per_depth_rmse": {
+            "0.0": 0.441469,
+            "5.0": 0.461168,
+            "10.0": 0.490982,
+            "20.0": 0.643312,
+            "30.0": 0.902512,
+            "50.0": 1.236863,
+            "75.0": 1.505578,
+            "100.0": 1.473361,
+            "125.0": 1.29235,
+            "150.0": 1.108649,
+            "200.0": 0.754703,
+            "300.0": 0.520752,
+            "500.0": 0.328263,
+            "700.0": 0.36504,
+            "1000.0": 0.365012
+          },
+          "per_depth_valid_counts": {
+            "0.0": 601550,
+            "5.0": 601550,
+            "10.0": 594395,
+            "20.0": 584590,
+            "30.0": 570121,
+            "50.0": 547649,
+            "75.0": 526926,
+            "100.0": 513941,
+            "125.0": 511397,
+            "150.0": 508482,
+            "200.0": 504348,
+            "300.0": 500214,
+            "500.0": 491946,
+            "700.0": 486010,
+            "1000.0": 474615
+          },
+          "prediction_file": "results\\remediation\\predictions\\hybrid_d1_corr_seed42_2020_test_predictions.npy",
+          "prediction_sha256": "6cd5b80dabc59cdee1e187b304f06c85fd6623656665cc06bf0fd9834e27811a"
+        },
+        "B11_corr": {
+          "unweighted_15depth_rmse": 0.80154,
+          "pooled_3d_rmse": 0.906625,
+          "unweighted_15depth_mae": 0.607391,
+          "pooled_3d_mae": 0.603665,
+          "unweighted_15depth_bias": -0.119377,
+          "pooled_3d_bias": -0.126305,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.623164,
+            "thermocline_50_200m": 1.283931,
+            "deep_300_1000m": 0.400097
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.917738,
+            "arabian_sea_valid_targets": 5054133,
+            "bay_of_bengal": 0.887351,
+            "bay_of_bengal_valid_targets": 2963601
+          },
+          "per_depth_rmse": {
+            "0.0": 0.411891,
+            "5.0": 0.405452,
+            "10.0": 0.428043,
+            "20.0": 0.6432,
+            "30.0": 1.021362,
+            "50.0": 1.333941,
+            "75.0": 1.495593,
+            "100.0": 1.487446,
+            "125.0": 1.318285,
+            "150.0": 1.119471,
+            "200.0": 0.790423,
+            "300.0": 0.519737,
+            "500.0": 0.329429,
+            "700.0": 0.351259,
+            "1000.0": 0.367567
+          },
+          "per_depth_valid_counts": {
+            "0.0": 601550,
+            "5.0": 601550,
+            "10.0": 594395,
+            "20.0": 584590,
+            "30.0": 570121,
+            "50.0": 547649,
+            "75.0": 526926,
+            "100.0": 513941,
+            "125.0": 511397,
+            "150.0": 508482,
+            "200.0": 504348,
+            "300.0": 500214,
+            "500.0": 491946,
+            "700.0": 486010,
+            "1000.0": 474615
+          },
+          "prediction_file": "results\\remediation\\predictions\\b11_corr_seed42_2020_test_predictions.npy",
+          "prediction_sha256": "9692855193b9ca6f055ae733669a9bfddd2ff87c6396fda8eca16eaf5fb6736e"
+        },
+        "B1_corr": {
+          "unweighted_15depth_rmse": 1.258234,
+          "pooled_3d_rmse": 1.452162,
+          "unweighted_15depth_mae": 0.964101,
+          "pooled_3d_mae": 0.964061,
+          "unweighted_15depth_bias": 0.383439,
+          "pooled_3d_bias": 0.390831,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 1.01123,
+            "thermocline_50_200m": 2.08303,
+            "deep_300_1000m": 0.44256
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 1.563674,
+            "arabian_sea_valid_targets": 5054133,
+            "bay_of_bengal": 1.239049,
+            "bay_of_bengal_valid_targets": 2963601
+          },
+          "per_depth_rmse": {
+            "0.0": 1.115808,
+            "5.0": 1.059515,
+            "10.0": 0.991273,
+            "20.0": 0.914471,
+            "30.0": 0.956611,
+            "50.0": 1.49251,
+            "75.0": 2.303368,
+            "100.0": 2.632924,
+            "125.0": 2.458852,
+            "150.0": 2.011739,
+            "200.0": 1.242127,
+            "300.0": 0.633703,
+            "500.0": 0.34108,
+            "700.0": 0.348613,
+            "1000.0": 0.370923
+          },
+          "per_depth_valid_counts": {
+            "0.0": 601550,
+            "5.0": 601550,
+            "10.0": 594395,
+            "20.0": 584590,
+            "30.0": 570121,
+            "50.0": 547649,
+            "75.0": 526926,
+            "100.0": 513941,
+            "125.0": 511397,
+            "150.0": 508482,
+            "200.0": 504348,
+            "300.0": 500214,
+            "500.0": 491946,
+            "700.0": 486010,
+            "1000.0": 474615
+          },
+          "prediction_file": "results\\remediation\\predictions\\b1_corr_2020_test_predictions.npy",
+          "prediction_sha256": "98ab4d2afc4e896ec3e561616b4b4d5c5a3cbf04d1ff078daab7d0361ddc2def"
+        }
+      }
+    },
+    "2019_evalA": {
+      "n_days": 252,
+      "n_columns": 2860433,
+      "n_valid_3d": 38122522,
+      "models": {
+        "B8_frozen": {
+          "unweighted_15depth_rmse": 0.848411,
+          "pooled_3d_rmse": 0.902206,
+          "unweighted_15depth_mae": 0.636747,
+          "pooled_3d_mae": 0.628711,
+          "unweighted_15depth_bias": -0.027224,
+          "pooled_3d_bias": -0.039149,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.589185,
+            "thermocline_50_200m": 1.232041,
+            "deep_300_1000m": 0.630608
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.968699,
+            "arabian_sea_valid_targets": 24030972,
+            "bay_of_bengal": 0.775776,
+            "bay_of_bengal_valid_targets": 14091550
+          },
+          "per_depth_rmse": {
+            "0.0": 0.488624,
+            "5.0": 0.48049,
+            "10.0": 0.494838,
+            "20.0": 0.623785,
+            "30.0": 0.804856,
+            "50.0": 1.074058,
+            "75.0": 1.313151,
+            "100.0": 1.395434,
+            "125.0": 1.339566,
+            "150.0": 1.227417,
+            "200.0": 0.995718,
+            "300.0": 0.77361,
+            "500.0": 0.600687,
+            "700.0": 0.592823,
+            "1000.0": 0.52111
+          },
+          "per_depth_valid_counts": {
+            "0.0": 2860433,
+            "5.0": 2860433,
+            "10.0": 2826180,
+            "20.0": 2779560,
+            "30.0": 2710764,
+            "50.0": 2603916,
+            "75.0": 2505384,
+            "100.0": 2443644,
+            "125.0": 2431548,
+            "150.0": 2417688,
+            "200.0": 2398032,
+            "300.0": 2378376,
+            "500.0": 2339064,
+            "700.0": 2310840,
+            "1000.0": 2256660
+          },
+          "prediction_file": "results\\remediation\\predictions\\b8_frozen_2019_evalA_predictions.npy",
+          "prediction_sha256": "a3903cf3d2b48b845096a2ffa7038cae8571c71fc6a7580b35d3a481be313027"
+        },
+        "B9_corr": {
+          "unweighted_15depth_rmse": 0.79936,
+          "pooled_3d_rmse": 0.878916,
+          "unweighted_15depth_mae": 0.596155,
+          "pooled_3d_mae": 0.594164,
+          "unweighted_15depth_bias": -0.02374,
+          "pooled_3d_bias": -0.021713,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.634036,
+            "thermocline_50_200m": 1.226268,
+            "deep_300_1000m": 0.408682
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.834861,
+            "arabian_sea_valid_targets": 24030972,
+            "bay_of_bengal": 0.949341,
+            "bay_of_bengal_valid_targets": 14091550
+          },
+          "per_depth_rmse": {
+            "0.0": 0.59572,
+            "5.0": 0.586845,
+            "10.0": 0.58266,
+            "20.0": 0.64561,
+            "30.0": 0.75,
+            "50.0": 1.043496,
+            "75.0": 1.396654,
+            "100.0": 1.468036,
+            "125.0": 1.358737,
+            "150.0": 1.161307,
+            "200.0": 0.795393,
+            "300.0": 0.52228,
+            "500.0": 0.342284,
+            "700.0": 0.356318,
+            "1000.0": 0.385052
+          },
+          "per_depth_valid_counts": {
+            "0.0": 2860433,
+            "5.0": 2860433,
+            "10.0": 2826180,
+            "20.0": 2779560,
+            "30.0": 2710764,
+            "50.0": 2603916,
+            "75.0": 2505384,
+            "100.0": 2443644,
+            "125.0": 2431548,
+            "150.0": 2417688,
+            "200.0": 2398032,
+            "300.0": 2378376,
+            "500.0": 2339064,
+            "700.0": 2310840,
+            "1000.0": 2256660
+          },
+          "prediction_file": "results\\remediation\\predictions\\b9_corr_seed42_2019_evalA_predictions.npy",
+          "prediction_sha256": "d76cec3a6f4b73f882341e2539894f319b7fced5baa20c444649dbc2520b89e6"
+        },
+        "B10_corr": {
+          "unweighted_15depth_rmse": 0.798988,
+          "pooled_3d_rmse": 0.878149,
+          "unweighted_15depth_mae": 0.595667,
+          "pooled_3d_mae": 0.593673,
+          "unweighted_15depth_bias": -0.021414,
+          "pooled_3d_bias": -0.019668,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.634206,
+            "thermocline_50_200m": 1.224723,
+            "deep_300_1000m": 0.408897
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.83509,
+            "arabian_sea_valid_targets": 24030972,
+            "bay_of_bengal": 0.947074,
+            "bay_of_bengal_valid_targets": 14091550
+          },
+          "per_depth_rmse": {
+            "0.0": 0.596048,
+            "5.0": 0.58716,
+            "10.0": 0.583052,
+            "20.0": 0.645863,
+            "30.0": 0.74967,
+            "50.0": 1.043445,
+            "75.0": 1.393164,
+            "100.0": 1.463528,
+            "125.0": 1.357699,
+            "150.0": 1.162132,
+            "200.0": 0.796214,
+            "300.0": 0.52236,
+            "500.0": 0.342413,
+            "700.0": 0.356307,
+            "1000.0": 0.38577
+          },
+          "per_depth_valid_counts": {
+            "0.0": 2860433,
+            "5.0": 2860433,
+            "10.0": 2826180,
+            "20.0": 2779560,
+            "30.0": 2710764,
+            "50.0": 2603916,
+            "75.0": 2505384,
+            "100.0": 2443644,
+            "125.0": 2431548,
+            "150.0": 2417688,
+            "200.0": 2398032,
+            "300.0": 2378376,
+            "500.0": 2339064,
+            "700.0": 2310840,
+            "1000.0": 2256660
+          },
+          "prediction_file": "results\\remediation\\predictions\\b10_corr_seed42_2019_evalA_predictions.npy",
+          "prediction_sha256": "97becbe79b1337e00d97cb7a5d3034d70dcccdbc07e5cdd934df23bfcf3d9ca8"
+        },
+        "Hybrid_D1_corr": {
+          "unweighted_15depth_rmse": 0.768329,
+          "pooled_3d_rmse": 0.854161,
+          "unweighted_15depth_mae": 0.570436,
+          "pooled_3d_mae": 0.565826,
+          "unweighted_15depth_bias": -0.087213,
+          "pooled_3d_bias": -0.092603,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.554876,
+            "thermocline_50_200m": 1.21753,
+            "deep_300_1000m": 0.408897
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.81291,
+            "arabian_sea_valid_targets": 24030972,
+            "bay_of_bengal": 0.920253,
+            "bay_of_bengal_valid_targets": 14091550
+          },
+          "per_depth_rmse": {
+            "0.0": 0.488624,
+            "5.0": 0.48049,
+            "10.0": 0.494838,
+            "20.0": 0.585618,
+            "30.0": 0.701327,
+            "50.0": 0.994447,
+            "75.0": 1.393164,
+            "100.0": 1.463528,
+            "125.0": 1.357699,
+            "150.0": 1.162132,
+            "200.0": 0.796214,
+            "300.0": 0.52236,
+            "500.0": 0.342413,
+            "700.0": 0.356307,
+            "1000.0": 0.38577
+          },
+          "per_depth_valid_counts": {
+            "0.0": 2860433,
+            "5.0": 2860433,
+            "10.0": 2826180,
+            "20.0": 2779560,
+            "30.0": 2710764,
+            "50.0": 2603916,
+            "75.0": 2505384,
+            "100.0": 2443644,
+            "125.0": 2431548,
+            "150.0": 2417688,
+            "200.0": 2398032,
+            "300.0": 2378376,
+            "500.0": 2339064,
+            "700.0": 2310840,
+            "1000.0": 2256660
+          },
+          "prediction_file": "results\\remediation\\predictions\\hybrid_d1_corr_seed42_2019_evalA_predictions.npy",
+          "prediction_sha256": "79763df0620eabab369639ba1398bad0bd086b82d89ec80105565fffb7f79a90"
+        },
+        "B11_corr": {
+          "unweighted_15depth_rmse": 0.777191,
+          "pooled_3d_rmse": 0.867841,
+          "unweighted_15depth_mae": 0.576449,
+          "pooled_3d_mae": 0.570962,
+          "unweighted_15depth_bias": -0.082077,
+          "pooled_3d_bias": -0.084214,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.55878,
+            "thermocline_50_200m": 1.240191,
+            "deep_300_1000m": 0.41057
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.824978,
+            "arabian_sea_valid_targets": 24030972,
+            "bay_of_bengal": 0.936423,
+            "bay_of_bengal_valid_targets": 14091550
+          },
+          "per_depth_rmse": {
+            "0.0": 0.447103,
+            "5.0": 0.449448,
+            "10.0": 0.461448,
+            "20.0": 0.599257,
+            "30.0": 0.776243,
+            "50.0": 1.042473,
+            "75.0": 1.381417,
+            "100.0": 1.485621,
+            "125.0": 1.403026,
+            "150.0": 1.188123,
+            "200.0": 0.806638,
+            "300.0": 0.517855,
+            "500.0": 0.355159,
+            "700.0": 0.36077,
+            "1000.0": 0.38328
+          },
+          "per_depth_valid_counts": {
+            "0.0": 2860433,
+            "5.0": 2860433,
+            "10.0": 2826180,
+            "20.0": 2779560,
+            "30.0": 2710764,
+            "50.0": 2603916,
+            "75.0": 2505384,
+            "100.0": 2443644,
+            "125.0": 2431548,
+            "150.0": 2417688,
+            "200.0": 2398032,
+            "300.0": 2378376,
+            "500.0": 2339064,
+            "700.0": 2310840,
+            "1000.0": 2256660
+          },
+          "prediction_file": "results\\remediation\\predictions\\b11_corr_seed42_2019_evalA_predictions.npy",
+          "prediction_sha256": "c3f561ef475b2836f43ac3ab3c5e25c03a126ec552d9a3f25949d3aaf6a3cb41"
+        },
+        "B1_corr": {
+          "unweighted_15depth_rmse": 1.258866,
+          "pooled_3d_rmse": 1.393834,
+          "unweighted_15depth_mae": 0.94615,
+          "pooled_3d_mae": 0.965514,
+          "unweighted_15depth_bias": 0.136829,
+          "pooled_3d_bias": 0.134897,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 1.551695,
+            "thermocline_50_200m": 1.61306,
+            "deep_300_1000m": 0.434793
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 1.439006,
+            "arabian_sea_valid_targets": 24030972,
+            "bay_of_bengal": 1.313222,
+            "bay_of_bengal_valid_targets": 14091550
+          },
+          "per_depth_rmse": {
+            "0.0": 1.681668,
+            "5.0": 1.652503,
+            "10.0": 1.598138,
+            "20.0": 1.470465,
+            "30.0": 1.312504,
+            "50.0": 1.208621,
+            "75.0": 1.626384,
+            "100.0": 1.960864,
+            "125.0": 1.949161,
+            "150.0": 1.672805,
+            "200.0": 1.057098,
+            "300.0": 0.584787,
+            "500.0": 0.360029,
+            "700.0": 0.369986,
+            "1000.0": 0.377979
+          },
+          "per_depth_valid_counts": {
+            "0.0": 2860433,
+            "5.0": 2860433,
+            "10.0": 2826180,
+            "20.0": 2779560,
+            "30.0": 2710764,
+            "50.0": 2603916,
+            "75.0": 2505384,
+            "100.0": 2443644,
+            "125.0": 2431548,
+            "150.0": 2417688,
+            "200.0": 2398032,
+            "300.0": 2378376,
+            "500.0": 2339064,
+            "700.0": 2310840,
+            "1000.0": 2256660
+          },
+          "prediction_file": "results\\remediation\\predictions\\b1_corr_2019_evalA_predictions.npy",
+          "prediction_sha256": "d2196aa7a5f7727e3ee4b6ce8c39b42a1faa17d1cc982de8ebd91dc520a8004f"
+        }
+      }
+    },
+    "2021_evalA": {
+      "n_days": 252,
+      "n_columns": 2860200,
+      "n_valid_3d": 38122056,
+      "models": {
+        "B8_frozen": {
+          "unweighted_15depth_rmse": 0.815077,
+          "pooled_3d_rmse": 0.865459,
+          "unweighted_15depth_mae": 0.609582,
+          "pooled_3d_mae": 0.601706,
+          "unweighted_15depth_bias": -0.116555,
+          "pooled_3d_bias": -0.122136,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.565478,
+            "thermocline_50_200m": 1.178777,
+            "deep_300_1000m": 0.614011
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.917998,
+            "arabian_sea_valid_targets": 24030972,
+            "bay_of_bengal": 0.767608,
+            "bay_of_bengal_valid_targets": 14091084
+          },
+          "per_depth_rmse": {
+            "0.0": 0.505323,
+            "5.0": 0.497577,
+            "10.0": 0.499931,
+            "20.0": 0.584187,
+            "30.0": 0.717387,
+            "50.0": 0.893846,
+            "75.0": 1.219352,
+            "100.0": 1.394104,
+            "125.0": 1.308727,
+            "150.0": 1.199747,
+            "200.0": 0.99323,
+            "300.0": 0.767161,
+            "500.0": 0.612876,
+            "700.0": 0.541775,
+            "1000.0": 0.490931
+          },
+          "per_depth_valid_counts": {
+            "0.0": 2860200,
+            "5.0": 2860200,
+            "10.0": 2826180,
+            "20.0": 2779560,
+            "30.0": 2710764,
+            "50.0": 2603916,
+            "75.0": 2505384,
+            "100.0": 2443644,
+            "125.0": 2431548,
+            "150.0": 2417688,
+            "200.0": 2398032,
+            "300.0": 2378376,
+            "500.0": 2339064,
+            "700.0": 2310840,
+            "1000.0": 2256660
+          },
+          "prediction_file": "results\\remediation\\predictions\\b8_frozen_2021_evalA_predictions.npy",
+          "prediction_sha256": "a5685745969263935610dfb7a719f71b6c0144daf33e8945c39dc01807ac63e2"
+        },
+        "B9_corr": {
+          "unweighted_15depth_rmse": 0.832835,
+          "pooled_3d_rmse": 0.911325,
+          "unweighted_15depth_mae": 0.625985,
+          "pooled_3d_mae": 0.622555,
+          "unweighted_15depth_bias": -0.130322,
+          "pooled_3d_bias": -0.125446,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.630999,
+            "thermocline_50_200m": 1.275735,
+            "deep_300_1000m": 0.46232
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.870851,
+            "arabian_sea_valid_targets": 24030972,
+            "bay_of_bengal": 0.976487,
+            "bay_of_bengal_valid_targets": 14091084
+          },
+          "per_depth_rmse": {
+            "0.0": 0.60857,
+            "5.0": 0.598579,
+            "10.0": 0.588504,
+            "20.0": 0.634382,
+            "30.0": 0.720553,
+            "50.0": 0.989868,
+            "75.0": 1.436516,
+            "100.0": 1.578943,
+            "125.0": 1.382946,
+            "150.0": 1.231103,
+            "200.0": 0.903839,
+            "300.0": 0.584485,
+            "500.0": 0.394814,
+            "700.0": 0.389324,
+            "1000.0": 0.450104
+          },
+          "per_depth_valid_counts": {
+            "0.0": 2860200,
+            "5.0": 2860200,
+            "10.0": 2826180,
+            "20.0": 2779560,
+            "30.0": 2710764,
+            "50.0": 2603916,
+            "75.0": 2505384,
+            "100.0": 2443644,
+            "125.0": 2431548,
+            "150.0": 2417688,
+            "200.0": 2398032,
+            "300.0": 2378376,
+            "500.0": 2339064,
+            "700.0": 2310840,
+            "1000.0": 2256660
+          },
+          "prediction_file": "results\\remediation\\predictions\\b9_corr_seed42_2021_evalA_predictions.npy",
+          "prediction_sha256": "8630e2a77801258710b64f847507bf82aeeb53aad80dfc3ee7abeceef7180d43"
+        },
+        "B10_corr": {
+          "unweighted_15depth_rmse": 0.831097,
+          "pooled_3d_rmse": 0.908984,
+          "unweighted_15depth_mae": 0.624582,
+          "pooled_3d_mae": 0.621189,
+          "unweighted_15depth_bias": -0.127415,
+          "pooled_3d_bias": -0.122904,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.630597,
+            "thermocline_50_200m": 1.271719,
+            "deep_300_1000m": 0.461863
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.869822,
+            "arabian_sea_valid_targets": 24030972,
+            "bay_of_bengal": 0.972136,
+            "bay_of_bengal_valid_targets": 14091084
+          },
+          "per_depth_rmse": {
+            "0.0": 0.607953,
+            "5.0": 0.598,
+            "10.0": 0.588153,
+            "20.0": 0.634466,
+            "30.0": 0.720009,
+            "50.0": 0.989343,
+            "75.0": 1.432323,
+            "100.0": 1.572153,
+            "125.0": 1.377597,
+            "150.0": 1.227518,
+            "200.0": 0.901744,
+            "300.0": 0.583214,
+            "500.0": 0.39443,
+            "700.0": 0.38902,
+            "1000.0": 0.450527
+          },
+          "per_depth_valid_counts": {
+            "0.0": 2860200,
+            "5.0": 2860200,
+            "10.0": 2826180,
+            "20.0": 2779560,
+            "30.0": 2710764,
+            "50.0": 2603916,
+            "75.0": 2505384,
+            "100.0": 2443644,
+            "125.0": 2431548,
+            "150.0": 2417688,
+            "200.0": 2398032,
+            "300.0": 2378376,
+            "500.0": 2339064,
+            "700.0": 2310840,
+            "1000.0": 2256660
+          },
+          "prediction_file": "results\\remediation\\predictions\\b10_corr_seed42_2021_evalA_predictions.npy",
+          "prediction_sha256": "6558c6bb8d5aa5fec464c3cfa7c1107f597771d7a548cd90a8bd84e052dc7644"
+        },
+        "Hybrid_D1_corr": {
+          "unweighted_15depth_rmse": 0.796797,
+          "pooled_3d_rmse": 0.882694,
+          "unweighted_15depth_mae": 0.59543,
+          "pooled_3d_mae": 0.589221,
+          "unweighted_15depth_bias": -0.180237,
+          "pooled_3d_bias": -0.181828,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.542616,
+            "thermocline_50_200m": 1.262474,
+            "deep_300_1000m": 0.461863
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.842924,
+            "arabian_sea_valid_targets": 24030972,
+            "bay_of_bengal": 0.946671,
+            "bay_of_bengal_valid_targets": 14091084
+          },
+          "per_depth_rmse": {
+            "0.0": 0.505323,
+            "5.0": 0.497577,
+            "10.0": 0.499931,
+            "20.0": 0.553669,
+            "30.0": 0.647354,
+            "50.0": 0.919581,
+            "75.0": 1.432323,
+            "100.0": 1.572153,
+            "125.0": 1.377597,
+            "150.0": 1.227518,
+            "200.0": 0.901744,
+            "300.0": 0.583214,
+            "500.0": 0.39443,
+            "700.0": 0.38902,
+            "1000.0": 0.450527
+          },
+          "per_depth_valid_counts": {
+            "0.0": 2860200,
+            "5.0": 2860200,
+            "10.0": 2826180,
+            "20.0": 2779560,
+            "30.0": 2710764,
+            "50.0": 2603916,
+            "75.0": 2505384,
+            "100.0": 2443644,
+            "125.0": 2431548,
+            "150.0": 2417688,
+            "200.0": 2398032,
+            "300.0": 2378376,
+            "500.0": 2339064,
+            "700.0": 2310840,
+            "1000.0": 2256660
+          },
+          "prediction_file": "results\\remediation\\predictions\\hybrid_d1_corr_seed42_2021_evalA_predictions.npy",
+          "prediction_sha256": "c5531f84a121c72ef547ae16f09b33dbb4d9ce67ed6dab754aea47ac593b0894"
+        },
+        "B11_corr": {
+          "unweighted_15depth_rmse": 0.810199,
+          "pooled_3d_rmse": 0.90564,
+          "unweighted_15depth_mae": 0.603427,
+          "pooled_3d_mae": 0.59565,
+          "unweighted_15depth_bias": -0.152688,
+          "pooled_3d_bias": -0.149962,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.529595,
+            "thermocline_50_200m": 1.307794,
+            "deep_300_1000m": 0.466083
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.856326,
+            "arabian_sea_valid_targets": 24030972,
+            "bay_of_bengal": 0.984056,
+            "bay_of_bengal_valid_targets": 14091084
+          },
+          "per_depth_rmse": {
+            "0.0": 0.45326,
+            "5.0": 0.453667,
+            "10.0": 0.454648,
+            "20.0": 0.556152,
+            "30.0": 0.696955,
+            "50.0": 1.001216,
+            "75.0": 1.443706,
+            "100.0": 1.620625,
+            "125.0": 1.459376,
+            "150.0": 1.27042,
+            "200.0": 0.909174,
+            "300.0": 0.587377,
+            "500.0": 0.40047,
+            "700.0": 0.387407,
+            "1000.0": 0.458537
+          },
+          "per_depth_valid_counts": {
+            "0.0": 2860200,
+            "5.0": 2860200,
+            "10.0": 2826180,
+            "20.0": 2779560,
+            "30.0": 2710764,
+            "50.0": 2603916,
+            "75.0": 2505384,
+            "100.0": 2443644,
+            "125.0": 2431548,
+            "150.0": 2417688,
+            "200.0": 2398032,
+            "300.0": 2378376,
+            "500.0": 2339064,
+            "700.0": 2310840,
+            "1000.0": 2256660
+          },
+          "prediction_file": "results\\remediation\\predictions\\b11_corr_seed42_2021_evalA_predictions.npy",
+          "prediction_sha256": "9310c67540ff8f85a4681f919eac0046dc7e0d8736190128678a620f8370d1ff"
+        },
+        "B1_corr": {
+          "unweighted_15depth_rmse": 1.364571,
+          "pooled_3d_rmse": 1.510607,
+          "unweighted_15depth_mae": 1.040827,
+          "pooled_3d_mae": 1.056457,
+          "unweighted_15depth_bias": -0.10366,
+          "pooled_3d_bias": -0.094642,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 1.561318,
+            "thermocline_50_200m": 1.849073,
+            "deep_300_1000m": 0.483562
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 1.522217,
+            "arabian_sea_valid_targets": 24030972,
+            "bay_of_bengal": 1.4906,
+            "bay_of_bengal_valid_targets": 14091084
+          },
+          "per_depth_rmse": {
+            "0.0": 1.694449,
+            "5.0": 1.665119,
+            "10.0": 1.612062,
+            "20.0": 1.477476,
+            "30.0": 1.311627,
+            "50.0": 1.276521,
+            "75.0": 1.912263,
+            "100.0": 2.325501,
+            "125.0": 2.205501,
+            "150.0": 1.887539,
+            "200.0": 1.215308,
+            "300.0": 0.644448,
+            "500.0": 0.402326,
+            "700.0": 0.392514,
+            "1000.0": 0.445914
+          },
+          "per_depth_valid_counts": {
+            "0.0": 2860200,
+            "5.0": 2860200,
+            "10.0": 2826180,
+            "20.0": 2779560,
+            "30.0": 2710764,
+            "50.0": 2603916,
+            "75.0": 2505384,
+            "100.0": 2443644,
+            "125.0": 2431548,
+            "150.0": 2417688,
+            "200.0": 2398032,
+            "300.0": 2378376,
+            "500.0": 2339064,
+            "700.0": 2310840,
+            "1000.0": 2256660
+          },
+          "prediction_file": "results\\remediation\\predictions\\b1_corr_2021_evalA_predictions.npy",
+          "prediction_sha256": "f9d5beacc8e6cd8f87e77ad3fe68e9c494aad775053b53ac7504d91115e2a777"
+        }
+      }
+    },
+    "2021_full_year": {
+      "n_days": 365,
+      "n_columns": 4142750,
+      "n_valid_3d": 55216470,
+      "models": {
+        "B8_frozen": {
+          "unweighted_15depth_rmse": 0.88735,
+          "pooled_3d_rmse": 0.952065,
+          "unweighted_15depth_mae": 0.661671,
+          "pooled_3d_mae": 0.653032,
+          "unweighted_15depth_bias": -0.135868,
+          "pooled_3d_bias": -0.141666,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.600691,
+            "thermocline_50_200m": 1.315968,
+            "deep_300_1000m": 0.644711
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 1.02514,
+            "arabian_sea_valid_targets": 34806765,
+            "bay_of_bengal": 0.812416,
+            "bay_of_bengal_valid_targets": 20409705
+          },
+          "per_depth_rmse": {
+            "0.0": 0.5148,
+            "5.0": 0.509673,
+            "10.0": 0.517565,
+            "20.0": 0.629138,
+            "30.0": 0.793473,
+            "50.0": 1.077161,
+            "75.0": 1.469616,
+            "100.0": 1.571144,
+            "125.0": 1.396565,
+            "150.0": 1.256063,
+            "200.0": 1.043126,
+            "300.0": 0.814028,
+            "500.0": 0.626648,
+            "700.0": 0.572901,
+            "1000.0": 0.518346
+          },
+          "per_depth_valid_counts": {
+            "0.0": 4142750,
+            "5.0": 4142750,
+            "10.0": 4093475,
+            "20.0": 4025950,
+            "30.0": 3926305,
+            "50.0": 3771545,
+            "75.0": 3628830,
+            "100.0": 3539405,
+            "125.0": 3521885,
+            "150.0": 3501810,
+            "200.0": 3473340,
+            "300.0": 3444870,
+            "500.0": 3387930,
+            "700.0": 3347050,
+            "1000.0": 3268575
+          },
+          "prediction_file": "results\\remediation\\predictions\\b8_frozen_2021_full_year_predictions.npy",
+          "prediction_sha256": "3da2255043fa86cbb4589b448daa5e86325674bdbc005ccd1cb470ef66d8cf46"
+        },
+        "B9_corr": {
+          "unweighted_15depth_rmse": 0.893609,
+          "pooled_3d_rmse": 0.982204,
+          "unweighted_15depth_mae": 0.672731,
+          "pooled_3d_mae": 0.669894,
+          "unweighted_15depth_bias": -0.152099,
+          "pooled_3d_bias": -0.147673,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.695151,
+            "thermocline_50_200m": 1.374364,
+            "deep_300_1000m": 0.468553
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.955874,
+            "arabian_sea_valid_targets": 34806765,
+            "bay_of_bengal": 1.02555,
+            "bay_of_bengal_valid_targets": 20409705
+          },
+          "per_depth_rmse": {
+            "0.0": 0.654159,
+            "5.0": 0.643703,
+            "10.0": 0.631824,
+            "20.0": 0.696335,
+            "30.0": 0.836778,
+            "50.0": 1.115768,
+            "75.0": 1.56212,
+            "100.0": 1.699337,
+            "125.0": 1.487842,
+            "150.0": 1.296749,
+            "200.0": 0.934818,
+            "300.0": 0.590868,
+            "500.0": 0.399566,
+            "700.0": 0.404264,
+            "1000.0": 0.450005
+          },
+          "per_depth_valid_counts": {
+            "0.0": 4142750,
+            "5.0": 4142750,
+            "10.0": 4093475,
+            "20.0": 4025950,
+            "30.0": 3926305,
+            "50.0": 3771545,
+            "75.0": 3628830,
+            "100.0": 3539405,
+            "125.0": 3521885,
+            "150.0": 3501810,
+            "200.0": 3473340,
+            "300.0": 3444870,
+            "500.0": 3387930,
+            "700.0": 3347050,
+            "1000.0": 3268575
+          },
+          "prediction_file": "results\\remediation\\predictions\\b9_corr_seed42_2021_full_year_predictions.npy",
+          "prediction_sha256": "bf63a8153d836983ef06a6500db1566e49eca24719ed76078eb747e3db339a34"
+        },
+        "B10_corr": {
+          "unweighted_15depth_rmse": 0.892094,
+          "pooled_3d_rmse": 0.980186,
+          "unweighted_15depth_mae": 0.671448,
+          "pooled_3d_mae": 0.66865,
+          "unweighted_15depth_bias": -0.14919,
+          "pooled_3d_bias": -0.145131,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.694981,
+            "thermocline_50_200m": 1.370869,
+            "deep_300_1000m": 0.4679
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.955065,
+            "arabian_sea_valid_targets": 34806765,
+            "bay_of_bengal": 1.021604,
+            "bay_of_bengal_valid_targets": 20409705
+          },
+          "per_depth_rmse": {
+            "0.0": 0.654063,
+            "5.0": 0.643396,
+            "10.0": 0.631966,
+            "20.0": 0.696151,
+            "30.0": 0.836421,
+            "50.0": 1.11617,
+            "75.0": 1.558359,
+            "100.0": 1.693037,
+            "125.0": 1.483196,
+            "150.0": 1.293796,
+            "200.0": 0.932445,
+            "300.0": 0.589334,
+            "500.0": 0.398961,
+            "700.0": 0.403777,
+            "1000.0": 0.450336
+          },
+          "per_depth_valid_counts": {
+            "0.0": 4142750,
+            "5.0": 4142750,
+            "10.0": 4093475,
+            "20.0": 4025950,
+            "30.0": 3926305,
+            "50.0": 3771545,
+            "75.0": 3628830,
+            "100.0": 3539405,
+            "125.0": 3521885,
+            "150.0": 3501810,
+            "200.0": 3473340,
+            "300.0": 3444870,
+            "500.0": 3387930,
+            "700.0": 3347050,
+            "1000.0": 3268575
+          },
+          "prediction_file": "results\\remediation\\predictions\\b10_corr_seed42_2021_full_year_predictions.npy",
+          "prediction_sha256": "d99fcb5685270bb09de668aae4e24dc60e78b400ace16d8f1051b3502c832fa6"
+        },
+        "Hybrid_D1_corr": {
+          "unweighted_15depth_rmse": 0.850118,
+          "pooled_3d_rmse": 0.948447,
+          "unweighted_15depth_mae": 0.636148,
+          "pooled_3d_mae": 0.629776,
+          "unweighted_15depth_bias": -0.198601,
+          "pooled_3d_bias": -0.200293,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.583459,
+            "thermocline_50_200m": 1.362656,
+            "deep_300_1000m": 0.4679
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.923334,
+            "arabian_sea_valid_targets": 34806765,
+            "bay_of_bengal": 0.989807,
+            "bay_of_bengal_valid_targets": 20409705
+          },
+          "per_depth_rmse": {
+            "0.0": 0.5148,
+            "5.0": 0.509673,
+            "10.0": 0.517565,
+            "20.0": 0.601464,
+            "30.0": 0.747567,
+            "50.0": 1.057463,
+            "75.0": 1.558359,
+            "100.0": 1.693037,
+            "125.0": 1.483196,
+            "150.0": 1.293796,
+            "200.0": 0.932445,
+            "300.0": 0.589334,
+            "500.0": 0.398961,
+            "700.0": 0.403777,
+            "1000.0": 0.450336
+          },
+          "per_depth_valid_counts": {
+            "0.0": 4142750,
+            "5.0": 4142750,
+            "10.0": 4093475,
+            "20.0": 4025950,
+            "30.0": 3926305,
+            "50.0": 3771545,
+            "75.0": 3628830,
+            "100.0": 3539405,
+            "125.0": 3521885,
+            "150.0": 3501810,
+            "200.0": 3473340,
+            "300.0": 3444870,
+            "500.0": 3387930,
+            "700.0": 3347050,
+            "1000.0": 3268575
+          },
+          "prediction_file": "results\\remediation\\predictions\\hybrid_d1_corr_seed42_2021_full_year_predictions.npy",
+          "prediction_sha256": "590b92166fab26ecaf03b56b458902b0f2147bc952fdac9e8800038e2ac949da"
+        },
+        "B11_corr": {
+          "unweighted_15depth_rmse": 0.869028,
+          "pooled_3d_rmse": 0.978909,
+          "unweighted_15depth_mae": 0.649636,
+          "pooled_3d_mae": 0.642138,
+          "unweighted_15depth_bias": -0.174442,
+          "pooled_3d_bias": -0.172523,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.585545,
+            "thermocline_50_200m": 1.416279,
+            "deep_300_1000m": 0.467727
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 0.943703,
+            "arabian_sea_valid_targets": 34806765,
+            "bay_of_bengal": 1.036194,
+            "bay_of_bengal_valid_targets": 20409705
+          },
+          "per_depth_rmse": {
+            "0.0": 0.46931,
+            "5.0": 0.470027,
+            "10.0": 0.474941,
+            "20.0": 0.613916,
+            "30.0": 0.82963,
+            "50.0": 1.151936,
+            "75.0": 1.601081,
+            "100.0": 1.749562,
+            "125.0": 1.559914,
+            "150.0": 1.335916,
+            "200.0": 0.935301,
+            "300.0": 0.583185,
+            "500.0": 0.403728,
+            "700.0": 0.39949,
+            "1000.0": 0.457489
+          },
+          "per_depth_valid_counts": {
+            "0.0": 4142750,
+            "5.0": 4142750,
+            "10.0": 4093475,
+            "20.0": 4025950,
+            "30.0": 3926305,
+            "50.0": 3771545,
+            "75.0": 3628830,
+            "100.0": 3539405,
+            "125.0": 3521885,
+            "150.0": 3501810,
+            "200.0": 3473340,
+            "300.0": 3444870,
+            "500.0": 3387930,
+            "700.0": 3347050,
+            "1000.0": 3268575
+          },
+          "prediction_file": "results\\remediation\\predictions\\b11_corr_seed42_2021_full_year_predictions.npy",
+          "prediction_sha256": "1c137fd6a038f5f04af9311defc9bda7bcaaa1e60458352d990806eb6d77a9eb"
+        },
+        "B1_corr": {
+          "unweighted_15depth_rmse": 1.379591,
+          "pooled_3d_rmse": 1.535542,
+          "unweighted_15depth_mae": 1.044941,
+          "pooled_3d_mae": 1.055982,
+          "unweighted_15depth_bias": -0.0155,
+          "pooled_3d_bias": -0.008297,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 1.452027,
+            "thermocline_50_200m": 1.981024,
+            "deep_300_1000m": 0.487842
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 1.565473,
+            "arabian_sea_valid_targets": 34806765,
+            "bay_of_bengal": 1.483106,
+            "bay_of_bengal_valid_targets": 20409705
+          },
+          "per_depth_rmse": {
+            "0.0": 1.554378,
+            "5.0": 1.529105,
+            "10.0": 1.484197,
+            "20.0": 1.388034,
+            "30.0": 1.276378,
+            "50.0": 1.371424,
+            "75.0": 2.100882,
+            "100.0": 2.527709,
+            "125.0": 2.359534,
+            "150.0": 1.964789,
+            "200.0": 1.232616,
+            "300.0": 0.646057,
+            "500.0": 0.408276,
+            "700.0": 0.403402,
+            "1000.0": 0.447083
+          },
+          "per_depth_valid_counts": {
+            "0.0": 4142750,
+            "5.0": 4142750,
+            "10.0": 4093475,
+            "20.0": 4025950,
+            "30.0": 3926305,
+            "50.0": 3771545,
+            "75.0": 3628830,
+            "100.0": 3539405,
+            "125.0": 3521885,
+            "150.0": 3501810,
+            "200.0": 3473340,
+            "300.0": 3444870,
+            "500.0": 3387930,
+            "700.0": 3347050,
+            "1000.0": 3268575
+          },
+          "prediction_file": "results\\remediation\\predictions\\b1_corr_2021_full_year_predictions.npy",
+          "prediction_sha256": "c6995a4a4150cae4c9c479b61d65930d5114f4bb3690aeebd9e62b1100378a1a"
+        }
+      }
+    },
+    "2021_evalC": {
+      "n_days": 53,
+      "date_range": "2021-11-09 to 2021-12-31 (calendar-matched to 2020_test)",
+      "n_columns": 601550,
+      "n_valid_3d": 8017734,
+      "models": {
+        "B8_frozen": {
+          "unweighted_15depth_rmse": 1.010002,
+          "pooled_3d_rmse": 1.118545,
+          "unweighted_15depth_mae": 0.776868,
+          "pooled_3d_mae": 0.765882,
+          "unweighted_15depth_bias": -0.206974,
+          "pooled_3d_bias": -0.21428,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.623906,
+            "thermocline_50_200m": 1.595611,
+            "deep_300_1000m": 0.700118
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 1.203141,
+            "arabian_sea_valid_targets": 5054133,
+            "bay_of_bengal": 0.957178,
+            "bay_of_bengal_valid_targets": 2963601
+          },
+          "per_depth_rmse": {
+            "0.0": 0.471181,
+            "5.0": 0.472712,
+            "10.0": 0.484486,
+            "20.0": 0.657145,
+            "30.0": 0.926347,
+            "50.0": 1.449774,
+            "75.0": 1.912799,
+            "100.0": 1.963139,
+            "125.0": 1.605608,
+            "150.0": 1.339888,
+            "200.0": 1.121232,
+            "300.0": 0.90504,
+            "500.0": 0.62666,
+            "700.0": 0.619406,
+            "1000.0": 0.594619
+          },
+          "per_depth_valid_counts": {
+            "0.0": 601550,
+            "5.0": 601550,
+            "10.0": 594395,
+            "20.0": 584590,
+            "30.0": 570121,
+            "50.0": 547649,
+            "75.0": 526926,
+            "100.0": 513941,
+            "125.0": 511397,
+            "150.0": 508482,
+            "200.0": 504348,
+            "300.0": 500214,
+            "500.0": 491946,
+            "700.0": 486010,
+            "1000.0": 474615
+          }
+        },
+        "B9_corr": {
+          "unweighted_15depth_rmse": 1.022306,
+          "pooled_3d_rmse": 1.152144,
+          "unweighted_15depth_mae": 0.793216,
+          "pooled_3d_mae": 0.789978,
+          "unweighted_15depth_bias": -0.259041,
+          "pooled_3d_bias": -0.257605,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.765629,
+            "thermocline_50_200m": 1.648914,
+            "deep_300_1000m": 0.479606
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 1.115227,
+            "arabian_sea_valid_targets": 5054133,
+            "bay_of_bengal": 1.212511,
+            "bay_of_bengal_valid_targets": 2963601
+          },
+          "per_depth_rmse": {
+            "0.0": 0.683764,
+            "5.0": 0.677326,
+            "10.0": 0.655891,
+            "20.0": 0.753537,
+            "30.0": 1.013555,
+            "50.0": 1.40746,
+            "75.0": 1.859705,
+            "100.0": 2.096113,
+            "125.0": 1.814744,
+            "150.0": 1.477418,
+            "200.0": 0.999534,
+            "300.0": 0.589933,
+            "500.0": 0.425832,
+            "700.0": 0.440624,
+            "1000.0": 0.439157
+          },
+          "per_depth_valid_counts": {
+            "0.0": 601550,
+            "5.0": 601550,
+            "10.0": 594395,
+            "20.0": 584590,
+            "30.0": 570121,
+            "50.0": 547649,
+            "75.0": 526926,
+            "100.0": 513941,
+            "125.0": 511397,
+            "150.0": 508482,
+            "200.0": 504348,
+            "300.0": 500214,
+            "500.0": 491946,
+            "700.0": 486010,
+            "1000.0": 474615
+          }
+        },
+        "B10_corr": {
+          "unweighted_15depth_rmse": 1.021405,
+          "pooled_3d_rmse": 1.151167,
+          "unweighted_15depth_mae": 0.792586,
+          "pooled_3d_mae": 0.789447,
+          "unweighted_15depth_bias": -0.257162,
+          "pooled_3d_bias": -0.25617,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.766555,
+            "thermocline_50_200m": 1.64706,
+            "deep_300_1000m": 0.477893
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 1.115096,
+            "arabian_sea_valid_targets": 5054133,
+            "bay_of_bengal": 1.210206,
+            "bay_of_bengal_valid_targets": 2963601
+          },
+          "per_depth_rmse": {
+            "0.0": 0.684816,
+            "5.0": 0.677553,
+            "10.0": 0.6578,
+            "20.0": 0.753361,
+            "30.0": 1.015113,
+            "50.0": 1.412211,
+            "75.0": 1.859288,
+            "100.0": 2.092046,
+            "125.0": 1.810698,
+            "150.0": 1.474665,
+            "200.0": 0.994412,
+            "300.0": 0.586975,
+            "500.0": 0.423829,
+            "700.0": 0.439564,
+            "1000.0": 0.438748
+          },
+          "per_depth_valid_counts": {
+            "0.0": 601550,
+            "5.0": 601550,
+            "10.0": 594395,
+            "20.0": 584590,
+            "30.0": 570121,
+            "50.0": 547649,
+            "75.0": 526926,
+            "100.0": 513941,
+            "125.0": 511397,
+            "150.0": 508482,
+            "200.0": 504348,
+            "300.0": 500214,
+            "500.0": 491946,
+            "700.0": 486010,
+            "1000.0": 474615
+          }
+        },
+        "Hybrid_D1_corr": {
+          "unweighted_15depth_rmse": 0.963843,
+          "pooled_3d_rmse": 1.113268,
+          "unweighted_15depth_mae": 0.747081,
+          "pooled_3d_mae": 0.739042,
+          "unweighted_15depth_bias": -0.288667,
+          "pooled_3d_bias": -0.291513,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.613011,
+            "thermocline_50_200m": 1.64093,
+            "deep_300_1000m": 0.477893
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 1.075804,
+            "arabian_sea_valid_targets": 5054133,
+            "bay_of_bengal": 1.174405,
+            "bay_of_bengal_valid_targets": 2963601
+          },
+          "per_depth_rmse": {
+            "0.0": 0.471181,
+            "5.0": 0.472712,
+            "10.0": 0.484486,
+            "20.0": 0.630541,
+            "30.0": 0.907448,
+            "50.0": 1.371051,
+            "75.0": 1.859288,
+            "100.0": 2.092046,
+            "125.0": 1.810698,
+            "150.0": 1.474665,
+            "200.0": 0.994412,
+            "300.0": 0.586975,
+            "500.0": 0.423829,
+            "700.0": 0.439564,
+            "1000.0": 0.438748
+          },
+          "per_depth_valid_counts": {
+            "0.0": 601550,
+            "5.0": 601550,
+            "10.0": 594395,
+            "20.0": 584590,
+            "30.0": 570121,
+            "50.0": 547649,
+            "75.0": 526926,
+            "100.0": 513941,
+            "125.0": 511397,
+            "150.0": 508482,
+            "200.0": 504348,
+            "300.0": 500214,
+            "500.0": 491946,
+            "700.0": 486010,
+            "1000.0": 474615
+          }
+        },
+        "B11_corr": {
+          "unweighted_15depth_rmse": 0.994555,
+          "pooled_3d_rmse": 1.15838,
+          "unweighted_15depth_mae": 0.768769,
+          "pooled_3d_mae": 0.761023,
+          "unweighted_15depth_bias": -0.273694,
+          "pooled_3d_bias": -0.275571,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 0.671543,
+            "thermocline_50_200m": 1.701103,
+            "deep_300_1000m": 0.463587
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 1.124345,
+            "arabian_sea_valid_targets": 5054133,
+            "bay_of_bengal": 1.214224,
+            "bay_of_bengal_valid_targets": 2963601
+          },
+          "per_depth_rmse": {
+            "0.0": 0.45886,
+            "5.0": 0.448885,
+            "10.0": 0.460852,
+            "20.0": 0.684663,
+            "30.0": 1.094697,
+            "50.0": 1.50846,
+            "75.0": 1.940702,
+            "100.0": 2.155979,
+            "125.0": 1.871486,
+            "150.0": 1.492003,
+            "200.0": 0.95999,
+            "300.0": 0.543126,
+            "500.0": 0.425743,
+            "700.0": 0.430387,
+            "1000.0": 0.442492
+          },
+          "per_depth_valid_counts": {
+            "0.0": 601550,
+            "5.0": 601550,
+            "10.0": 594395,
+            "20.0": 584590,
+            "30.0": 570121,
+            "50.0": 547649,
+            "75.0": 526926,
+            "100.0": 513941,
+            "125.0": 511397,
+            "150.0": 508482,
+            "200.0": 504348,
+            "300.0": 500214,
+            "500.0": 491946,
+            "700.0": 486010,
+            "1000.0": 474615
+          }
+        },
+        "B1_corr": {
+          "unweighted_15depth_rmse": 1.41023,
+          "pooled_3d_rmse": 1.680704,
+          "unweighted_15depth_mae": 1.107366,
+          "pooled_3d_mae": 1.104447,
+          "unweighted_15depth_bias": 0.282241,
+          "pooled_3d_bias": 0.295127,
+          "layers_pooled_rmse": {
+            "surface_0_30m": 1.01324,
+            "thermocline_50_200m": 2.481248,
+            "deep_300_1000m": 0.481869
+          },
+          "basins_canonical_77_5E_pooled_rmse": {
+            "arabian_sea": 1.70573,
+            "arabian_sea_valid_targets": 5054133,
+            "bay_of_bengal": 1.637142,
+            "bay_of_bengal_valid_targets": 2963601
+          },
+          "per_depth_rmse": {
+            "0.0": 1.110292,
+            "5.0": 1.05593,
+            "10.0": 0.986222,
+            "20.0": 0.926232,
+            "30.0": 0.97229,
+            "50.0": 1.517126,
+            "75.0": 2.659441,
+            "100.0": 3.353566,
+            "125.0": 3.061416,
+            "150.0": 2.339835,
+            "200.0": 1.274964,
+            "300.0": 0.611858,
+            "500.0": 0.425844,
+            "700.0": 0.421871,
+            "1000.0": 0.436569
+          },
+          "per_depth_valid_counts": {
+            "0.0": 601550,
+            "5.0": 601550,
+            "10.0": 594395,
+            "20.0": 584590,
+            "30.0": 570121,
+            "50.0": 547649,
+            "75.0": 526926,
+            "100.0": 513941,
+            "125.0": 511397,
+            "150.0": 508482,
+            "200.0": 504348,
+            "300.0": 500214,
+            "500.0": 491946,
+            "700.0": 486010,
+            "1000.0": 474615
+          }
+        }
+      }
+    }
+  },
+  "canonical_grid_basin_summary": {
+    "split_longitude_deg_e": 77.5,
+    "total_grid_cells": 24341,
+    "grid_arabian_sea_cells": 13231,
+    "grid_bay_of_bengal_cells": 11110,
+    "grid_overlap_cells": 0,
+    "grid_unassigned_cells": 0,
+    "ocean_total_cells": 12038,
+    "ocean_arabian_sea_cells": 7267,
+    "ocean_bay_of_bengal_cells": 4771,
+    "ocean_overlap_cells": 0,
+    "ocean_unassigned_cells": 0
+  },
+  "multi_seed_summaries": {
+    "2020_test": {
+      "n_columns": 601550,
+      "n_valid_3d": 8017734,
+      "active_climatology_fallbacks": 0,
+      "B1_corr_unw_rmse": 1.258234,
+      "B8_frozen_unw_rmse": 0.979638,
+      "multi_seed_unw_rmse": {
+        "B9_corr": {
+          "seeds": {
+            "42": 0.867087,
+            "123": 0.870862,
+            "456": 0.860982
+          },
+          "mean": 0.86631,
+          "std": 0.004986,
+          "seed42_primary": 0.867087
+        },
+        "B10_corr": {
+          "seeds": {
+            "42": 0.867169,
+            "123": 0.869895,
+            "456": 0.8608
+          },
+          "mean": 0.865955,
+          "std": 0.004668,
+          "seed42_primary": 0.867169
+        },
+        "Hybrid_D1_corr": {
+          "seeds": {
+            "42": 0.792668,
+            "123": 0.80804,
+            "456": 0.80067
+          },
+          "mean": 0.800459,
+          "std": 0.007688,
+          "seed42_primary": 0.792668
+        },
+        "B11_corr": {
+          "seeds": {
+            "42": 0.80154,
+            "123": 0.797263,
+            "456": 0.8069
+          },
+          "mean": 0.801901,
+          "std": 0.004829,
+          "seed42_primary": 0.80154
+        }
+      }
+    },
+    "2019_evalA": {
+      "n_columns": 2860433,
+      "n_valid_3d": 38122522,
+      "active_climatology_fallbacks": 0,
+      "B1_corr_unw_rmse": 1.258866,
+      "B8_frozen_unw_rmse": 0.848411,
+      "multi_seed_unw_rmse": {
+        "B9_corr": {
+          "seeds": {
+            "42": 0.79936,
+            "123": 0.771711,
+            "456": 0.78355
+          },
+          "mean": 0.784874,
+          "std": 0.013872,
+          "seed42_primary": 0.79936
+        },
+        "B10_corr": {
+          "seeds": {
+            "42": 0.798988,
+            "123": 0.771682,
+            "456": 0.784044
+          },
+          "mean": 0.784905,
+          "std": 0.013673,
+          "seed42_primary": 0.798988
+        },
+        "Hybrid_D1_corr": {
+          "seeds": {
+            "42": 0.768329,
+            "123": 0.740316,
+            "456": 0.751452
+          },
+          "mean": 0.753366,
+          "std": 0.014104,
+          "seed42_primary": 0.768329
+        },
+        "B11_corr": {
+          "seeds": {
+            "42": 0.777191,
+            "123": 0.7642,
+            "456": 0.760009
+          },
+          "mean": 0.767133,
+          "std": 0.008959,
+          "seed42_primary": 0.777191
+        }
+      }
+    },
+    "2021_evalA": {
+      "n_columns": 2860200,
+      "n_valid_3d": 38122056,
+      "active_climatology_fallbacks": 0,
+      "B1_corr_unw_rmse": 1.364571,
+      "B8_frozen_unw_rmse": 0.815077,
+      "multi_seed_unw_rmse": {
+        "B9_corr": {
+          "seeds": {
+            "42": 0.832835,
+            "123": 0.811553,
+            "456": 0.814041
+          },
+          "mean": 0.819476,
+          "std": 0.011636,
+          "seed42_primary": 0.832835
+        },
+        "B10_corr": {
+          "seeds": {
+            "42": 0.831097,
+            "123": 0.811743,
+            "456": 0.815282
+          },
+          "mean": 0.819374,
+          "std": 0.010305,
+          "seed42_primary": 0.831097
+        },
+        "Hybrid_D1_corr": {
+          "seeds": {
+            "42": 0.796797,
+            "123": 0.776937,
+            "456": 0.779156
+          },
+          "mean": 0.784297,
+          "std": 0.010882,
+          "seed42_primary": 0.796797
+        },
+        "B11_corr": {
+          "seeds": {
+            "42": 0.810199,
+            "123": 0.787705,
+            "456": 0.797559
+          },
+          "mean": 0.798488,
+          "std": 0.011276,
+          "seed42_primary": 0.810199
+        }
+      }
+    },
+    "2021_full_year": {
+      "n_columns": 4142750,
+      "n_valid_3d": 55216470,
+      "active_climatology_fallbacks": 0,
+      "B1_corr_unw_rmse": 1.379591,
+      "B8_frozen_unw_rmse": 0.88735,
+      "multi_seed_unw_rmse": {
+        "B9_corr": {
+          "seeds": {
+            "42": 0.893609,
+            "123": 0.871411,
+            "456": 0.878097
+          },
+          "mean": 0.881039,
+          "std": 0.011388,
+          "seed42_primary": 0.893609
+        },
+        "B10_corr": {
+          "seeds": {
+            "42": 0.892094,
+            "123": 0.871545,
+            "456": 0.878985
+          },
+          "mean": 0.880875,
+          "std": 0.010404,
+          "seed42_primary": 0.892094
+        },
+        "Hybrid_D1_corr": {
+          "seeds": {
+            "42": 0.850118,
+            "123": 0.832945,
+            "456": 0.83853
+          },
+          "mean": 0.840531,
+          "std": 0.00876,
+          "seed42_primary": 0.850118
+        },
+        "B11_corr": {
+          "seeds": {
+            "42": 0.869028,
+            "123": 0.839939,
+            "456": 0.84769
+          },
+          "mean": 0.852219,
+          "std": 0.015064,
+          "seed42_primary": 0.869028
+        }
+      }
+    },
+    "2021_evalC_nov9_dec31": {
+      "n_columns": 601550,
+      "n_valid_3d": 8017734,
+      "active_climatology_fallbacks": 0,
+      "B1_corr_unw_rmse": 1.41023,
+      "B8_frozen_unw_rmse": 1.010002,
+      "multi_seed_unw_rmse": {
+        "B9_corr": {
+          "seeds": {
+            "42": 1.022306,
+            "123": 1.001568,
+            "456": 1.024127
+          },
+          "mean": 1.016,
+          "std": 0.012532,
+          "seed42_primary": 1.022306
+        },
+        "B10_corr": {
+          "seeds": {
+            "42": 1.021405,
+            "123": 1.001611,
+            "456": 1.023994
+          },
+          "mean": 1.01567,
+          "std": 0.012244,
+          "seed42_primary": 1.021405
+        },
+        "Hybrid_D1_corr": {
+          "seeds": {
+            "42": 0.963843,
+            "123": 0.956594,
+            "456": 0.975882
+          },
+          "mean": 0.96544,
+          "std": 0.009743,
+          "seed42_primary": 0.963843
+        },
+        "B11_corr": {
+          "seeds": {
+            "42": 0.994555,
+            "123": 0.940183,
+            "456": 0.94331
+          },
+          "mean": 0.959349,
+          "std": 0.030529,
+          "seed42_primary": 0.994555
+        }
+      }
+    }
+  },
+  "objective_representative_profiles": {
+    "arabian_sea": {
+      "selection_rule": "Predeclared objective rule: profile with >=13 depths minimizing |profile_B8_RMSE - basin_median_B8_RMSE|",
+      "profile_id": "2902277_2021-06-30T14:09",
+      "argo_id": "2902277",
+      "latitude": 19.265,
+      "longitude": 68.768,
+      "date": "2021-06-30",
+      "n_depths_present": 14,
+      "missing_canonical_depths_m": [
+        0.0
+      ]
+    },
+    "bay_of_bengal": {
+      "selection_rule": "Predeclared objective rule: profile with >=13 depths minimizing |profile_B8_RMSE - basin_median_B8_RMSE|",
+      "profile_id": "2902680_2021-08-08T11:21",
+      "argo_id": "2902680",
+      "latitude": 9.242,
+      "longitude": 88.167,
+      "date": "2021-08-08",
+      "n_depths_present": 14,
+      "missing_canonical_depths_m": [
+        0.0
+      ]
+    }
+  },
+  "remediation_figures": [
+    {
+      "fig_num": 1,
+      "path": "results/remediation/figures/fig01_corrected_cross_year_rmse.png",
+      "sha256": "d3f364c67232543ee733aceddc404c788d776128798a1d3ea5f1d0e96598ad27"
+    },
+    {
+      "fig_num": 2,
+      "path": "results/remediation/figures/fig02_corrected_depth_rmse.png",
+      "sha256": "da9c55db892f34b80fe74328943c363b892d8d47973f2cbc5154749ca2a6769a"
+    },
+    {
+      "fig_num": 3,
+      "path": "results/remediation/figures/fig03_corrected_layer_rmse.png",
+      "sha256": "de916e5ddc9fa58d239c1448f97c169c8bc936a5ffbd9a6ed769ff352d8ae036"
+    },
+    {
+      "fig_num": 4,
+      "path": "results/remediation/figures/fig04_teos10_argo_validation.png",
+      "sha256": "97d94a0e59562ad05a0fd661a44d7a04f06c02364d308a270fc472fba7f2c4aa"
+    },
+    {
+      "fig_num": 5,
+      "path": "results/remediation/figures/fig05_objective_representative_profiles.png",
+      "sha256": "d743b983916b8969a7405230528bf61fe096cb9c232d1c969cf3ac3720259959"
+    },
+    {
+      "fig_num": 6,
+      "path": "results/remediation/figures/fig06_corrected_bootstrap_ci.png",
+      "sha256": "9c9a2cbd6965ca64bbc0e9053d2d9c9c5017ac9568d6ceff8f2a184e88eb6cf5"
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "generated_utc": "2026-11-18T18:58:54Z",
+  "branch": "research/pipeline-remediation",
+  "base_adversarial_review_commit": "5744bde7ae829d3b5e4849408124468ded0b1de4",
+  "production_main_commit_verified_unchanged": "3b71b08122144224ad225c4012ec6459e457f22e",
+  "historical_preservation_checks": {
+    "paper/ieee/main.tex": {
+      "sha256": "cf70484fa0e2c66e362e1eb947803a749c39093fa5d1fc0cdf3ef413ea657690",
+      "verified_unchanged": true
+    },
+    "paper/ieee/references.bib": {
+      "sha256": "4e8a02f5a878e837ed834540e2c46cdb5685db8b01377dac87b40836a36d848f",
+      "verified_unchanged": true
+    },
+    "paper/ieee/manuscript.pdf": {
+      "sha256": "f9f34735d514d6deec6ac9718053b1c2f68fdc7f3f56aa116457b6ae6c02c73e",
+      "verified_unchanged": true
+    },
+    "paper/ieee/manuscript.docx": {
+      "sha256": "ab08c1677e017eab1d57a8667ab28b34d90785ecde5287c4531891b334b3431d",
+      "verified_unchanged": true
+    },
+    "paper/ieee/SOURCE_TRACEABILITY.md": {
+      "sha256": "f193ca677de2e869aa98abff4f0024dfc84912047b1a08cf29dd08252cb1b027",
+      "verified_unchanged": true
+    },
+    "results/B8.json": {
+      "sha256": "9030942e3bc677be1bd4d3b0df707833f565a544ae69591dc9cb32a40fc707dd",
+      "verified_unchanged": true
+    },
+    "results/exploratory/b8_checkpoint.pt": {
+      "sha256": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+      "verified_unchanged": true
+    },
+    "results/exploratory/b10_checkpoint.pt": {
+      "sha256": "70c5d0caf5fd4826d61f2f33c033e33ca478c82045d17444575c0d5cdd5eb576",
+      "verified_unchanged": true
+    },
+    "results/exploratory/b11_checkpoint.pt": {
+      "sha256": "4108ec6b7e60ef8ded946044c600ad2a7d83f0eed6094a77add25f3418cc81a3",
+      "verified_unchanged": true
+    },
+    "results/exploratory/b9_train_climatology.npz": {
+      "sha256": "8233d6821a92898f4c9d28981b0738e61715852957eb81825db4595d680268f2",
+      "verified_unchanged": true
+    },
+    "results/exploratory/hybrid_d1_locked_config.json": {
+      "sha256": "46842dd37c4aa4c8e5c7e0af491e642bcaa76a27a11acb84d7d82b28321c0c63",
+      "verified_unchanged": true
+    },
+    "data/metadata/tabular_scaler_stats.json": {
+      "sha256": "b8e8d63e1891a5d05c98e0540d5fd57a134d8dcfacf468896e28d401336a1199",
+      "verified_unchanged": true
+    }
+  },
+  "remediation_artifacts": {
+    "results/remediation/argo_physical_validation.json": {
+      "sha256": "565c584c10593e321713e6b4831110d5349c35ebe1ad81072ea093651db5612e",
+      "bytes": 416125
+    },
+    "results/remediation/bootstrap_corrected_results.json": {
+      "sha256": "9fa26d849b0754bb1a72860990b58d628be3f2bed9850afd3a02113dd0577b26",
+      "bytes": 49418
+    },
+    "results/remediation/climatology_integrity_audit.json": {
+      "sha256": "55441c3b483a63afaece9d4ec68c7b8f4491ae9cc452776a1a7c93fa5c4c1926",
+      "bytes": 7379
+    },
+    "results/remediation/corrected_four_model_metrics.json": {
+      "sha256": "cf21cad885b0fcff7a698895854cdd99ab4badf02f63f2c1733b29e56673eb24",
+      "bytes": 67533
+    },
+    "results/remediation/model_dependency_matrix.json": {
+      "sha256": "58e932a0390c47d78dc76d8c115d0aefa4880cd4b117457942acf5cce3143caa",
+      "bytes": 14073
+    },
+    "results/remediation/argo/argo_teos10_collocated_2019_evalA_strict_qc.csv": {
+      "sha256": "5c301c2a2cf20617d1a35e8e868b938a99d234a169ec5cf08a969071c56e8e8f",
+      "bytes": 12383167
+    },
+    "results/remediation/argo/argo_teos10_collocated_2021_evalA_strict_qc.csv": {
+      "sha256": "3c9ee264c2f03ee1101ae295748380d4f54934c986d0510a240a02b627d7fa82",
+      "bytes": 8591692
+    },
+    "results/remediation/argo/argo_teos10_collocated_2021_full_year_strict_qc.csv": {
+      "sha256": "7ed2a214989f74d40ad28c67fde2e8e1dbf5f70f89980d3055eca7c4643710df",
+      "bytes": 12884528
+    },
+    "results/remediation/bibliography/references_corrected.bib": {
+      "sha256": "ead3ae5ca5a07f1462fb8b66ccf4201b8feb604c90c591b21e2f766e10c336f8",
+      "bytes": 17478
+    },
+    "results/remediation/bibliography/verified_references_remediation.json": {
+      "sha256": "e3f51979acb9cda8693cecef35eca461111668617a055ce6ec12903577073b32",
+      "bytes": 37194
+    },
+    "results/remediation/climatology/corrected_training_climatology.npz": {
+      "sha256": "10007b5360646b9586d432c3a39a5856b4989da47d6fdbd096862cbf8c24afed",
+      "bytes": 558149
+    },
+    "results/remediation/climatology/manifest.json": {
+      "sha256": "b3c2099defd57149e6be50b70e3ae48ccaac72ed597df53e837605b9b8284b9a",
+      "bytes": 2430
+    },
+    "results/remediation/experiments/b10_corr_seed123_checkpoint.pt": {
+      "sha256": "0963776a7c3bf1afefd95f5edd42b635021169f740ccb3988b5c0234b2f7ea5f",
+      "bytes": 826231
+    },
+    "results/remediation/experiments/b10_corr_seed42_checkpoint.pt": {
+      "sha256": "d7098cc6b507e2e4e387682d31fe56d9428454d3aaae807952d85bd9f4eb3e7f",
+      "bytes": 826197
+    },
+    "results/remediation/experiments/b10_corr_seed456_checkpoint.pt": {
+      "sha256": "f8cc9fa3944274d0402d23e400ba29708f314ae87b13d40053d26fead2feaf44",
+      "bytes": 826231
+    },
+    "results/remediation/experiments/b11_corr_seed123_checkpoint.pt": {
+      "sha256": "e14bcea75950fbc35b707cc5b70604edac15a79e3d13807f46e5173642ce6aab",
+      "bytes": 826841
+    },
+    "results/remediation/experiments/b11_corr_seed42_checkpoint.pt": {
+      "sha256": "467b8c2395240817d0fa1a501c137fd0bc2820335b80619711924edfb97290f2",
+      "bytes": 826805
+    },
+    "results/remediation/experiments/b11_corr_seed456_checkpoint.pt": {
+      "sha256": "282bd9321a7c725d7c150e28992ba19598938981331ae74ed91735faea6e2e49",
+      "bytes": 826841
+    },
+    "results/remediation/experiments/b9_corr_seed123_checkpoint.pt": {
+      "sha256": "050c50354c5197528d40e507735c5b32aed62543a7ba8bbab7c35aebaa179e33",
+      "bytes": 826197
+    },
+    "results/remediation/experiments/b9_corr_seed42_checkpoint.pt": {
+      "sha256": "17d75bfa5558457f3543051764aedf4a6dbca35473a09d9c64216847159a8526",
+      "bytes": 826163
+    },
+    "results/remediation/experiments/b9_corr_seed456_checkpoint.pt": {
+      "sha256": "dc6208526642ff81f56c8d0ff103ab6d60a421721eb2176d1722a600a4911345",
+      "bytes": 826197
+    },
+    "results/remediation/experiments/experiment_registry.json": {
+      "sha256": "f5ed21dd7d8ed479b4f5160283cde45d628d91b308469fc141173299f7bbb49d",
+      "bytes": 17502
+    },
+    "results/remediation/figures/fig01_corrected_cross_year_rmse.png": {
+      "sha256": "d3f364c67232543ee733aceddc404c788d776128798a1d3ea5f1d0e96598ad27",
+      "bytes": 125592
+    },
+    "results/remediation/figures/fig02_corrected_depth_rmse.png": {
+      "sha256": "da9c55db892f34b80fe74328943c363b892d8d47973f2cbc5154749ca2a6769a",
+      "bytes": 241149
+    },
+    "results/remediation/figures/fig03_corrected_layer_rmse.png": {
+      "sha256": "de916e5ddc9fa58d239c1448f97c169c8bc936a5ffbd9a6ed769ff352d8ae036",
+      "bytes": 125938
+    },
+    "results/remediation/figures/fig04_teos10_argo_validation.png": {
+      "sha256": "97d94a0e59562ad05a0fd661a44d7a04f06c02364d308a270fc472fba7f2c4aa",
+      "bytes": 176299
+    },
+    "results/remediation/figures/fig05_objective_representative_profiles.png": {
+      "sha256": "d743b983916b8969a7405230528bf61fe096cb9c232d1c969cf3ac3720259959",
+      "bytes": 258666
+    },
+    "results/remediation/figures/fig06_corrected_bootstrap_ci.png": {
+      "sha256": "9c9a2cbd6965ca64bbc0e9053d2d9c9c5017ac9568d6ceff8f2a184e88eb6cf5",
+      "bytes": 167999
+    },
+    "results/remediation/predictions/b10_corr_seed42_2019_evalA_predictions.npy": {
+      "sha256": "97becbe79b1337e00d97cb7a5d3034d70dcccdbc07e5cdd934df23bfcf3d9ca8",
+      "bytes": 171626108
+    },
+    "results/remediation/predictions/b10_corr_seed42_2020_test_predictions.npy": {
+      "sha256": "0bf8bfb86152a8b0a648ee31b9c5dd3f9b42a347195a523757be70e576fc32e9",
+      "bytes": 36093128
+    },
+    "results/remediation/predictions/b10_corr_seed42_2021_evalA_predictions.npy": {
+      "sha256": "6558c6bb8d5aa5fec464c3cfa7c1107f597771d7a548cd90a8bd84e052dc7644",
+      "bytes": 171612128
+    },
+    "results/remediation/predictions/b10_corr_seed42_2021_full_year_predictions.npy": {
+      "sha256": "d99fcb5685270bb09de668aae4e24dc60e78b400ace16d8f1051b3502c832fa6",
+      "bytes": 248565128
+    },
+    "results/remediation/predictions/b11_corr_seed42_2019_evalA_predictions.npy": {
+      "sha256": "c3f561ef475b2836f43ac3ab3c5e25c03a126ec552d9a3f25949d3aaf6a3cb41",
+      "bytes": 171626108
+    },
+    "results/remediation/predictions/b11_corr_seed42_2020_test_predictions.npy": {
+      "sha256": "9692855193b9ca6f055ae733669a9bfddd2ff87c6396fda8eca16eaf5fb6736e",
+      "bytes": 36093128
+    },
+    "results/remediation/predictions/b11_corr_seed42_2021_evalA_predictions.npy": {
+      "sha256": "9310c67540ff8f85a4681f919eac0046dc7e0d8736190128678a620f8370d1ff",
+      "bytes": 171612128
+    },
+    "results/remediation/predictions/b11_corr_seed42_2021_full_year_predictions.npy": {
+      "sha256": "1c137fd6a038f5f04af9311defc9bda7bcaaa1e60458352d990806eb6d77a9eb",
+      "bytes": 248565128
+    },
+    "results/remediation/predictions/b1_corr_2019_evalA_predictions.npy": {
+      "sha256": "d2196aa7a5f7727e3ee4b6ce8c39b42a1faa17d1cc982de8ebd91dc520a8004f",
+      "bytes": 171626108
+    },
+    "results/remediation/predictions/b1_corr_2020_test_predictions.npy": {
+      "sha256": "98ab4d2afc4e896ec3e561616b4b4d5c5a3cbf04d1ff078daab7d0361ddc2def",
+      "bytes": 36093128
+    },
+    "results/remediation/predictions/b1_corr_2021_evalA_predictions.npy": {
+      "sha256": "f9d5beacc8e6cd8f87e77ad3fe68e9c494aad775053b53ac7504d91115e2a777",
+      "bytes": 171612128
+    },
+    "results/remediation/predictions/b1_corr_2021_full_year_predictions.npy": {
+      "sha256": "c6995a4a4150cae4c9c479b61d65930d5114f4bb3690aeebd9e62b1100378a1a",
+      "bytes": 248565128
+    },
+    "results/remediation/predictions/b8_frozen_2019_evalA_predictions.npy": {
+      "sha256": "a3903cf3d2b48b845096a2ffa7038cae8571c71fc6a7580b35d3a481be313027",
+      "bytes": 171626108
+    },
+    "results/remediation/predictions/b8_frozen_2020_test_predictions.npy": {
+      "sha256": "48a7a907a9f04c39bd8be6cfced1e6da6cc2074108c64f43a5dc2aff42da7ab4",
+      "bytes": 36093128
+    },
+    "results/remediation/predictions/b8_frozen_2021_evalA_predictions.npy": {
+      "sha256": "a5685745969263935610dfb7a719f71b6c0144daf33e8945c39dc01807ac63e2",
+      "bytes": 171612128
+    },
+    "results/remediation/predictions/b8_frozen_2021_full_year_predictions.npy": {
+      "sha256": "3da2255043fa86cbb4589b448daa5e86325674bdbc005ccd1cb470ef66d8cf46",
+      "bytes": 248565128
+    },
+    "results/remediation/predictions/b9_corr_seed42_2019_evalA_predictions.npy": {
+      "sha256": "d76cec3a6f4b73f882341e2539894f319b7fced5baa20c444649dbc2520b89e6",
+      "bytes": 171626108
+    },
+    "results/remediation/predictions/b9_corr_seed42_2020_test_predictions.npy": {
+      "sha256": "0bf8991e183f1794cdb10d4a59fd53b63ca6d209fda17f4c89872c7dae71c6e8",
+      "bytes": 36093128
+    },
+    "results/remediation/predictions/b9_corr_seed42_2021_evalA_predictions.npy": {
+      "sha256": "8630e2a77801258710b64f847507bf82aeeb53aad80dfc3ee7abeceef7180d43",
+      "bytes": 171612128
+    },
+    "results/remediation/predictions/b9_corr_seed42_2021_full_year_predictions.npy": {
+      "sha256": "bf63a8153d836983ef06a6500db1566e49eca24719ed76078eb747e3db339a34",
+      "bytes": 248565128
+    },
+    "results/remediation/predictions/hybrid_d1_corr_seed42_2019_evalA_predictions.npy": {
+      "sha256": "79763df0620eabab369639ba1398bad0bd086b82d89ec80105565fffb7f79a90",
+      "bytes": 171626108
+    },
+    "results/remediation/predictions/hybrid_d1_corr_seed42_2020_test_predictions.npy": {
+      "sha256": "6cd5b80dabc59cdee1e187b304f06c85fd6623656665cc06bf0fd9834e27811a",
+      "bytes": 36093128
+    },
+    "results/remediation/predictions/hybrid_d1_corr_seed42_2021_evalA_predictions.npy": {
+      "sha256": "c5531f84a121c72ef547ae16f09b33dbb4d9ce67ed6dab754aea47ac593b0894",
+      "bytes": 171612128
+    },
+    "results/remediation/predictions/hybrid_d1_corr_seed42_2021_full_year_predictions.npy": {
+      "sha256": "590b92166fab26ecaf03b56b458902b0f2147bc952fdac9e8800038e2ac949da",
+      "bytes": 248565128
+    },
+    "reports/remediation/ARGO_PHYSICAL_VALIDATION_REPORT.md": {
+      "sha256": "73a070b0d71efb9ae3a19dfde8cfaba6c453551df9ed4b67f20581341e8393f7",
+      "bytes": 16701
+    },
+    "reports/remediation/CORRECTED_EXPERIMENT_RESULTS.md": {
+      "sha256": "a6a68822cf6540f22d231e00d7d1a5fda782cbb2bbcbc9e650d6d70502490e0f",
+      "bytes": 16232
+    },
+    "reports/remediation/MODEL_DEPENDENCY_AND_VALIDITY_AUDIT.md": {
+      "sha256": "8b6f5512fc0626f96be9a707e68423130d52b4c38fff2225d78c39e27a8fec18",
+      "bytes": 5029
+    },
+    "reports/remediation/PIPELINE_DEFECT_ROOT_CAUSE_REPORT.md": {
+      "sha256": "5e4eb10f52a2934377d60a52965c2908bdd79110367940d7042baa4107e01121",
+      "bytes": 6774
+    },
+    "reports/remediation/RESEARCH_READINESS_VERDICT.md": {
+      "sha256": "7d58cb7820ee353768313886c79acb6ef8d6ee056678b2149414113cdaa6b713",
+      "bytes": 12630
+    },
+    "preprocessing/remediation_basins.py": {
+      "sha256": "effac91f99b807ed9fdf920255c124ebbb92562ba22fdcf9f9b3f84626ae4679",
+      "bytes": 3872
+    },
+    "preprocessing/remediation_grid_climatology.py": {
+      "sha256": "f15ab6cc10ed44d2ccab9a8c459acc3cf11f0e11887849d68db1077810713297",
+      "bytes": 16317
+    },
+    "tests/test_remediation_climatology.py": {
+      "sha256": "83dc755c7fb2cabcb520ae6662beadd6e80f6d0dce17b467233a59abf40615f9",
+      "bytes": 7544
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "artifact_file": "results/remediation/climatology/corrected_training_climatology.npz",
+  "sha256": "10007b5360646b9586d432c3a39a5856b4989da47d6fdbd096862cbf8c24afed",
+  "generated_utc": "2026-11-18T16:57:17Z",
+  "canonical_grid": {
+    "lat_min": 5.0,
+    "lat_max": 30.0,
+    "lon_min": 45.0,
+    "lon_max": 105.0,
+    "resolution_deg": 0.25,
+    "shape_HWD": [
+      101,
+      241,
+      15
+    ],
+    "depths_m": [
+      0.0,
+      5.0,
+      10.0,
+      20.0,
+      30.0,
+      50.0,
+      75.0,
+      100.0,
+      125.0,
+      150.0,
+      200.0,
+      300.0,
+      500.0,
+      700.0,
+      1000.0
+    ],
+    "indexing_scheme": "canonical integer (lat_idx, lon_idx) + np.ravel_multi_index((lat_idx, lon_idx), (101, 241))"
+  },
+  "source_data": {
+    "surface_zarr": "data/processed/ml_dataset_full-year_surface.zarr",
+    "target_zarr": "data/processed/ml_dataset_full-year_target.zarr",
+    "train_days_range": [
+      0,
+      252
+    ],
+    "n_train_columns": 3045614,
+    "zero_val_test_ooy_leakage": true
+  },
+  "coverage": {
+    "geographic_ocean_cells": 12038,
+    "trained_valid_ocean_cells": 12038,
+    "geographic_ocean_cells_never_surface_valid_in_2020_train": 0,
+    "out_of_year_horizon_coverage": {
+      "2019_evalA": {
+        "active_horizon_cell_depth_pairs": 151280,
+        "missing_from_corrected_climatology_entries": 0,
+        "missing_from_corrected_climatology_cells": 0,
+        "zero_fallback_verified": true
+      },
+      "2021_evalA": {
+        "active_horizon_cell_depth_pairs": 151278,
+        "missing_from_corrected_climatology_entries": 0,
+        "missing_from_corrected_climatology_cells": 0,
+        "zero_fallback_verified": true
+      },
+      "2021_full_year": {
+        "active_horizon_cell_depth_pairs": 151278,
+        "missing_from_corrected_climatology_entries": 0,
+        "missing_from_corrected_climatology_cells": 0,
+        "zero_fallback_verified": true
+      }
+    }
+  },
+  "canonical_basin_partition": {
+    "split_longitude_deg_e": 77.5,
+    "total_grid_cells": 24341,
+    "grid_arabian_sea_cells": 13231,
+    "grid_bay_of_bengal_cells": 11110,
+    "grid_overlap_cells": 0,
+    "grid_unassigned_cells": 0,
+    "ocean_total_cells": 12038,
+    "ocean_arabian_sea_cells": 7267,
+    "ocean_bay_of_bengal_cells": 4771,
+    "ocean_overlap_cells": 0,
+    "ocean_unassigned_cells": 0
+  }
+}

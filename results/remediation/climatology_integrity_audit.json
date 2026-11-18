@@ -1,0 +1,240 @@
+{
+  "generated_utc": "2026-11-18T16:57:17Z",
+  "historical_artifact_preserved_untouched": {
+    "path": "results/exploratory/b9_train_climatology.npz",
+    "sha256": "8233d6821a92898f4c9d28981b0738e61715852957eb81825db4595d680268f2"
+  },
+  "corrected_artifact": {
+    "path": "results/remediation/climatology/corrected_training_climatology.npz",
+    "sha256": "10007b5360646b9586d432c3a39a5856b4989da47d6fdbd096862cbf8c24afed",
+    "manifest_path": "results/remediation/climatology/manifest.json"
+  },
+  "legacy_bug_reproduction": {
+    "buggy_code_locations": [
+      "models/baselines.py:L221 (coord_keys = np.round(lats, 2) * 1000.0 + np.round(lons, 2))",
+      "models/baselines.py:L238-239 (u_key // 1000.0 floor-divides fractional latitudes; u_key % 1000.0 shifts longitudes by +250/+500/+750)",
+      "scripts/train_b9_residual.py:L98-104 (true (lat, lon) dict lookup misses 100% of fractional-latitude keys and silently substitutes global_depth_clim)"
+    ],
+    "legacy_spatial_clim_map_total_keys": 11350,
+    "legacy_keys_with_corrupted_lon_gt_105E": 8591,
+    "sample_corrupted_keys": [
+      {
+        "stored_key": [
+          5.0,
+          298.75
+        ],
+        "invalid_lon_gt_105": true
+      },
+      {
+        "stored_key": [
+          5.0,
+          299.0
+        ],
+        "invalid_lon_gt_105": true
+      },
+      {
+        "stored_key": [
+          5.0,
+          299.25
+        ],
+        "invalid_lon_gt_105": true
+      },
+      {
+        "stored_key": [
+          5.0,
+          299.5
+        ],
+        "invalid_lon_gt_105": true
+      },
+      {
+        "stored_key": [
+          5.0,
+          299.75
+        ],
+        "invalid_lon_gt_105": true
+      },
+      {
+        "stored_key": [
+          5.0,
+          300.0
+        ],
+        "invalid_lon_gt_105": true
+      },
+      {
+        "stored_key": [
+          5.0,
+          300.25
+        ],
+        "invalid_lon_gt_105": true
+      },
+      {
+        "stored_key": [
+          5.0,
+          300.5
+        ],
+        "invalid_lon_gt_105": true
+      },
+      {
+        "stored_key": [
+          5.0,
+          300.75
+        ],
+        "invalid_lon_gt_105": true
+      },
+      {
+        "stored_key": [
+          5.0,
+          301.0
+        ],
+        "invalid_lon_gt_105": true
+      }
+    ],
+    "legacy_B1_predict_vs_corrected_on_2020_valid_cells_max_abs_diff_C": {
+      "2020_train": 0.0,
+      "2020_val": 0.0,
+      "2020_test": 0.0,
+      "explanation": "Because 2020 training/val/test called B1_Climatology.predict() using the identical buggy hash (which was collision-free since domain lon width 60 < 250), 2020 in-year climatology lookups were exact to float32 precision (~1e-6 C). Corruption occurred strictly when serializing b9_train_climatology.npz and reloading it for 2019/2021/ARGO inference."
+    },
+    "historical_npz_corruption_vs_corrected": {
+      "integer_lat_rows": 26,
+      "fractional_lat_rows": 75,
+      "integer_lat_valid_entries_max_abs_diff_C": 7.698152542114258,
+      "integer_lat_valid_entries_mean_abs_diff_C": 0.099616639316082,
+      "fractional_lat_valid_entries_max_abs_diff_C": 7.742835998535156,
+      "fractional_lat_valid_entries_mean_abs_diff_C": 1.099629282951355,
+      "pct_valid_trained_ocean_cells_corrupted_in_old_npz": 74.3479,
+      "per_depth_corruption_rmse": {
+        "0.0": {
+          "n_valid_cells": 12038,
+          "rmse_C": 0.851982,
+          "mae_C": 0.610332,
+          "max_abs_diff_C": 4.729801
+        },
+        "5.0": {
+          "n_valid_cells": 12038,
+          "rmse_C": 0.864829,
+          "mae_C": 0.615547,
+          "max_abs_diff_C": 4.966629
+        },
+        "10.0": {
+          "n_valid_cells": 11695,
+          "rmse_C": 0.861402,
+          "mae_C": 0.610499,
+          "max_abs_diff_C": 5.157608
+        },
+        "20.0": {
+          "n_valid_cells": 11417,
+          "rmse_C": 0.960668,
+          "mae_C": 0.664598,
+          "max_abs_diff_C": 5.699898
+        },
+        "30.0": {
+          "n_valid_cells": 11089,
+          "rmse_C": 1.112422,
+          "mae_C": 0.763797,
+          "max_abs_diff_C": 6.346674
+        },
+        "50.0": {
+          "n_valid_cells": 10614,
+          "rmse_C": 1.300064,
+          "mae_C": 0.915232,
+          "max_abs_diff_C": 7.742836
+        },
+        "75.0": {
+          "n_valid_cells": 10190,
+          "rmse_C": 1.326103,
+          "mae_C": 0.955553,
+          "max_abs_diff_C": 4.479763
+        },
+        "100.0": {
+          "n_valid_cells": 9929,
+          "rmse_C": 1.447406,
+          "mae_C": 1.055014,
+          "max_abs_diff_C": 3.737717
+        },
+        "125.0": {
+          "n_valid_cells": 9874,
+          "rmse_C": 1.509946,
+          "mae_C": 1.163221,
+          "max_abs_diff_C": 3.752943
+        },
+        "150.0": {
+          "n_valid_cells": 9813,
+          "rmse_C": 1.502178,
+          "mae_C": 1.18323,
+          "max_abs_diff_C": 3.940001
+        },
+        "200.0": {
+          "n_valid_cells": 9723,
+          "rmse_C": 1.437946,
+          "mae_C": 1.100189,
+          "max_abs_diff_C": 5.431965
+        },
+        "300.0": {
+          "n_valid_cells": 9640,
+          "rmse_C": 1.306721,
+          "mae_C": 0.959557,
+          "max_abs_diff_C": 4.715114
+        },
+        "500.0": {
+          "n_valid_cells": 9480,
+          "rmse_C": 1.053071,
+          "mae_C": 0.789799,
+          "max_abs_diff_C": 4.572261
+        },
+        "700.0": {
+          "n_valid_cells": 9363,
+          "rmse_C": 1.02591,
+          "mae_C": 0.76973,
+          "max_abs_diff_C": 4.583136
+        },
+        "1000.0": {
+          "n_valid_cells": 9140,
+          "rmse_C": 0.854636,
+          "mae_C": 0.63903,
+          "max_abs_diff_C": 3.531321
+        }
+      }
+    }
+  },
+  "corrected_climatology_verification": {
+    "all_12038_ocean_cells_bijective": true,
+    "trained_valid_ocean_cells": 12038,
+    "active_fallbacks_2020_train": 0,
+    "active_fallbacks_2020_val": 0,
+    "active_fallbacks_2020_test": 0,
+    "out_of_year_horizon_coverage": {
+      "2019_evalA": {
+        "active_horizon_cell_depth_pairs": 151280,
+        "missing_from_corrected_climatology_entries": 0,
+        "missing_from_corrected_climatology_cells": 0,
+        "zero_fallback_verified": true
+      },
+      "2021_evalA": {
+        "active_horizon_cell_depth_pairs": 151278,
+        "missing_from_corrected_climatology_entries": 0,
+        "missing_from_corrected_climatology_cells": 0,
+        "zero_fallback_verified": true
+      },
+      "2021_full_year": {
+        "active_horizon_cell_depth_pairs": 151278,
+        "missing_from_corrected_climatology_entries": 0,
+        "missing_from_corrected_climatology_cells": 0,
+        "zero_fallback_verified": true
+      }
+    },
+    "canonical_basin_partition": {
+      "split_longitude_deg_e": 77.5,
+      "total_grid_cells": 24341,
+      "grid_arabian_sea_cells": 13231,
+      "grid_bay_of_bengal_cells": 11110,
+      "grid_overlap_cells": 0,
+      "grid_unassigned_cells": 0,
+      "ocean_total_cells": 12038,
+      "ocean_arabian_sea_cells": 7267,
+      "ocean_bay_of_bengal_cells": 4771,
+      "ocean_overlap_cells": 0,
+      "ocean_unassigned_cells": 0
+    }
+  }
+}

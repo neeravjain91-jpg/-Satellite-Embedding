@@ -23,6 +23,8 @@ data/processed/*.zarr/
 data/processed/*.nc
 results/2019/predictions/
 results/2021/predictions/
+results/remediation/predictions/
+data/raw/argo_remediation/
 
 # Logs
 logs/*.log
