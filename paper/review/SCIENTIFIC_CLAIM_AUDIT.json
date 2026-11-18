@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "review_branch": "paper/adversarial-review",
+    "base_manuscript_branch": "paper/ieee-manuscript",
+    "base_commit": "082c3cef238fdde0c878b67aa44254bb172108c9",
+    "generated_utc": "2026-11-18T16:22:51Z",
+    "manuscript_files_sha256": {
+      "paper/ieee/main.tex": "cf70484fa0e2c66e362e1eb947803a749c39093fa5d1fc0cdf3ef413ea657690",
+      "paper/ieee/references.bib": "4e8a02f5a878e837ed834540e2c46cdb5685db8b01377dac87b40836a36d848f",
+      "paper/ieee/manuscript.pdf": "f9f34735d514d6deec6ac9718053b1c2f68fdc7f3f56aa116457b6ae6c02c73e",
+      "paper/ieee/manuscript.docx": "ab08c1677e017eab1d57a8667ab28b34d90785ecde5287c4531891b334b3431d",
+      "paper/ieee/SOURCE_TRACEABILITY.md": "f193ca677de2e869aa98abff4f0024dfc84912047b1a08cf29dd08252cb1b027"
+    },
+    "manuscript_modified": false
+  },
+  "overall_verdict": "CORE_EMPIRICAL_CLAIMS_INVALIDATED_BY_UPSTREAM_BUG",
+  "claims": [
+    {
+      "claim_id": "SC-01",
+      "manuscript_location": "Abstract L35; Sec. I L58; Sec. VI-A L273-277; Sec. X L453",
+      "manuscript_claim": "In-year vs. out-of-year generalization reversal: reference-anchored models (B10, Hybrid D1, B11) beat B8 in 2020 (0.7927-0.8672 vs 0.9796 C) but degrade severely out of year (1.1278-1.3070 C), whereas B8 generalizes consistently (0.8151-0.8873 C).",
+      "audit_verdict": "REFUTED_ARTIFACT_OF_CODE_BUG",
+      "evidence": "100% of fractional-latitude ocean cells (74.35% of grid) in b9_train_climatology.npz were silently overwritten with global_depth_clim due to models/baselines.py L221/238-239 floor-division bug. On uncorrupted integer latitudes (25.65%) and under exact counterfactual bug-fixed inference with identical frozen weights, Hybrid D1 (0.7683 / 0.7968 / 0.8501 C) and B11 (0.7772 / 0.8102 / 0.8690 C) outperform B8 (0.8484 / 0.8151 / 0.8873 C) across ALL out-of-year horizons."
+    },
+    {
+      "claim_id": "SC-02",
+      "manuscript_location": "Sec. VI-B L294; Sec. VIII-A L419; Fig. 6(c); Table XI Row 3",
+      "manuscript_claim": "Deep-ocean RMSE (300-1,000 m) of reference-anchored models nearly triples out of year (0.40 -> 1.13-1.19 C) because the 2020 static reference field cannot accommodate 2019 positive IOD and 2021 La Nina interannual deep-ocean drift.",
+      "audit_verdict": "REFUTED_ARTIFACT_OF_CODE_BUG",
+      "evidence": "With the serialization bug removed (and already visible on uncorrupted integer latitudes in the existing frozen .npy files!), deep-ocean RMSE of B10/Hybrid D1/B11 remains 0.4089-0.4106 C in 2019 and 0.4619-0.4679 C in 2021 (far below B8's 0.6140-0.6447 C). The reported tripling to 1.13-1.19 C was purely spatial error from replacing local water-mass means (e.g., warm Red Sea/Persian Gulf outflow in Arabian Sea) with domain-wide global_depth_clim."
+    },
+    {
+      "claim_id": "SC-03",
+      "manuscript_location": "Abstract L35; Sec. VII-B L350; Table VIII; Sec. X L453",
+      "manuscript_claim": "Against independent 2021 and 2019 ARGO observations, B8 decisively outperforms Hybrid D1, B11, and B10 (1.0751 vs 1.4626-1.5421 C in 2021; 1.0900 vs 1.2918-1.3322 C in 2019).",
+      "audit_verdict": "REFUTED_ARTIFACT_OF_CODE_BUG",
+      "evidence": "With identical frozen checkpoints and uncorrupted 2020 spatial mean, Hybrid D1 (0.9801 C in 2021 Full, 0.9284 C in 2021 Eval A, 0.9603 C in 2019 Eval A), B10 (1.0044 / 0.9404 / 0.9658 C), and B11 (1.0078 / 0.9514 / 0.9794 C) ALL outperform B8 (1.0751 / 1.0184 / 1.0900 C) on independent ARGO observations."
+    },
+    {
+      "claim_id": "SC-04",
+      "manuscript_location": "Sec. VII-B L347; Sec. IX L435; Table VIII Comparison A",
+      "manuscript_claim": "GLORYS12V1 vs. 2021 ARGO achieves 0.7520 C pooled RMSE (deep 0.4024 C), representing an empirical reanalysis benchmark compared alongside B8 vs. ARGO (1.0751 C).",
+      "audit_verdict": "PARTIALLY_SUPPORTED_WITH_CRITICAL_OMISSIONS",
+      "evidence": "Numerically reproducible on the frozen CSV, but omits two essential oceanographic caveats: (1) GLORYS12V1 actively assimilates Argo profiles (in-sample assimilation residual, not independent validation); (2) Argo in-situ temperature T was compared directly against GLORYS potential temperature theta (adiabatic offset T-theta = +0.1069 C at 1,000 m explains 72% of GLORYS's -0.1480 C deep bias) with pressure (dbar) silently equated to geometric depth (m) (+8.20 m offset at 1,000 dbar)."
+    },
+    {
+      "claim_id": "SC-05",
+      "manuscript_location": "Sec. IV-C L233; Table III",
+      "manuscript_claim": "The single persisted checkpoint b8_checkpoint.pt (c8c6a073...088e30) produced all B8 evaluations analyzed in the manuscript (2020, 2019, 2021A, 2021B, ARGO).",
+      "audit_verdict": "DIRECTLY_VERIFIED",
+      "evidence": "Independent PyTorch forward passes of b8_checkpoint.pt match saved .npy arrays to <= 1.14e-5 C across 2020 Test, 2019 Eval A, 2021 Eval A, and 2021 Full Year."
+    },
+    {
+      "claim_id": "SC-06",
+      "manuscript_location": "Sec. VI-B L306; Sec. VII-C L363; Sec. VIII-A L422",
+      "manuscript_claim": "B8 achieves substantially lower error in the Bay of Bengal than in the Arabian Sea across both GLORYS12V1 and independent ARGO validation.",
+      "audit_verdict": "SUPPORTED_DESPITE_BASIN_BOUNDARY_INCONSISTENCY",
+      "evidence": "True under both 77.5 E split (2020 Test B8: 0.7315 vs 1.2178 C; 2021 Full: 0.8124 vs 1.0251 C) and the 45-77 E / 80-100 E boxes actually used in Table VI/ARGO (0.7390 vs 1.2155 C; ARGO 0.7893 vs 1.1482 C). However, the manuscript misstates the bounding boxes used in Table VI and L363."
+    },
+    {
+      "claim_id": "SC-07",
+      "manuscript_location": "Title; Abstract; Sec. II-B L72; Sec. IV-B",
+      "manuscript_claim": "The framework introduces a 'satellite embedding-based deep learning' approach.",
+      "audit_verdict": "OVERSTATED_TERMINOLOGY",
+      "evidence": "B8 is a standard supervised 2-layer Conv2D (3x3 patch) + 2-layer GRU (5-day window) + 2-layer MLP trained end-to-end on masked MSE for 4 epochs on 200k columns. The latent vector z_i is never pre-trained, evaluated for transferability, or inspected beyond feeding the single linear-ReLU-linear decoder."
+    },
+    {
+      "claim_id": "SC-08",
+      "manuscript_location": "Sec. VII-A L318-323; Table VII",
+      "manuscript_claim": "2021 live unfiltered ERDDAP archive (1,452,380 rows) reconciles bit-for-bit with on-disk temp_qc in {1,2} CSV (1,415,101 rows, Delta=0), with zero bad pres_qc passing and 11,436 position_qc=8 records.",
+      "audit_verdict": "VERIFIED_FOR_2021_ONLY_WITH_GAPS",
+      "evidence": "2021 reconciliation is accurate, but 2019 unfiltered QC was never audited, Stage-5 impact of position_qc=8 was never quantified, and 0 m matchup count in prose (520) contradicts the actual 456."
+    },
+    {
+      "claim_id": "SC-09",
+      "manuscript_location": "Sec. X L455",
+      "manuscript_claim": "Scoped model selection: B8 is the canonical model for the current evaluated research system; other models are not selected because of weaker generalization and ARGO performance.",
+      "audit_verdict": "INVALIDATED_BY_CRIT_01",
+      "evidence": "Model-selection decision rests directly on CRIT-01-corrupted out-of-year and ARGO evaluations. Once CRIT-01 is corrected, Hybrid D1 and B11 outperform B8 across every overall GLORYS and ARGO metric (while B8 retains a modest edge in the 2021 thermocline 50-200 m: 1.3160 vs 1.3627 C)."
+    }
+  ]
+}

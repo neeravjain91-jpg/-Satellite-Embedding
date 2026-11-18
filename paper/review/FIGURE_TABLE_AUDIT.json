@@ -1,0 +1,315 @@
+{
+  "metadata": {
+    "review_branch": "paper/adversarial-review",
+    "base_manuscript_branch": "paper/ieee-manuscript",
+    "base_commit": "082c3cef238fdde0c878b67aa44254bb172108c9",
+    "generated_utc": "2026-11-18T16:22:51Z",
+    "manuscript_files_sha256": {
+      "paper/ieee/main.tex": "cf70484fa0e2c66e362e1eb947803a749c39093fa5d1fc0cdf3ef413ea657690",
+      "paper/ieee/references.bib": "4e8a02f5a878e837ed834540e2c46cdb5685db8b01377dac87b40836a36d848f",
+      "paper/ieee/manuscript.pdf": "f9f34735d514d6deec6ac9718053b1c2f68fdc7f3f56aa116457b6ae6c02c73e",
+      "paper/ieee/manuscript.docx": "ab08c1677e017eab1d57a8667ab28b34d90785ecde5287c4531891b334b3431d",
+      "paper/ieee/SOURCE_TRACEABILITY.md": "f193ca677de2e869aa98abff4f0024dfc84912047b1a08cf29dd08252cb1b027"
+    },
+    "manuscript_modified": false
+  },
+  "cross_document_figure_numbering_mismatch": {
+    "severity": "MAJOR",
+    "description": "manuscript.pdf, manuscript.docx, and SOURCE_TRACEABILITY.md assign three mutually incompatible figure numbers to the same 11 figure files.",
+    "mapping": [
+      {
+        "file_stem": "fig01_study_region",
+        "pdf_fig": 1,
+        "docx_fig": 1,
+        "traceability_fig": 1,
+        "consistent": true
+      },
+      {
+        "file_stem": "fig02_pipeline",
+        "pdf_fig": 2,
+        "docx_fig": 2,
+        "traceability_fig": 2,
+        "consistent": true
+      },
+      {
+        "file_stem": "fig03_b8_architecture",
+        "pdf_fig": 3,
+        "docx_fig": 3,
+        "traceability_fig": 3,
+        "consistent": true
+      },
+      {
+        "file_stem": "fig07_cross_year_comparison",
+        "pdf_fig": 4,
+        "docx_fig": 4,
+        "traceability_fig": 7,
+        "consistent": false
+      },
+      {
+        "file_stem": "fig06_rmse_vs_depth",
+        "pdf_fig": 5,
+        "docx_fig": 5,
+        "traceability_fig": 6,
+        "consistent": false
+      },
+      {
+        "file_stem": "fig08_layer_error_comparison",
+        "pdf_fig": 6,
+        "docx_fig": 6,
+        "traceability_fig": 8,
+        "consistent": false
+      },
+      {
+        "file_stem": "fig11_argo_qc_funnel",
+        "pdf_fig": 7,
+        "docx_fig": 7,
+        "traceability_fig": 11,
+        "consistent": false
+      },
+      {
+        "file_stem": "fig09_argo_performance_comparison",
+        "pdf_fig": 8,
+        "docx_fig": 10,
+        "traceability_fig": 9,
+        "consistent": false
+      },
+      {
+        "file_stem": "fig05_vertical_profiles",
+        "pdf_fig": 9,
+        "docx_fig": 9,
+        "traceability_fig": 5,
+        "consistent": false
+      },
+      {
+        "file_stem": "fig04_argo_spatial_distribution",
+        "pdf_fig": 10,
+        "docx_fig": 8,
+        "traceability_fig": 4,
+        "consistent": false
+      },
+      {
+        "file_stem": "fig10_bootstrap_ci",
+        "pdf_fig": 11,
+        "docx_fig": 11,
+        "traceability_fig": 10,
+        "consistent": false
+      }
+    ]
+  },
+  "figures_audit": [
+    {
+      "pdf_fig": 1,
+      "file": "fig01_study_region.pdf",
+      "pdf_page": 4,
+      "status": "PASS_WITH_CAVEAT",
+      "issues": [
+        "Shows 77.5 E sub-basin line that contradicts Table VI and ARGO basin bounds (45-77 E / 80-100 E)."
+      ]
+    },
+    {
+      "pdf_fig": 2,
+      "file": "fig02_pipeline.pdf",
+      "pdf_page": 5,
+      "status": "PASS_WITH_CAVEAT",
+      "issues": [
+        "Omits the b9_train_climatology.npz reference-field branch for B10/Hybrid D1/B11 where CRIT-01 occurred."
+      ]
+    },
+    {
+      "pdf_fig": 3,
+      "file": "fig03_b8_architecture.pdf",
+      "pdf_page": 6,
+      "status": "PASS",
+      "issues": [
+        "Parameter counts verified exact (20,736 + 173,568 + 256 + 9,231 = 203,791)."
+      ]
+    },
+    {
+      "pdf_fig": 4,
+      "file": "fig07_cross_year_comparison.pdf",
+      "pdf_page": 9,
+      "status": "INVALIDATED_BY_CRIT_01",
+      "issues": [
+        "2019/2021 bars for B10, Hybrid D1, B11 reflect corrupted b9_train_climatology.npz.",
+        "Visually juxtaposes 53-day Nov-Dec 2020 Test directly next to 252-day Jan-Sep 2019/2021 Eval A without calendar-matched Nov-Dec 2021."
+      ]
+    },
+    {
+      "pdf_fig": 5,
+      "file": "fig06_rmse_vs_depth.pdf",
+      "pdf_page": 10,
+      "status": "INVALIDATED_BY_CRIT_01",
+      "issues": [
+        "Panels (b,c,d) deep-ocean jump for B10/Hybrid D1/B11 is an artifact of CRIT-01."
+      ]
+    },
+    {
+      "pdf_fig": 6,
+      "file": "fig08_layer_error_comparison.pdf",
+      "pdf_page": 11,
+      "status": "INVALIDATED_BY_CRIT_01",
+      "issues": [
+        "Panel (c) 'deep-ocean generalization collapse' is entirely caused by CRIT-01."
+      ]
+    },
+    {
+      "pdf_fig": 7,
+      "file": "fig11_argo_qc_funnel.pdf",
+      "pdf_page": 12,
+      "status": "PASS_WITH_CAVEAT",
+      "issues": [
+        "Audits 2021 only; 2019 unfiltered QC funnel not audited."
+      ]
+    },
+    {
+      "pdf_fig": 8,
+      "file": "fig09_argo_performance_comparison.pdf",
+      "pdf_page": 13,
+      "status": "INVALIDATED_BY_CRIT_01",
+      "issues": [
+        "B10/Hybrid D1/B11 bars reflect CRIT-01 (true bug-fixed Hybrid D1 = 0.9801 C < B8 1.0751 C).",
+        "GLORYS vs ARGO (0.7520 C) not labeled as in-sample assimilated comparison."
+      ]
+    },
+    {
+      "pdf_fig": 9,
+      "file": "fig05_vertical_profiles.pdf",
+      "pdf_page": 14,
+      "status": "MAJOR_DEFECTS_AND_INVALIDATED_BY_CRIT_01",
+      "issues": [
+        "Panel (a,b) caption claims N=36,239 (AS) and N=11,872 (BoB), whereas plotting script L398-399 actually plotted lon<=77.5 E (N=36,677) and lon>77.5 E (N=12,356)!",
+        "Panel (c) plots only 14 of 15 canonical depths (0.0 m missing for float 2902200, 2021-03-01, 12.862 N 64.133 E) without stating which depth is omitted.",
+        "Panel (c) profile was cherry-picked via score = |b8_rmse - 0.85| + 0.5*|hyb_rmse - 1.40| (generate_ieee_paper_figures_and_tables.py:L446) without disclosing the selection rule, AND lies on fractional grid latitude 12.75 N (corrupted by CRIT-01)!"
+      ]
+    },
+    {
+      "pdf_fig": 10,
+      "file": "fig04_argo_spatial_distribution.pdf",
+      "pdf_page": 14,
+      "status": "MAJOR_DEFECT",
+      "issues": [
+        "Caption states 73.9% Arabian Sea (from 45-77 E, lat<=25 N = 36,239/49,033), whereas Panel (b) legend and code L369-370 actually plot <=77.5 E (36,677 = 74.8%) vs >77.5 E (12,356 = 25.2%)."
+      ]
+    },
+    {
+      "pdf_fig": 11,
+      "file": "fig10_bootstrap_ci.pdf",
+      "pdf_page": 17,
+      "status": "INVALIDATED_BY_CRIT_01",
+      "issues": [
+        "All out-of-year and ARGO CIs compare B8 against CRIT-01-corrupted B10/Hybrid D1/B11.",
+        "Floats onto p. 17 (Limitations/Conclusion), 2 pages after Section VII (p. 15)."
+      ]
+    }
+  ],
+  "tables_audit": [
+    {
+      "table": "Table I",
+      "file": "tab01_datasets.tex",
+      "pdf_page": 4,
+      "status": "CRITICAL_DEFECT",
+      "issues": [
+        "Prints non-existent 404 DOI 10.5067/CCMP3-6H431 for CCMP v3.1 (true DOI: 10.5067/CCMP-6HW10M-L4V31)."
+      ]
+    },
+    {
+      "table": "Table II",
+      "file": "tab02_splits_and_chronology.tex",
+      "pdf_page": 7,
+      "status": "MAJOR_MISMATCH_WITH_PROSE",
+      "issues": [
+        "Table II valid 3D targets (Train 38,273,334; Val 7,261,344) are exact from Zarr, contradicting main.tex L209/L211 (38,266,227; 7,261,248)."
+      ]
+    },
+    {
+      "table": "Table III",
+      "file": "tab03_model_comparison.tex",
+      "pdf_page": 8,
+      "status": "MINOR_DEFECT",
+      "issues": [
+        "Uses undefined acronym 'LN' (LayerNorm).",
+        "Does not disclose asymmetric validation checkpointing (B8 ignores val_data; B10/B11 restore best val epoch)."
+      ]
+    },
+    {
+      "table": "Table IV",
+      "file": "tab04_master_performance.tex",
+      "pdf_page": 8,
+      "status": "INVALIDATED_BY_CRIT_01",
+      "issues": [
+        "2019/2021 rows for B10, Hybrid D1, B11 reflect CRIT-01.",
+        "1-ULP float32 discrepancies vs float64 on 2020 Test B8 Bias (-0.0234 vs -0.0235) and 2021 Eval A B10 MAE (1.0020 vs 1.0019)."
+      ]
+    },
+    {
+      "table": "Table V",
+      "file": "tab05_depth_rmse_15levels.tex",
+      "pdf_page": 9,
+      "status": "INVALIDATED_BY_CRIT_01",
+      "issues": [
+        "2019/2021 columns for B10, Hybrid D1, B11 reflect CRIT-01.",
+        "300 m value 1.4476 C contradicts main.tex L294 prose (1.4309 C)."
+      ]
+    },
+    {
+      "table": "Table VI",
+      "file": "tab06_layer_and_basin.tex",
+      "pdf_page": 10,
+      "status": "MAJOR_HEADER_MISMATCH_AND_INVALIDATED_BY_CRIT_01",
+      "issues": [
+        "Column headers claim 45-77.5 E and 77.5-105 E, whereas values were computed with lat<=25 & 45-77 E and 80-100 E.",
+        "2019/2021 rows for B10, Hybrid D1, B11 reflect CRIT-01."
+      ]
+    },
+    {
+      "table": "Table VII",
+      "file": "tab07_argo_qc_funnel.tex",
+      "pdf_page": 12,
+      "status": "PASS_WITH_CAVEAT",
+      "issues": [
+        "Accurate bit-for-bit reconciliation for 2021; lacks companion 2019 unfiltered QC audit and lacks Stage-5 count of position_qc=8 records."
+      ]
+    },
+    {
+      "table": "Table VIII",
+      "file": "tab08_argo_three_comparisons.tex",
+      "pdf_page": 13,
+      "status": "INVALIDATED_BY_CRIT_01_AND_CRIT_03",
+      "issues": [
+        "B10/Hybrid D1/B11 rows reflect CRIT-01.",
+        "Comparison A omits disclosure that GLORYS12V1 assimilates Argo profiles and compares potential temperature against unconverted in-situ Argo temperature at pressure(dbar)=depth(m)."
+      ]
+    },
+    {
+      "table": "Table IX",
+      "file": "tab09_bootstrap_glorys_blocks.tex",
+      "pdf_page": 15,
+      "status": "INVALIDATED_BY_CRIT_01_AND_MAJ_05",
+      "issues": [
+        "All 2019/2021 tests reflect CRIT-01.",
+        "Scheme 5 2020 Test has only 4 blocks yet reports p_two=0.001998.",
+        "365 d / 14 d and 365 d / 7 d include equal-weight 1-day tail blocks.",
+        "No multiple-testing correction across 36 tests."
+      ]
+    },
+    {
+      "table": "Table X",
+      "file": "tab10_bootstrap_argo_clusters.tex",
+      "pdf_page": 16,
+      "status": "INVALIDATED_BY_CRIT_01_AND_MAJ_05",
+      "issues": [
+        "All ML comparisons reflect CRIT-01.",
+        "No multiple-testing correction across 24 tests."
+      ]
+    },
+    {
+      "table": "Table XI",
+      "file": "tab11_claim_evidence_matrix.tex",
+      "pdf_page": 16,
+      "status": "INVALIDATED_BY_CRIT_01",
+      "issues": [
+        "Rows 2, 3, and 6 classify CRIT-01 software-bug artifacts as 'Directly demonstrated' / 'Supported interpretation'."
+      ]
+    }
+  ]
+}
