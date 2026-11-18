@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Comparative Specification, Training Objective, Climatology Dependency, and Frozen Checkpoint Identity of Evaluated Models}
+\label{tab:models}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.5cm}p{3.3cm}p{1.3cm}p{3.4cm}p{2.0cm}p{2.7cm}p{2.1cm}@{}}
+\toprule
+\textbf{Model / Realization} & \textbf{Architecture} & \textbf{Params} & \textbf{Training Objective} & \textbf{2020 Ref.\ Field} & \textbf{Checkpoint SHA-256} & \textbf{Status} \\
+\midrule
+B8 (Historical Certified, \code{results/B8.json}) & Conv2D ($3\times 3$) + 2-layer GRU ($T=5$, $d=128$) + LN + 2-layer MLP & 203,791 & Masked MSE on absolute $\theta(z)$; 4 ep, $N=200\text{k}$, Adam $10^{-3}$ & None & Not persisted to disk (\code{train_b3_to_b8.py}) & Historical Certified (0.9800\,$^\circ$C) \\
+\textbf{B8 (Persisted Canonical)} & Identical \code{SpatiotemporalEmbeddingNet} & 203,791 & Identical masked MSE on absolute $\theta(z)$; 4 ep, $N=200\text{k}$ & \textbf{None} & \code{c8c6a073...088e30} (\code{b8_checkpoint.pt}) & \textbf{Canonical} (0.979638\,$^\circ$C) \\
+B10 (Exp\_C Winner) & Identical Conv2D--GRU backbone predicting residual $\Delta\hat{\theta}$ & 203,791 & Unweighted residual MSE + deep monotonicity ($\lambda_{\text{mono}}=0.01$, $z\ge 100$\,m) & Yes (2020 Days 0--252 mean) & \code{70c5d0ca...d5eb576} (\code{b10_checkpoint.pt}) & Exploratory (Not selected) \\
+Hybrid D1 (Locked Blend) & Post-hoc linear blend $(1-\alpha_d)\hat{T}_{\text{B8}} + \alpha_d\hat{T}_{\text{B10}}$ & 407,582 (2 nets) & No joint training; locked $\alpha_d=[0,0,0,0.2,0.5,0.8,1,\dots,1]$ & Yes (via B10 for $z\ge 20$\,m) & Config \code{46842dd3...21c0c63} & Exploratory (Not selected) \\
+B11 (Dual-Branch) & Shared Conv2D--GRU + Direct head (0--30\,m) + Residual head (50--1000\,m) & 203,791 & Masked MSE + $\lambda_{\text{mono}}=0.01$ ($z\ge 100$\,m) + $\lambda_{\text{trans}}=0.02$ (30--50\,m) & Yes (for $z\ge 50$\,m) & \code{4108ec6b...cc81a3} (\code{b11_checkpoint.pt}) & Exploratory (Not selected) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

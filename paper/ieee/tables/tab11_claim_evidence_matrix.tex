@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Epistemic Claim-Evidence Classification Separating Direct Empirical Demonstrations, Supported Interpretations, Untested Hypotheses, and Retired/Unsupported Claims}
+\label{tab:claims}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}p{2.4cm}p{2.6cm}p{6.2cm}p{5.5cm}@{}}
+\toprule
+\textbf{Topic} & \textbf{Epistemic Class} & \textbf{Evidence-Bounded Statement} & \textbf{Causal Guardrail / Limitation} \\
+\midrule
+Hybrid D1's 2020 test advantage & \textbf{Directly demonstrated} & On 2020 Test (53\,d), Hybrid D1 achieves 0.7927\,$^\circ$C vs.\ B8's 0.9796\,$^\circ$C ($\Delta=-0.1870\,^\circ$C, $p_{\text{two}}=0.001998$). & Numerical superiority in late 2020 is demonstrated; causal attribution to background persistence requires reference-field ablation. \\
+2020 training-period reference field & \textbf{Supported interpretation} (origin direct; ``climatology'' \textbf{Unsupported}) & \texttt{b9\_train\_climatology.npz} averages 2020 Days 0--252 only. Its divergence in 2019/2021 explains deep-layer residual collapse. & Must not be called a multi-year climatology; causal isolation requires retraining with a multi-year reference field. \\
+Interannual deep-ocean drift & \textbf{Supported interpretation} (error jump direct) & Deep RMSE (300--1000\,m) triples in residual models (0.40$\rightarrow$1.13--1.19\,$^\circ$C) in 2019/2021 while B8 stays 0.61--0.64\,$^\circ$C. & Consistent with 2019 positive IOD and 2021 La Ni\~{n}a thermocline shifts, but does not isolate climate modes from reanalysis drift. \\
+Rossby/Kelvin wave coupling & \textbf{Hypothesis requiring testing} & Baroclinic SSH--pycnocline coupling via Rossby/Kelvin waves is a physically motivated hypothesis for B8's generalization. & Not proven from predictive accuracy alone; requires SSH permutation/ablation and wave-mode latent diagnostics. \\
+GLORYS12V1 reference error & \textbf{Directly demonstrated} (ceiling claim \textbf{Unsupported}) & GLORYS12V1 vs.\ 2021 ARGO pooled RMSE is 0.7520\,$^\circ$C (thermocline 0.9707\,$^\circ$C), showing reanalysis discrepancy. & Reanalysis benchmark, \emph{not} an ``absolute ground-truth ceiling'' or hard mathematical lower bound. \\
+Scoped model selection & \textbf{Directly demonstrated} ranking / \textbf{Scoped decision} & B8 outperforms B10, Hybrid D1, and B11 on all 2019/2021 GLORYS and ARGO tests ($p_{\text{two}}=0.001998$). & Scoped to current evaluated system; future multi-year-climatology or observationally constrained designs remain open hypotheses. \\
+\bottomrule
+\end{tabular}
+\end{table*}

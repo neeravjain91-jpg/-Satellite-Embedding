@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Chronological Development Partitions (2020) and Out-of-Year Evaluation Horizons (2019 Retrospective and 2021 Temporal Transfer)}
+\label{tab:splits}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Partition / Evaluation Horizon} & \textbf{Chronological Role} & \textbf{Date Range (UTC)} & \textbf{Days} & \textbf{Ocean Columns} & \textbf{Valid 3D Targets} & \textbf{Usage / Leakage Rule} \\
+\midrule
+2020 Train (Days 0--252) & Development Training & 2020-01-01 to 2020-09-09 & 253 & 2,871,550 & 38,273,334 & Scaler fit; 200k subset for NN training \\
+2020 Purge Buffer 1 (Days 253--258) & Leakage Guard & 2020-09-10 to 2020-09-15 & 6 & Discarded & Discarded & Excluded; causal $T=5$ clamped \\
+2020 Validation (Days 259--306) & Model Selection & 2020-09-16 to 2020-11-02 & 48 & 544,800 & 7,261,344 & Early checkpoint \& blend selection \\
+2020 Purge Buffer 2 (Days 307--312) & Leakage Guard & 2020-11-03 to 2020-11-08 & 6 & Discarded & Discarded & Excluded; causal $T=5$ clamped \\
+2020 Test (Days 313--365) & In-Year Holdout Test & 2020-11-09 to 2020-12-31 & 53 & 601,550 & 8,017,734 & Frozen 2020 benchmark evaluation \\
+\midrule
+2019 Evaluation A & Retrospective Out-of-Year & 2019-01-01 to 2019-09-09 & 252 & 2,860,433 & 38,122,522 & Frozen weights; calendar-matched to Train \\
+2021 Evaluation A & Later-Year Transfer (9-mo) & 2021-01-01 to 2021-09-09 & 252 & 2,860,200 & 38,122,056 & Frozen weights; calendar-matched to Train \\
+2021 Full Year (Eval B) & Later-Year Transfer (Annual) & 2021-01-01 to 2021-12-31 & 365 & 4,142,750 & 55,216,470 & Frozen weights; full 4-season cycle \\
+\bottomrule
+\multicolumn{7}{l}{\scriptsize Valid 3D target counts computed directly over the canonical 4-way ocean and bathymetric validity mask; 2020 Test exact count = 8,017,734.}
+\end{tabular}
+\end{table*}

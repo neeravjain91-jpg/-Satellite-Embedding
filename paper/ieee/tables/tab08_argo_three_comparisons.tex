@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{Three Strictly Separated Observational Benchmark Comparisons at Deduplicated ARGO Matchup Coordinates (2021 Full Year: $N=49{,}033$, 3,825 Profiles, 90 Floats; 2019 Eval A Reference Column: $N=37{,}700$, 2,880 Profiles, 125 Floats; All Errors in $^\circ$C)}
+\label{tab:argo_three}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\textbf{Comparison} & \textbf{Pt.\ RMSE} & \textbf{MAE} & \textbf{Bias} & \textbf{$R$} & \textbf{Prof.\ RMSE} & \textbf{Flt.\ RMSE} & \textbf{Surf.} & \textbf{Thermo.} & \textbf{Deep} & \textbf{2019 Pt.} \\
+\midrule
+\multicolumn{11}{l}{\textit{Comparison A: Reanalysis Reference (GLORYS12V1) versus In-Situ ARGO Observations}} \\
+GLORYS12V1 vs.\ ARGO & 0.7520 & 0.4842 & +0.0951 & 0.9945 & 0.6705 & 0.7274 & 0.6054 & 0.9707 & 0.4024 & 0.7725 \\
+\midrule
+\multicolumn{11}{l}{\textit{Comparison B: Frozen ML Models versus Independent In-Situ ARGO Observations}} \\
+\textbf{B8 vs.\ ARGO} & \textbf{1.0751} & 0.7487 & -0.0340 & 0.9883 & 0.9677 & 0.9688 & 0.8053 & 1.3726 & 0.7019 & 1.0900 \\
+Hybrid D1 vs.\ ARGO & 1.4626 & 1.0578 & -0.1503 & 0.9791 & 1.3134 & 1.2010 & 0.8261 & 1.7558 & 1.4308 & 1.2918 \\
+B11 vs.\ ARGO & 1.4817 & 1.0532 & -0.1471 & 0.9786 & 1.3267 & 1.2169 & 0.7871 & 1.8034 & 1.4277 & 1.3067 \\
+B10 vs.\ ARGO & 1.5421 & 1.1472 & -0.0295 & 0.9773 & 1.3791 & 1.2533 & 1.1567 & 1.7943 & 1.4308 & 1.3322 \\
+\midrule
+\multicolumn{11}{l}{\textit{Comparison C: Frozen ML Models versus GLORYS12V1 at Identical ARGO Coordinates (Authoritative Reconciled Metrics)}} \\
+\textbf{B8 vs.\ GLORYS} & \textbf{0.9401} & 0.6732 & -0.1291 & 0.9914 & 0.8407 & 0.8578 & 0.6699 & 1.1968 & 0.6595 & 0.9296 \\
+Hybrid D1 vs.\ GLORYS & 1.3596 & 0.9903 & -0.2454 & 0.9824 & 1.2231 & 1.1538 & 0.6764 & 1.6217 & 1.3962 & 1.1470 \\
+B11 vs.\ GLORYS & 1.3832 & 0.9951 & -0.2422 & 0.9818 & 1.2442 & 1.1761 & 0.6386 & 1.6757 & 1.3945 & 1.1682 \\
+B10 vs.\ GLORYS & 1.4424 & 1.0882 & -0.1246 & 0.9803 & 1.2919 & 1.2092 & 1.0527 & 1.6596 & 1.3962 & 1.1911 \\
+\bottomrule
+\multicolumn{11}{p{17.3cm}}{\scriptsize Point-level (Pt.\ RMSE) is pooled across all 49,033 matchups; Prof.\ RMSE is the arithmetic mean of per-profile RMSE across 3,825 profiles; Flt.\ RMSE is the arithmetic mean of per-float RMSE across 90 floats. Sub-basin 2021 B8 vs.\ ARGO RMSE: Arabian Sea = 1.1482\,$^\circ$C ($N=36{,}239$), Bay of Bengal = 0.7893\,$^\circ$C ($N=11{,}872$).}
+\end{tabular}
+\end{table*}

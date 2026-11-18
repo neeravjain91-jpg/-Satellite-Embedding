@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\caption{Independent Live IFREMER ERDDAP Unfiltered ARGO Quality Control Flag Audit and Five-Stage Collocation Funnel for 2021 Full Year}
+\label{tab:argo_qc}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{l}{\textbf{Panel A: Unfiltered 2021 Full-Year IFREMER ERDDAP Source QC Flag Distributions ($N = 1{,}452{,}380$, 0 Missing/NaN)}} \\
+\midrule
+\textbf{QC Field} & \textbf{Flag 1 (Good)} & \textbf{Flag 2 (Prob.\ Good)} & \textbf{Flag 3 (Prob.\ Bad)} & \textbf{Flag 4 (Bad)} & \textbf{Flag 8 (Est./Interp.)} & \textbf{Retained \{1,2\}} & \textbf{Retention (\%)} \\
+\midrule
+\code{temp_qc} (Prefiltered on disk) & 1,405,355 & 9,746 & 23,061 & 14,218 & 0 & 1,415,101 & 97.4332\% \\
+\code{pres_qc} (Live audit) & 1,442,423 & 0 & 0 & 9,957 & 0 & 1,442,423 & 99.3144\% \\
+\code{position_qc} (Live audit) & 1,439,447 & 0 & 0 & 1 & 12,932 & 1,439,447 & 99.1095\% \\
+\code{time_qc} (Live audit) & 1,452,380 & 0 & 0 & 0 & 0 & 1,452,380 & 100.0000\% \\
+\textbf{Combined Strict All-Four \{1,2\}} & \multicolumn{5}{c}{Excludes 37,279 bad \code{temp_qc} + 11,436 \code{temp=1,pres=1,pos=8} (0 bad \code{pres_qc} passed)} & \textbf{1,403,665} & \textbf{96.6459\%} \\
+\midrule
+\multicolumn{8}{l}{\textbf{Panel B: Explicit Five-Stage ARGO Processing Funnel (2021 Full Year; 90 Physical Floats, 3,825 Profiles)}} \\
+\midrule
+\textbf{Stage} & \multicolumn{4}{l}{\textbf{Processing Step and Provenance}} & \textbf{Count} & \textbf{Cum.\ \%} & \textbf{Step Attrition} \\
+\midrule
+Stage 1 & \multicolumn{4}{l}{Unfiltered live IFREMER ERDDAP \code{ArgoFloats} (5--30$^\circ$N, 45--105$^\circ$E, 0--1000\,dbar)} & 1,452,380 & 100.00\% & --- \\
+Stage 2 & \multicolumn{4}{l}{QC-prefiltered on-disk CSV (\code{temp_qc} $\in\{1,2\}$; exact $\Delta=0$ vs.\ live ERDDAP)} & 1,415,101 & 97.43\% & $-37{,}279$ \\
+Stage 3 & \multicolumn{4}{l}{Mapped to valid model ocean columns ($\le 25$\,km nearest 0.25$^\circ$ cell, exact calendar day)} & 1,408,201 & 96.96\% & $-6{,}900$ \\
+Stage 4 & \multicolumn{4}{l}{Matched to canonical depth tolerance windows (1--30\,m across 15 levels, pre-dedup)} & 395,346 & 27.22\% & $-1{,}012{,}855$ \\
+Stage 5 & \multicolumn{4}{l}{Final deduplicated matchups (min $|\Delta z|$ per profile--depth; 0 dupes; 48,823 F1 / 210 F2)} & \textbf{49,033} & \textbf{3.38\%} & $-346{,}313$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

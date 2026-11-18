@@ -1,0 +1,35 @@
+\begin{table}[t]
+\centering
+\caption{Master Four-Model Performance Matrix Against GLORYS12V1 Across All Four Evaluation Horizons (All Values in $^\circ$C)}
+\label{tab:master_perf}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Horizon} & \textbf{Model} & \textbf{Unw.\ RMSE} & \textbf{Pooled RMSE} & \textbf{MAE} & \textbf{Bias} \\
+\midrule
+2020 Test (53 d) & B8 & 0.9796$^*$ & 1.0642 & 0.7364 & -0.0234 \\
+ & B10 & 0.8672 & 0.9482 & 0.6608 & -0.0937 \\
+ & Hybrid D1 & \textbf{0.7927} & \textbf{0.8882} & 0.6081 & -0.1447 \\
+ & B11 & 0.8015 & 0.9066 & 0.6074 & -0.1194 \\
+\midrule
+2019 Eval A (252 d) & B8 & \textbf{0.8484} & \textbf{0.9022} & 0.6367 & -0.0272 \\
+ & B10 & 1.2840 & 1.3147 & 1.0056 & -0.0212 \\
+ & Hybrid D1 & 1.1453 & 1.2146 & 0.8942 & -0.0856 \\
+ & B11 & 1.1363 & 1.2121 & 0.8852 & -0.0802 \\
+\midrule
+2021 Eval A (252 d) & B8 & \textbf{0.8151} & \textbf{0.8655} & 0.6096 & -0.1166 \\
+ & B10 & 1.2796 & 1.3065 & 1.0020 & -0.1272 \\
+ & Hybrid D1 & 1.1362 & 1.2027 & 0.8846 & -0.1786 \\
+ & B11 & 1.1278 & 1.2035 & 0.8730 & -0.1508 \\
+\midrule
+2021 Full Yr (365 d) & B8 & \textbf{0.8873} & \textbf{0.9521} & 0.6617 & -0.1359 \\
+ & B10 & 1.3070 & 1.3424 & 1.0236 & -0.1490 \\
+ & Hybrid D1 & 1.1794 & 1.2530 & 0.9187 & -0.1969 \\
+ & B11 & 1.1806 & 1.2604 & 0.9155 & -0.1726 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}\raggedright\scriptsize $^*$Exact unrounded float64 15-depth mean for persisted \code{b8_test_predictions.npy} is 0.979638\,$^\circ$C (rounds to 0.9796\,$^\circ$C; intermediate 4-decimal depth rounding yields 0.9797\,$^\circ$C). Historical unpersisted certified benchmark in \code{results/B8.json} is 0.9800\,$^\circ$C. Best RMSE per horizon is bolded.
+\end{table}

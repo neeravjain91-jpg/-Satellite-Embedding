@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Satellite Predictor Streams, Reanalysis Target, and Independent Observational Archive Used in This Study (Verified from Repository Metadata and Acquisition Scripts)}
+\label{tab:datasets}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.3cm}p{4.3cm}p{1.5cm}p{1.3cm}p{1.8cm}p{2.7cm}p{3.4cm}@{}}
+\toprule
+\textbf{Stream / Role} & \textbf{Product / Dataset ID} & \textbf{Variable(s)} & \textbf{Units} & \textbf{Native Res.} & \textbf{Source / DOI} & \textbf{Preprocessing to 0.25$^\circ$ Daily} \\
+\midrule
+OSTIA SST (Predictor 1) & \code{SST_GLO_SST_L4_REP_OBSERVATIONS_010_011} (\code{METOFFICE-GLO-SST-L4-REP-OBS-SST}) & \code{analysed_sst} & K $\rightarrow$ $^\circ$C & 0.05$^\circ$, Daily (L4) & CMEMS / \code{10.48670/moi-00168} & $T_{^\circ\text{C}} = T_{\text{K}} - 273.15$; norm.\ bilinear regrid \\
+Multi-Obs SSS (Predictor 2) & \code{MULTIOBS_GLO_PHY_S_SURFACE_MYNRT_015_013} (\code{cmems_obs-mob_glo_phy-sss_my_multi_P1D}) & \code{sos} & PSU & 0.125$^\circ$, Daily (L4) & CMEMS / \code{10.48670/moi-00051} & Normalized bilinear regridding ($\ge 50\%$ valid ocean footprint) \\
+DUACS SLA (Predictor 3) & \code{SEALEVEL_GLO_PHY_CLIMATE_L4_MY_008_057} (\code{c3s_obs-sl_glo_phy-ssh_my_twosat-l4-duacs-0.25deg_P1D}) & \code{sla} & m & 0.25$^\circ$, Daily (L4) & C3S / CMEMS / \code{10.48670/moi-00145} & Coordinate alignment to canonical 0.25$^\circ$ grid \\
+OSCAR Currents (Predictors 4--5) & \code{OSCAR_L4_OC_FINAL_V2.0} (Collection \code{C2098858642-POCLOUD}) & \code{u}, \code{v} & m\,s$^{-1}$ & 0.25$^\circ$, Daily (L4) & NASA PO.DAAC / \code{10.5067/OSCAR-25F20} & Coordinate alignment to canonical 0.25$^\circ$ grid \\
+CCMP Winds (Predictors 6--7) & \code{CCMP_WINDS_10M6HR_L4_V3.1} & \code{uwnd}, \code{vwnd} & m\,s$^{-1}$ & 0.25$^\circ$, 6-hourly (L4) & RSS / PO.DAAC / \code{10.5067/CCMP3-6H431} & Same-day mean of 00, 06, 12, 18 UTC; grid alignment \\
+\midrule
+GLORYS12V1 (Target) & \code{GLOBAL_MULTIYEAR_PHY_001_030} (\code{cmems_mod_glo_phy_my_0.083deg_P1D-m}) & \code{thetao} & $^\circ$C & 0.083$^\circ$ (1/12$^\circ$), Daily, 0--1100\,m & CMEMS / \code{10.48670/moi-00021} & Norm.\ bilinear horizontal + 1D linear depth interp.\ to 15 levels; NaNs preserved below seabed \\
+\midrule
+ARGO Profiles (Validation) & IFREMER ERDDAP \code{tabledap/ArgoFloats} (Delayed-Mode \& Real-Time GDAC) & \code{temp}, \code{pres}, \code{temp_qc} & $^\circ$C, dbar & Irregular float profiles & IFREMER / Argo GDAC (\code{10.17882/42182}) & $\le 25$\,km, same day, depth tolerance, min $|\Delta z|$ dedup; live audit of \code{temp/pres/pos/time_qc} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

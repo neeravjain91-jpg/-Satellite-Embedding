@@ -1,0 +1,465 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_\do\-\do\.}
+\newcommand{\code}[1]{{\footnotesize\nolinkurl{#1}}}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Satellite Embedding-Based Deep Learning for Depth-Wise Subsurface Ocean Temperature Reconstruction in the North Indian Ocean},
+  pdfsubject={Satellite Embedding-Based Deep Learning Framework for Reconstruction of Depth-Wise Subsurface Ocean Temperature},
+  pdfkeywords={Subsurface ocean temperature, satellite remote sensing, deep learning, GRU, ocean reanalysis, ARGO floats, North Indian Ocean, vertical temperature reconstruction}
+}
+
+\begin{document}
+
+\title{Satellite Embedding-Based Deep Learning for Depth-Wise Subsurface Ocean Temperature Reconstruction in the North Indian Ocean}
+
+\author{Satellite Embedding Research Team\thanks{Project Title: \textit{Satellite Embedding-Based Deep Learning Framework for Reconstruction of Depth-Wise Subsurface Ocean Temperature}. Manuscript compiled from audited source artifacts on branch \texttt{paper/ieee-manuscript} (derived from closeout commit \texttt{3c4ff81}). Author names and institutional affiliations are intentionally withheld in this repository publication package and should be completed prior to journal submission.}}
+
+\markboth{IEEE Transactions on Geoscience and Remote Sensing (Manuscript Draft)}%
+{Satellite Embedding-Based Deep Learning for Subsurface Ocean Temperature Reconstruction}
+
+\maketitle
+
+\begin{abstract}
+Reconstructing the vertical thermal structure of the upper 1,000\,m of the ocean from satellite-observable surface fields remains a central challenge in satellite oceanography because direct in-situ subsurface sampling is sparse in space and time. This study evaluates a satellite embedding-based deep learning framework for daily, depth-wise reconstruction of subsurface ocean potential temperature across the North Indian Ocean ($5^\circ$--$30^\circ$N, $45^\circ$--$105^\circ$E; $0.25^\circ$ grid, $101 \times 241$ cells) at 15 canonical depths from 0 to 1,000\,m. Seven daily Level-4 satellite predictor channels---OSTIA sea-surface temperature (SST), Copernicus multi-observation sea-surface salinity (SSS), DUACS sea-level anomaly (SLA), OSCAR zonal and meridional surface currents, and CCMP daily-averaged surface wind components---are assembled into causal $5\text{-day} \times 3 \times 3$ spatiotemporal cubes and encoded by a 203,791-parameter Conv2D--GRU network (Baseline~B8) trained with masked mean-squared error against GLORYS12V1 reanalysis potential temperature over calendar days 0--252 of 2020. We compare frozen B8 against three parameter-matched or blended exploratory candidates relying on a 2020 training-period reference field: a deep monotonicity-regularized residual network (B10), a locked depth-wise blend (Hybrid~D1), and a unified dual-branch network (B11). Evaluation spans four GLORYS12V1 horizons---2020 late-year holdout test (53\,d), 2019 retrospective out-of-year transfer (252\,d), 2021 seasonal transfer (252\,d), and 2021 full-year transfer (365\,d)---and independent in-situ ARGO profiles (49,033 deduplicated matchups across 3,825 profiles and 90 floats in 2021; 37,700 matchups in 2019). Although Hybrid~D1 achieves the lowest 2020 test unweighted 15-depth RMSE (0.7927\,$^\circ$C vs.\ 0.9796\,$^\circ$C exact unrounded for persisted B8; historical unpersisted B8 benchmark 0.9800\,$^\circ$C), all reference-anchored models degrade severely out of year (1.1278--1.3070\,$^\circ$C across 2019/2021), whereas B8 generalizes consistently across 2019 (0.8484\,$^\circ$C), 2021 Eval~A (0.8151\,$^\circ$C), and 2021 Full Year (0.8873\,$^\circ$C). Against independent 2021 ARGO observations, B8 attains 1.0751\,$^\circ$C pooled RMSE (vs.\ 0.7520\,$^\circ$C for the assimilated GLORYS12V1 reanalysis reference and 1.4626--1.5421\,$^\circ$C for exploratory models), with statistically robust advantages confirmed across five separate temporal-block and profile/float-clustered bootstrap schemes (two-sided finite-sample $p = 0.001998$). Key limitations include dependence on GLORYS12V1 supervision, single-year training coverage, sparse and basin-imbalanced ARGO coverage, and absence of prospective real-time validation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Subsurface ocean temperature, satellite remote sensing, deep learning, gated recurrent unit (GRU), ocean reanalysis, ARGO floats, North Indian Ocean, vertical temperature reconstruction.
+\end{IEEEkeywords}
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+% =============================================================================
+
+\IEEEPARstart{S}{ubsurface} ocean temperature governs upper-ocean heat content, mixed-layer energetics, baroclinic pressure gradients, tropical cyclone intensification, and air--sea climate coupling across seasonal to interannual timescales \cite{schott2001monsoon,saji1999iod}. Accurate three-dimensional thermal fields spanning the upper 1,000\,m are essential for climate diagnostics, ecosystem monitoring, and initialization of coupled ocean--atmosphere prediction systems. Yet while satellite radiometers, scatterometers, and radar altimeters deliver near-global daily observations of the sea surface, electromagnetic radiation penetrates only millimeters to meters beneath the ocean interface. Direct measurements of the ocean interior therefore depend on in-situ profiling platforms---most notably the global Argo profiling float array \cite{roemmich2019argo,wong2020argo}---which, despite transforming observational oceanography, remain spatially irregular, temporally discrete (typically 10-day cycles), and under-sampled in marginal seas and coastal shelves.
+
+Inferring subsurface thermal structure from multisensor satellite surface observations exploits the dynamical coupling between surface signatures and interior water-column states: sea-surface height anomalies integrate steric expansion and thermocline displacement over depth, sea-surface temperature and salinity constrain mixed-layer thermodynamics and density stratification, and surface winds and currents drive Ekman pumping, upwelling, and mesoscale eddy advection \cite{ali2004subsurface,su2018jgr,su2021lstm}. Nevertheless, reconstructing a full 0--1,000\,m vertical temperature profile from surface fields is physically under-determined and operationally challenging. Error structure varies sharply with depth: the surface mixed layer responds rapidly to synoptic atmospheric forcing, the permanent thermocline (50--200\,m) exhibits steep vertical temperature gradients ($\partial \theta / \partial z$) where small vertical displacements yield multi-degree temperature errors, and the intermediate-to-deep ocean (300--1,000\,m) evolves slowly under interannual circulation and water-mass variability that can decouple from instantaneous surface anomalies.
+
+The North Indian Ocean ($5^\circ$--$30^\circ$N, $45^\circ$--$105^\circ$E) provides an especially stringent testbed for subsurface reconstruction. Bounded to the north by the Asian landmass, the basin experiences semi-annual monsoon wind reversals, intense western boundary upwelling off Somalia and Oman, and a pronounced east--west salinity contrast between the high-salinity, evaporatively forced Arabian Sea and the freshwater-stratified Bay of Bengal, where salinity-stabilized barrier layers routinely decouple surface temperature from the thermocline \cite{schott2001monsoon,thadathil2007barrier}. Superimposed on this monsoon cycle are interannual anomalies associated with the Indian Ocean Dipole (IOD) \cite{saji1999iod} and El Ni\~{n}o--Southern Oscillation (ENSO), which substantially reorganize subsurface isotherms between calendar years.
+
+A recurrent methodological risk in data-driven ocean reconstruction is conflating in-year test accuracy with genuine interannual generalization. Models that predict temperature anomalies relative to a static reference field computed from a single training year can achieve striking accuracy on a held-out partition from that same year simply by exploiting intra-annual persistence below the thermocline, while failing severely when deployed in earlier or later years under altered background stratification. Furthermore, evaluating machine learning models solely against the reanalysis product used for training (such as GLORYS12V1 \cite{lellouche2021glorys12}) conflates reanalysis emulation error with physical observational accuracy; independent validation against quality-controlled in-situ Argo profiles, together with autocorrelation-aware uncertainty quantification, is required to establish credible scientific conclusions.
+
+The objective of this paper is to present and rigorously audit a satellite embedding-based Conv2D--GRU reconstruction framework (Certified Baseline~B8) and evaluate its cross-year generalization and independent in-situ Argo accuracy against three exploratory architectures (B10, Hybrid~D1, and B11) trained on the identical 2020 dataset. Our verified contributions are fourfold:
+\begin{enumerate}
+  \item \textbf{Leakage-Controlled Spatiotemporal Reconstruction Pipeline:} We formulate an end-to-end 7-channel satellite-to-subsurface reconstruction pipeline on a canonical $0.25^\circ$ North Indian Ocean grid ($101\times 241$, 15 depths from 0 to 1,000\,m) incorporating four-way bathymetric/validity masking, two 6-day chronological purge buffers, causal 5-day sequence clamping, and training-only feature standardization.
+  \item \textbf{Empirical Demonstration of the In-Year vs.\ Out-of-Year Generalization Reversal:} Using frozen weights across 2020 holdout test, 2019 retrospective transfer, and 2021 seasonal/annual transfer horizons, we show that while reference-anchored residual/hybrid models (B10, Hybrid~D1, B11) outperform B8 within late 2020 (0.7927--0.8672\,$^\circ$C vs.\ 0.9796\,$^\circ$C), they suffer severe deep-ocean degradation out of year (1.1278--1.3070\,$^\circ$C), whereas direct Conv2D--GRU embedding (B8) preserves stable generalization (0.8151--0.8873\,$^\circ$C).
+  \item \textbf{Audited Independent ARGO Observational Benchmark:} We validate all frozen models and GLORYS12V1 on 49,033 deduplicated 2021 matchups (3,825 profiles, 90 floats) and 37,700 2019 matchups (2,880 profiles, 125 floats), accompanied by a live full-year IFREMER ERDDAP unfiltered quality-control audit (1,452,380 source records) and strict separation among reanalysis-vs.-ARGO, ML-vs.-ARGO, and ML-vs.-GLORYS-at-ARGO metrics.
+  \item \textbf{Autocorrelation-Aware Inference and Epistemic Discipline:} We quantify uncertainty via five strictly separated paired bootstrap schemes (3-, 7-, and 14-day temporal blocks; profile-clustered and float-clustered ARGO resampling) using finite-sample $p$-value bounds and explicitly separate direct empirical findings from supported interpretations and untested physical hypotheses.
+\end{enumerate}
+
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+% =============================================================================
+
+\subsection{Satellite-Based Subsurface Temperature Reconstruction}
+Early satellite-to-subsurface reconstruction relied on empirical linear regression, empirical orthogonal functions (EOFs), and dynamical normal-mode projection linking sea-surface height and temperature to interior thermocline structure. Ali et al.~\cite{ali2004subsurface} demonstrated that feed-forward neural networks ingesting multisensor surface variables (SST, SSH, wind stress, and heat fluxes) could estimate subsurface thermal profiles in the Arabian Sea more accurately than linear regression. Subsequent machine learning investigations expanded to support vector regression, tree ensembles, and clustering-guided neural architectures: Su et al.~\cite{su2015indian} applied support vector machines to retrieve Indian Ocean subsurface temperature anomalies during the global surface warming hiatus, later scaling to global deeper-ocean retrievals \cite{su2018jgr}. Lu et al.~\cite{lu2019clustering} introduced a pre-clustering neural network framework that partitioned global ocean regimes prior to nonlinear vertical mapping, demonstrating notable gains across thermocline depths.
+
+\subsection{Deep Spatiotemporal Architectures and Physics-Guided Learning}
+Pointwise models ignore horizontal mesoscale gradients (such as eddies, fronts, and filaments) and recent synoptic surface evolution. Convolutional neural networks (CNNs) address local spatial structure: Han et al.~\cite{han2019cnn} trained a CNN on multisource Pacific surface fields (SST, SSH, SSS) to reconstruct subsurface temperature validated against Argo observations. To capture temporal memory in upper-ocean heat accumulation and propagating baroclinic signals, recurrent neural networks---including Long Short-Term Memory (LSTM) networks \cite{su2021lstm} and Gated Recurrent Units (GRUs) \cite{cho2014gru}---have been adopted to map time series of satellite predictors to subsurface thermohaline profiles. More recently, Meng et al.~\cite{meng2023pgan} incorporated physical constraints into generative adversarial networks for subsurface temperature prediction. Combining spatial Conv2D feature extraction with recurrent GRU temporal encoding yields a compact spatiotemporal representation (a ``satellite embedding'') that captures both local horizontal gradients and multi-day evolution without requiring high-dimensional full-basin 3D convolutions.
+
+\subsection{Multivariate Satellite Inputs, Ocean Reanalysis, and ARGO Evaluation}
+Modern subsurface reconstruction frameworks rely on harmonized Level-4 multisensor satellite products, including Operational Sea Surface Temperature and Sea Ice Analysis (OSTIA) foundation SST \cite{donlon2012ostia,good2020ostia}, DUACS multi-mission gridded sea-level anomaly (SLA) \cite{taburet2019duacs}, Copernicus multi-observation sea-surface salinity (SSS) \cite{droghei2018sss}, Ocean Surface Current Analyses Real-time (OSCAR) diagnostic surface currents \cite{bonjean2002oscar,dohan2021oscar_product}, and Cross-Calibrated Multi-Platform (CCMP) vector ocean surface winds \cite{atlas2011ccmp,mears2019ccmp}. Because dense three-dimensional in-situ training labels do not exist on daily synoptic grids, deep learning studies frequently train against eddy-resolving global ocean reanalyses such as Copernicus GLORYS12V1 ($1/12^\circ$, assimilating altimetry, SST, and in-situ profiles) \cite{lellouche2021glorys12}. Crucially, however, GLORYS12V1 is an assimilated dynamical model subject to representation and assimilation errors, not exact physical ground truth. Independent evaluation against delayed-mode and real-time Argo float profiles from the Global Data Assembly Centre (GDAC) \cite{roemmich2019argo,wong2020argo,argo2024gdac_product}, accounting for profile and float clustering \cite{kunsch1989bootstrap,phipson2010pvalue}, is therefore indispensable for assessing physical generalization.
+
+% =============================================================================
+\section{Study Region and Data}
+\label{sec:data}
+% =============================================================================
+
+\subsection{Study Region and Canonical Grid}
+The study domain covers the North Indian Ocean spanning $5.00^\circ$N to $30.00^\circ$N latitude and $45.00^\circ$E to $105.00^\circ$E longitude (Fig.~\ref{fig:study_region}). All input predictors and target fields are harmonized onto a single canonical regular grid at $0.25^\circ \times 0.25^\circ$ horizontal spacing, comprising $H = 101$ latitude points and $W = 241$ longitude points ($24{,}341$ total grid cells, of which $12{,}038$ are geographic ocean cells and $11{,}350$ per day satisfy the joint four-way surface-and-target validity mask). For regional diagnostics, the domain is partitioned along $77.5^\circ$E into the Arabian Sea ($45^\circ$--$77.5^\circ$E) and the Bay of Bengal ($77.5^\circ$--$105^\circ$E). Vertically, reconstruction targets $D = 15$ canonical depth levels:
+\begin{multline*}
+  \mathcal{Z} = \{0, 5, 10, 20, 30, 50, 75, 100, \\
+  125, 150, 200, 300, 500, 700, 1000\}\,\text{m},
+\end{multline*}
+spanning the surface mixed layer (0--30\,m; 5 levels), permanent thermocline (50--200\,m; 6 levels), and intermediate-to-deep ocean (300--1,000\,m; 4 levels).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig01_study_region.pdf}
+  \caption{North Indian Ocean canonical study domain ($5^\circ$--$30^\circ$N, $45^\circ$--$105^\circ$E; $0.25^\circ \times 0.25^\circ$, $101 \times 241$ grid) derived directly from the frozen canonical ocean and bathymetric validity masks. Shading denotes the deepest valid canonical target level ($0$--$1{,}000$\,m) at each ocean cell; the vertical dashed line at $77.5^\circ$E delineates the Arabian Sea and Bay of Bengal sub-basins.}
+  \label{fig:study_region}
+\end{figure*}
+
+\subsection{Satellite Predictor Streams, Reanalysis Target, and ARGO Archive}
+Table~\ref{tab:datasets} documents every dataset verified from repository metadata (\code{data/metadata/copernicus_metadata.json}) and acquisition scripts (\code{scripts/download_*.py}). Five Level-4 satellite-derived surface streams provide $C = 7$ predictor channels:
+\begin{enumerate}
+  \item \textbf{SST (OSTIA):} Daily Level-4 reprocessed foundation SST (\code{analysed_sst}, $0.05^\circ$, CMEMS \code{SST_GLO_SST_L4_REP_OBSERVATIONS_010_011}) \cite{good2020ostia,cmems_ostia_product}, converted from Kelvin to degrees Celsius ($T_{^\circ\text{C}} = T_{\text{K}} - 273.15$).
+  \item \textbf{SSS (CMEMS Multi-Obs):} Daily Level-4 multivariate sea-surface salinity (\code{sos} in PSU, $0.125^\circ$, CMEMS \code{MULTIOBS_GLO_PHY_S_SURFACE_MYNRT_015_013}) \cite{droghei2018sss,cmems_sss_product}.
+  \item \textbf{SLA (DUACS C3S):} Daily Level-4 reprocessed two-satellite sea-level anomaly (\code{sla} in m, $0.25^\circ$, \code{SEALEVEL_GLO_PHY_CLIMATE_L4_MY_008_057}) \cite{taburet2019duacs,cmems_duacs_product}.
+  \item \textbf{Surface Currents (OSCAR v2.0):} Daily Level-4 zonal and meridional currents (\code{u}, \code{v} in m\,s$^{-1}$, $0.25^\circ$, NASA PO.DAAC \code{OSCAR_L4_OC_FINAL_V2.0}) \cite{bonjean2002oscar,dohan2021oscar_product}.
+  \item \textbf{Surface Winds (CCMP v3.1):} 6-hourly (00, 06, 12, 18 UTC) Level-4 10\,m vector winds (\code{uwnd}, \code{vwnd} in m\,s$^{-1}$, $0.25^\circ$, \code{CCMP_WINDS_10M6HR_L4_V3.1}) \cite{atlas2011ccmp,mears2019ccmp,mears2022ccmp_product}, averaged strictly within each calendar day to daily UTC means.
+\end{enumerate}
+
+The supervised target is daily mean sea-water potential temperature (\code{thetao}, $^\circ$C) from the Copernicus Global Ocean Physics Reanalysis GLORYS12V1 ($1/12^\circ \approx 0.083^\circ$, \code{GLOBAL_MULTIYEAR_PHY_001_030}, dataset \code{cmems_mod_glo_phy_my_0.083deg_P1D-m}) \cite{lellouche2021glorys12,cmems_glorys12_product}, downloaded from 0 to 1,100\,m to bracket the 1,000\,m canonical level. Independent observational profiles are acquired from the IFREMER ERDDAP \code{tabledap/ArgoFloats} archive (Global Argo GDAC) \cite{wong2020argo,argo2024gdac_product}, detailed in Section~\ref{sec:argo}.
+
+\input{tables/tab01_datasets.tex}
+
+\subsection{Harmonization, Masking, and Missing-Data Treatment}
+As implemented in \texttt{preprocessing/regrid.py}, \texttt{depth\_interpolation.py}, \texttt{temporal\_align.py}, and \texttt{build\_dataset.py}, all fields are synchronized to daily UTC timestamps (\texttt{00:00:00Z}) without future lookahead. Higher-resolution fields (OSTIA SST, Multi-Obs SSS, and GLORYS12V1 \texttt{thetao}) are horizontally mapped to the $0.25^\circ$ canonical grid via normalized bilinear interpolation, dividing the interpolated valid data field by the interpolated binary validity mask and retaining destination cells only where at least 50\% of the bilinear footprint is valid ocean. Vertically, GLORYS12V1 native profiles are linearly interpolated once onto $\mathcal{Z}$; at $z = 0$\,m, the shallowest valid native level (0.494\,m) is extended assuming a well-mixed surface skin, whereas depths deeper than the local seabed remain strictly \texttt{NaN} (no downward extrapolation or zero-filling of bathymetry).
+
+Every dataset enforces a hardened four-way validity mask:
+\begin{equation}
+  M_{t,d,h,w} = M^{\text{geo}}_{h,w} \land M^{\text{depth}}_{d,h,w} \land M^{\text{surf}}_{t,h,w} \land M^{\text{targ}}_{t,d,h,w},
+  \label{eq:mask}
+\end{equation}
+where $M^{\text{geo}}$ denotes the 2D geographic ocean mask, $M^{\text{depth}}$ is the 3D bathymetric validity mask, $M^{\text{surf}}$ requires all 7 surface predictors to be finite at $(t,h,w)$, and $M^{\text{targ}}$ requires finite \texttt{thetao}. An ocean column is retained if $M^{\text{geo}}$, $M^{\text{surf}}$, and at least one depth in $M_{t,\cdot,h,w}$ are valid, preventing coastal shelf columns from being discarded solely because deep levels intersect the seafloor. Target \texttt{NaN} values outside $M$ are never replaced by $0^\circ$C during training or evaluation. Standardized surface predictors use training-only Z-score statistics computed solely on 2020 training days 0--252 (\texttt{data/metadata/tabular\_scaler\_stats.json}): SST $28.801 \pm 1.998\,^\circ$C, SSS $34.557 \pm 1.803$\,PSU, SLA $0.113 \pm 0.094$\,m, $u_{\text{cur}}$ $0.023 \pm 0.205$\,m\,s$^{-1}$, $v_{\text{cur}}$ $0.006 \pm 0.197$\,m\,s$^{-1}$, $u_{\text{wind}}$ $1.371 \pm 4.611$\,m\,s$^{-1}$, and $v_{\text{wind}}$ $0.666 \pm 4.404$\,m\,s$^{-1}$. Land neighbors within boundary $3\times 3$ patches are replaced with $0.0$ (the standardized training mean) after edge padding and normalization (\texttt{spatial\_temporal\_context.py}).
+
+% =============================================================================
+\section{Methodology}
+\label{sec:methodology}
+% =============================================================================
+
+\subsection{End-to-End Pipeline and Spatiotemporal Cube Construction}
+Fig.~\ref{fig:pipeline} illustrates the complete satellite-to-subsurface reconstruction and dual evaluation workflow. For each valid ocean column indexed by $i = (t, h, w)$, let $\tilde{\mathbf{S}} \in \mathbb{R}^{T_{\text{tot}} \times H \times W \times C}$ denote the training-standardized gridded surface tensor ($C = 7$). Rather than feeding isolated pointwise surface vectors, we extract a causal spatiotemporal input cube $\mathbf{X}_i \in \mathbb{R}^{T \times C \times P \times P}$ with temporal window $T = 5$ days and spatial patch size $P = 3$ ($0.75^\circ \times 0.75^\circ$ neighborhood centered at $(h, w)$):
+\begin{equation}
+  \left[\mathbf{X}_i\right]_{\tau, c, p_y, p_x} = \tilde{S}_{\,t_\tau,\; h + p_y - 1,\; w + p_x - 1,\; c},
+  \label{eq:cube}
+\end{equation}
+for $\tau \in \{1,\dots,5\}$, $c \in \{1,\dots,7\}$, and $p_y, p_x \in \{0,1,2\}$. The causal time index is clamped to the start of the active chronological partition ($t_{\text{part}}$):
+\begin{equation}
+  t_\tau = \max\!\left(t - (T - \tau),\; t_{\text{part}}\right),
+  \label{eq:causal_clamp}
+\end{equation}
+which guarantees zero future lookahead ($t_\tau \le t$) and prevents sequences at the start of the validation or test partitions from reaching backward into the discarded purge buffers.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig02_pipeline.pdf}
+  \caption{End-to-end satellite embedding, depth-wise subsurface temperature reconstruction, and dual evaluation pipeline. Five Level-4 satellite streams (7 channels) are harmonized to $0.25^\circ$ daily grids, standardized strictly on 2020 training days 0--252, assembled into causal $[B, 5, 7, 3, 3]$ cubes with purge-aware clamping, and decoded by the 203,791-parameter B8 Conv2D--GRU network for independent evaluation against GLORYS12V1 and in-situ ARGO profiles.}
+  \label{fig:pipeline}
+\end{figure*}
+
+\subsection{Canonical B8 Conv2D--GRU Architecture}
+Fig.~\ref{fig:b8_arch} shows the exact layer-by-layer structure of \texttt{SpatiotemporalEmbeddingNet} (\texttt{models/baselines.py}), verified directly via PyTorch parameter inspection:
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig03_b8_architecture.pdf}
+  \caption{Exact architecture and verified trainable parameter count (203,791 parameters) of the Certified B8 \texttt{SpatiotemporalEmbeddingNet}. A time-distributed two-layer Conv2D encoder extracts 64-dimensional spatial tokens from each $7\times 3\times 3$ daily patch; a two-layer causal GRU encodes the 5-day sequence into a 128-dimensional \texttt{LayerNorm}-regularized satellite embedding decoded directly into 15 canonical temperature levels ($0$--$1{,}000$\,m).}
+  \label{fig:b8_arch}
+\end{figure*}
+
+\subsubsection{Time-Distributed Spatial Conv2D Encoder (20,736 parameters)}
+Given a mini-batch $\mathbf{X} \in \mathbb{R}^{B \times 5 \times 7 \times 3 \times 3}$, the batch and time axes are reshaped to $[B\cdot 5, 7, 3, 3]$ and passed through two $3\times 3$ convolutional layers (stride 1, zero-padding 1) with 2D batch normalization and ReLU activation, followed by global average pooling (\texttt{AdaptiveAvgPool2d((1,1))}):
+\begin{align}
+  \mathbf{F}^{(1)}_{i,\tau} &= \mathrm{ReLU}\!\left(\mathrm{BN}_1\!\left(\mathrm{Conv2d}_{7\to 32}(\mathbf{X}_{i,\tau})\right)\right), \\
+  \mathbf{F}^{(2)}_{i,\tau} &= \mathrm{ReLU}\!\left(\mathrm{BN}_2\!\left(\mathrm{Conv2d}_{32\to 64}(\mathbf{F}^{(1)}_{i,\tau})\right)\right), \\
+  \mathbf{s}_{i,\tau} &= \frac{1}{9}\sum_{p_y=0}^{2}\sum_{p_x=0}^{2} \mathbf{F}^{(2)}_{i,\tau,:,p_y,p_x} \in \mathbb{R}^{64}.
+\end{align}
+Reshaping restores the temporal sequence $\mathbf{S}_i = [\mathbf{s}_{i,1}, \dots, \mathbf{s}_{i,5}] \in \mathbb{R}^{5 \times 64}$.
+
+\subsubsection{Two-Layer Causal GRU Temporal Encoder and Bottleneck (173,824 parameters)}
+The sequence $\mathbf{S}_i$ is processed by a two-layer Gated Recurrent Unit \cite{cho2014gru} with hidden dimension $d_h = 128$ (173,568 parameters). At each step $\tau \in \{1,\dots,5\}$ and layer $\ell \in \{1,2\}$ (with input $\mathbf{u}^{(1)}_\tau = \mathbf{s}_{i,\tau}$ and $\mathbf{u}^{(2)}_\tau = \mathbf{h}^{(1)}_\tau$):
+\begin{align}
+  \mathbf{r}^{(\ell)}_\tau &= \sigma\!\left(\mathbf{W}^{(\ell)}_{ir}\mathbf{u}^{(\ell)}_\tau + \mathbf{b}^{(\ell)}_{ir} + \mathbf{W}^{(\ell)}_{hr}\mathbf{h}^{(\ell)}_{\tau-1} + \mathbf{b}^{(\ell)}_{hr}\right), \\
+  \mathbf{g}^{(\ell)}_\tau &= \sigma\!\left(\mathbf{W}^{(\ell)}_{ig}\mathbf{u}^{(\ell)}_\tau + \mathbf{b}^{(\ell)}_{ig} + \mathbf{W}^{(\ell)}_{hg}\mathbf{h}^{(\ell)}_{\tau-1} + \mathbf{b}^{(\ell)}_{hg}\right), \\
+  \tilde{\mathbf{h}}^{(\ell)}_\tau &= \tanh\!\left(\mathbf{W}^{(\ell)}_{in}\mathbf{u}^{(\ell)}_\tau + \mathbf{b}^{(\ell)}_{in} + \mathbf{r}^{(\ell)}_\tau \odot \left(\mathbf{W}^{(\ell)}_{hn}\mathbf{h}^{(\ell)}_{\tau-1} + \mathbf{b}^{(\ell)}_{hn}\right)\right), \\
+  \mathbf{h}^{(\ell)}_\tau &= (1 - \mathbf{g}^{(\ell)}_\tau) \odot \tilde{\mathbf{h}}^{(\ell)}_\tau + \mathbf{g}^{(\ell)}_\tau \odot \mathbf{h}^{(\ell)}_{\tau-1},
+\end{align}
+where $\sigma(\cdot)$ is the logistic sigmoid, $\odot$ denotes the Hadamard product, and $\mathbf{h}^{(\ell)}_0 = \mathbf{0}$. The final top-layer hidden state is normalized via \texttt{LayerNorm(128)} (256 parameters) to form the latent satellite embedding $\mathbf{z}_i = \mathrm{LayerNorm}(\mathbf{h}^{(2)}_5) \in \mathbb{R}^{128}$.
+
+\subsubsection{Subsurface Depth Decoder (9,231 parameters)}
+A two-layer feed-forward decoder maps $\mathbf{z}_i$ directly to absolute potential temperature predictions across all $D = 15$ canonical depths:
+\begin{equation}
+  \hat{\mathbf{y}}_i = \mathbf{W}_2\,\mathrm{ReLU}\!\left(\mathbf{W}_1 \mathbf{z}_i + \mathbf{b}_1\right) + \mathbf{b}_2 \in \mathbb{R}^{15},
+  \label{eq:decoder}
+\end{equation}
+with $\mathbf{W}_1 \in \mathbb{R}^{64\times 128}$ and $\mathbf{W}_2 \in \mathbb{R}^{15\times 64}$. Total trainable parameters equal $20{,}736 + 173{,}568 + 256 + 9{,}231 = 203{,}791$.
+
+\subsection{Loss Function, Training Protocol, and Evaluation Metrics}
+B8 is trained using masked mean-squared error strictly over valid bathymetric ocean targets (\texttt{models/base.py}):
+\begin{equation}
+  \mathcal{L}_{\text{MSE}}(\mathcal{B}) = \frac{\sum_{i \in \mathcal{B}}\sum_{d=1}^{15} M_{i,d}\,(\hat{y}_{i,d} - y_{i,d})^2}{\sum_{i \in \mathcal{B}}\sum_{d=1}^{15} M_{i,d}}.
+  \label{eq:masked_mse}
+\end{equation}
+To keep training tractable across the 2.87\,million available training columns while preserving uniform spatial--temporal coverage across Days 0--252 of 2020, $N_{\text{sub}} = 200{,}000$ valid ocean columns are subsampled without replacement (\texttt{np.random.seed(42)}) and optimized with Adam ($\text{lr} = 10^{-3}$, batch size $1{,}024$) for 4 epochs.
+
+Because valid target counts $N_d = \sum_i M_{i,d}$ decrease with depth over continental shelves (from 601,550 at 0\,m to 474,615 at 1,000\,m in the 2020 test split), we explicitly distinguish two RMSE aggregations and report both alongside MAE and Bias:
+\begin{align}
+  \mathrm{RMSE}_d &= \sqrt{\frac{1}{N_d}\sum_{i:\,M_{i,d}=1} (\hat{y}_{i,d} - y_{i,d})^2}, \label{eq:rmse_d}\\
+  \mathrm{RMSE}_{\text{unw}} &= \frac{1}{15}\sum_{d=1}^{15} \mathrm{RMSE}_d, \label{eq:rmse_unw}\\
+  \mathrm{RMSE}_{\text{pooled}} &= \sqrt{\frac{1}{\sum_{d=1}^{15} N_d}\sum_{d=1}^{15}\sum_{i:\,M_{i,d}=1} (\hat{y}_{i,d} - y_{i,d})^2}, \label{eq:rmse_pool}\\
+  \mathrm{MAE} &= \frac{1}{15}\sum_{d=1}^{15} \frac{1}{N_d}\sum_{i:\,M_{i,d}=1} |\hat{y}_{i,d} - y_{i,d}|, \label{eq:mae}\\
+  \mathrm{Bias} &= \frac{1}{15}\sum_{d=1}^{15} \frac{1}{N_d}\sum_{i:\,M_{i,d}=1} (\hat{y}_{i,d} - y_{i,d}). \label{eq:bias}
+\end{align}
+All new calculations preserve full float64 precision internally before final four-decimal presentation, avoiding intermediate rounding drift.
+
+% =============================================================================
+\section{Experimental Design}
+\label{sec:exp_design}
+% =============================================================================
+
+\subsection{Chronological Partitions, Purge Buffers, and Leakage Control}
+Table~\ref{tab:splits} summarizes the exact chronological splits and out-of-year evaluation horizons. Leap year 2020 (366 days) serves as the sole model-development year and is partitioned strictly chronologically with two discarded 6-day purge buffers exceeding the 5-day GRU window ($6 > T = 5$):
+\begin{itemize}
+  \item \textbf{Training (Days 0--252, 253\,d):} Jan~1--Sep~9, 2020 ($2{,}871{,}550$ ocean columns; $38{,}266{,}227$ valid 3D targets).
+  \item \textbf{Purge Buffer 1 (Days 253--258, 6\,d):} Sep~10--Sep~15, 2020 (discarded).
+  \item \textbf{Validation (Days 259--306, 48\,d):} Sep~16--Nov~2, 2020 ($544{,}800$ ocean columns; $7{,}261{,}248$ valid 3D targets).
+  \item \textbf{Purge Buffer 2 (Days 307--312, 6\,d):} Nov~3--Nov~8, 2020 (discarded).
+  \item \textbf{Test (Days 313--365, 53\,d):} Nov~9--Dec~31, 2020 ($601{,}550$ ocean columns; $8{,}017{,}734$ valid 3D targets).
+\end{itemize}
+Programmatic assertions in \texttt{tabular\_dataset.py} confirm zero day overlap across splits and purge intervals. Feature normalization means and standard deviations (\texttt{tabular\_scaler\_stats.json}, SHA-256 \texttt{b8e8d63e...36a1199}) are computed exclusively on Training Days 0--252 and applied unchanged to validation, 2020 test, 2019, and 2021 inputs.
+
+\input{tables/tab02_splits_and_chronology.tex}
+
+\subsection{Out-of-Year Evaluation Chronology}
+To test temporal generalization beyond 2020 without retraining, fine-tuning, or re-normalizing any model, frozen checkpoints are evaluated on three out-of-year horizons:
+\begin{enumerate}
+  \item \textbf{2019 Evaluation A (Jan~1--Sep~9, 2019; 252\,d):} A \emph{retrospective out-of-year evaluation} (not forward forecasting, because weights were trained on 2020 data) calendar-matched to the 2020 training season ($2{,}860{,}433$ ocean columns; $38{,}122{,}522$ valid targets).
+  \item \textbf{2021 Evaluation A (Jan~1--Sep~9, 2021; 252\,d):} A \emph{later-year temporal transfer} test calendar-matched to the 2020 training season ($2{,}860{,}200$ columns; $38{,}122{,}056$ valid targets).
+  \item \textbf{2021 Full Year / Evaluation B (Jan~1--Dec~31, 2021; 365\,d):} A complete four-season \emph{later-year temporal transfer} evaluation ($4{,}142{,}750$ columns; $55{,}216{,}470$ valid targets). Because archived reprocessed Level-4 inputs are used, the 2021 experiment tests temporal transfer rather than prospective real-time operational deployment.
+\end{enumerate}
+
+\subsection{Certified B8 Realization Provenance and Identity}
+Forensic auditing (\code{results/audit/certified_b8_metric_reconciliation.json}) identified two distinct training realizations of the identical \code{B8_EmbeddingModel} architecture (203,791 parameters) on identical 2020 data splits and target masks ($601{,}550$ columns; $8{,}017{,}734$ valid 3D targets at every depth):
+\begin{itemize}
+  \item \textbf{Historical Certified Benchmark (0.9800\,$^\circ$C):} Recorded in \code{results/B8.json} (SHA-256 \code{9030942e...fc707dd}), generated in memory by \code{scripts/train_b3_to_b8.py} without calling \code{torch.manual_seed} and without persisting weights or prediction arrays to disk (exact mean of its 15 stored depth RMSEs: 0.980047\,$^\circ$C).
+  \item \textbf{Persisted Canonical Realization (0.979638\,$^\circ$C):} Saved as \code{results/exploratory/b8_checkpoint.pt} (SHA-256 \code{c8c6a073...088e30}) and \code{b8_test_predictions.npy} (SHA-256 \code{980f9c00...b1060bd}) by \code{scripts/evaluate_b8_thermal_regimes.py} under the identical architecture and hyperparameters; because PyTorch weight initialization preceded \code{torch.manual_seed(42)} and DataLoader shuffling was unpinned, per-depth 2020 RMSEs differ from the historical run by $-0.0921\,^\circ$C (150\,m) to $+0.0969\,^\circ$C (30\,m), netting to $-0.000409\,^\circ$C in the 15-depth mean. Its exact unrounded float64 mean is \textbf{0.979638\,$^\circ$C} (which rounds to \textbf{0.9796\,$^\circ$C} at four decimals; float32 agrees to $8\times 10^{-8}\,^\circ$C). Prior scripts that rounded each depth RMSE to four decimals prior to averaging yielded $14.6948 / 15 = 0.979653 \to 0.9797\,^\circ$C.
+\end{itemize}
+Crucially, \textbf{the single persisted checkpoint \code{b8_checkpoint.pt} (\code{c8c6a073...088e30})} produced \emph{all} evaluations analyzed in this manuscript: 2020 test (\code{980f9c00...b1060bd}), 2019 Eval~A (\code{ce9ad57d...568abb95}), 2021 Eval~A (\code{0c48bf81...6ee21f91}), 2021 Full Year (\code{04ee9ee6...614e6932}), and every collocated ARGO validation dataset. We never conflate the two realizations: we use the full-precision persisted value (0.9796\,$^\circ$C, exact 0.979638\,$^\circ$C) in cross-model calculations while preserving 0.9800\,$^\circ$C as a separately identified historical benchmark.
+
+% =============================================================================
+\section{Comparative Model Experiments}
+\label{sec:models}
+% =============================================================================
+
+In earlier baseline certification (\texttt{results/B0.json}--\texttt{B8.json}), B8 (historical 0.9800\,$^\circ$C) outperformed all simpler benchmarks on the 2020 test partition: Day-0 persistence B0 (1.5220\,$^\circ$C), Day-252 persistence B0b (1.7287\,$^\circ$C), 2020 training-period spatial mean B1 (1.2582\,$^\circ$C), depth-wise Ridge regression B2 (1.0295\,$^\circ$C, 120 params), Random Forest B3 (1.0452\,$^\circ$C), LightGBM B4 (1.0288\,$^\circ$C), pointwise MLP B5 (1.5524\,$^\circ$C, 26,767 params), spatial-only CNN B6 (1.2702\,$^\circ$C, 30,991 params), and temporal-only GRU B7 (1.5320\,$^\circ$C, 44,111 params).
+
+Following B8 certification, three exploratory candidates were investigated to test whether climatology-guided residual learning, vertical physical regularization, or depth-specific blending could improve upon B8 (Table~\ref{tab:models}). All three depend on a static spatial--depth reference field $\bar{\theta}_{2020}(h,w,z)$ stored in \texttt{results/exploratory/b9\_train\_climatology.npz} (SHA-256 \texttt{8233d682...80268f2}), which is the temporal mean of GLORYS12V1 computed strictly over Days 0--252 of 2020---a \emph{single-year training-period reference field}, not a multi-year climatology:
+\begin{enumerate}
+  \item \textbf{B8 (Canonical Conv2D--GRU):} Predicts absolute temperature $\hat{\theta}_{\text{B8}}(z)$ directly from standardized satellite cubes with zero reference-field dependency (203,791 params).
+  \item \textbf{B10 (Depth-Aware Residual + Deep Monotonicity, \texttt{Exp\_C}):} Uses the identical 203,791-parameter \texttt{SpatiotemporalEmbeddingNet} to predict residual anomalies $\Delta\hat{\theta}(z)$ added to $\bar{\theta}_{2020}(h,w,z)$, trained with unweighted residual MSE plus a deep-layer monotonicity penalty ($\lambda_{\text{mono}} = 0.01$ for $z \ge 100$\,m, exempting 0--75\,m to permit salinity-stabilized upper-ocean barrier inversions; \texttt{models/b10\_depth\_aware.py}, \texttt{b10\_checkpoint.pt}).
+  \item \textbf{Hybrid D1 (Locked Depth-Wise Blend):} A post-hoc linear blend of frozen B8 and B10 predictions without joint retraining (\texttt{hybrid\_d1\_locked\_config.json}):
+  \begin{equation}
+    \hat{T}_{\text{Hyb}}(z_d) = (1 - \alpha_d)\,\hat{T}_{\text{B8}}(z_d) + \alpha_d\,\hat{T}_{\text{B10}}(z_d),
+  \end{equation}
+  with locked schedule $\alpha_d = 0.0$ for 0--10\,m, $0.2$ at 20\,m, $0.5$ at 30\,m, $0.8$ at 50\,m, and $1.0$ for 75--1,000\,m. Independently verified against raw prediction arrays to within $3.05\times 10^{-6}\,^\circ$C across all 15 depths.
+  \item \textbf{B11 (Unified Dual-Branch Network, \texttt{Exp\_C1}):} Parameter-matched (203,791 params) single-network attempt to unify B8 and B10 (\texttt{models/b11\_dual\_branch.py}, \texttt{b11\_checkpoint.pt}): shares the Conv2D--GRU encoder and a 64-unit decoder stem, then splits into Branch~A (\texttt{Linear(64,5)}, 325 params) predicting direct absolute temperature for 0--30\,m and Branch~B (\texttt{Linear(64,10)}, 650 params) predicting residual anomalies relative to $\bar{\theta}_{2020}$ for 50--1,000\,m, regularized with $\lambda_{\text{mono}} = 0.01$ ($z \ge 100$\,m) and an interface transition penalty $\lambda_{\text{trans}} = 0.02$ across 30--50\,m.
+\end{enumerate}
+
+\input{tables/tab03_model_comparison.tex}
+
+% =============================================================================
+\section{Results and Discussion}
+\label{sec:results}
+% =============================================================================
+
+\subsection{Master Four-Model Performance Matrix Across All Horizons}
+Table~\ref{tab:master_perf} and Fig.~\ref{fig:cross_year} present the reconciled four-model evaluation against GLORYS12V1 across all four horizons, reporting both unweighted 15-depth mean RMSE ($\mathrm{RMSE}_{\text{unw}}$) and pooled 3D RMSE ($\mathrm{RMSE}_{\text{pooled}}$). Pooled 3D RMSE is systematically higher than $\mathrm{RMSE}_{\text{unw}}$ (e.g., 1.0642 vs.\ 0.9796\,$^\circ$C for B8 in 2020) because squaring amplifies high-error thermocline levels before averaging across valid targets.
+
+\input{tables/tab04_master_performance.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig07_cross_year_comparison.pdf}
+  \caption{Cross-year performance comparison of frozen B8, B10, Hybrid~D1, and B11 against GLORYS12V1 across 2020 Test (in-year), 2019 Evaluation~A (retrospective), 2021 Evaluation~A (9-month transfer), and 2021 Full Year (annual transfer) for (a) unweighted 15-depth mean RMSE and (b) pooled 3D RMSE.}
+  \label{fig:cross_year}
+\end{figure*}
+
+A striking \textbf{in-year versus out-of-year performance reversal} emerges immediately:
+\begin{itemize}
+  \item \textbf{Within-Year 2020 Test (53\,d):} Locked Hybrid~D1 achieves the lowest unweighted RMSE (0.7927\,$^\circ$C; pooled 0.8882\,$^\circ$C; MAE 0.6081\,$^\circ$C), followed by B11 (0.8015\,$^\circ$C) and B10 (0.8672\,$^\circ$C), all outperforming persisted B8 (0.9796\,$^\circ$C unrounded; pooled 1.0642\,$^\circ$C).
+  \item \textbf{Out-of-Year 2019 and 2021 Transfer:} Rankings invert completely. Persisted B8 achieves 0.8484\,$^\circ$C (pooled 0.9022\,$^\circ$C) in 2019 Eval~A, 0.8151\,$^\circ$C (pooled 0.8655\,$^\circ$C) in 2021 Eval~A, and 0.8873\,$^\circ$C (pooled 0.9521\,$^\circ$C) across the complete 2021 Full Year. By contrast, Hybrid~D1 degrades by $+0.3526\,^\circ$C to $+0.3867\,^\circ$C relative to its 2020 score (reaching 1.1453\,$^\circ$C in 2019, 1.1362\,$^\circ$C in 2021 Eval~A, and 1.1794\,$^\circ$C in 2021 Full Year), B11 exhibits nearly identical degradation (1.1363, 1.1278, and 1.1806\,$^\circ$C), and B10 degrades worst (1.2840, 1.2796, and 1.3070\,$^\circ$C). Notice also that B8's 2019 and 2021 Eval~A RMSEs (0.8484 and 0.8151\,$^\circ$C) are \emph{lower} than its 2020 late-year test RMSE (0.9796\,$^\circ$C) because Eval~A covers Jan--Sep (matching the training seasonal cycle), whereas 2020 Test covers Nov--Dec post-monsoon cooling and deepening.
+\end{itemize}
+
+\subsection{Depth-Wise Structure Across All 15 Canonical Levels}
+Table~\ref{tab:depth_15} and Fig.~\ref{fig:rmse_depth} expose the vertical mechanism underlying this reversal across all 15 canonical depths, corroborated by the vertical-layer and sub-basin breakdown in Table~\ref{tab:layer_basin} and Fig.~\ref{fig:layer_error}:
+
+\input{tables/tab05_depth_rmse_15levels.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig06_rmse_vs_depth.pdf}
+  \caption{Reconciled depth-wise RMSE ($^\circ$C) versus GLORYS12V1 across all 15 canonical depths ($0$--$1{,}000$\,m) for all four frozen models across (a) 2020 Test, (b) 2019 Retrospective Eval~A, (c) 2021 Eval~A, and (d) 2021 Full Year. Shaded bands denote Surface (0--30\,m), Thermocline (50--200\,m), and Deep Ocean (300--1,000\,m) layers.}
+  \label{fig:rmse_depth}
+\end{figure*}
+
+\begin{enumerate}
+  \item \textbf{Surface Layer (0--30\,m):} Direct regression excels across every year. In 2021 Full Year, B11's direct surface branch (0.5855\,$^\circ$C), B8 (0.6007\,$^\circ$C), and Hybrid~D1 (0.6107\,$^\circ$C, which uses 50--100\% B8 in 0--30\,m) remain accurate, whereas B10's residual surface parameterization suffers 0.9536\,$^\circ$C RMSE because subtracting a static Jan--Sep mean injects strong seasonal error into the mixed layer.
+  \item \textbf{Thermocline (50--200\,m):} Errors peak across all models between 75 and 100\,m, where vertical thermal gradients are steepest. In 2020 Test, Hybrid~D1 (1.2565\,$^\circ$C) improves upon B8 (1.4827\,$^\circ$C); in 2019 and 2021 Full Year, however, B8 (1.2320 and 1.3160\,$^\circ$C) decisively outperforms Hybrid~D1 (1.6285 and 1.6799\,$^\circ$C), B11 (1.6392 and 1.7013\,$^\circ$C), and B10 (1.6576 and 1.7062\,$^\circ$C).
+  \item \textbf{Deep Ocean (300--1,000\,m):} Here the failure of single-year reference anchoring is starkest. In 2020 Test, B10, Hybrid~D1, and B11 achieve 0.4001--0.4027\,$^\circ$C (down to 0.3283\,$^\circ$C at 500\,m), far below B8's 0.7364\,$^\circ$C, because deep-ocean thermal structure in Nov--Dec 2020 closely resembles the Jan--Sep 2020 mean $\bar{\theta}_{2020}$. Yet in 2019 and 2021, deep-layer RMSE for all three reference-dependent models \emph{nearly triples} to 1.1300--1.1888\,$^\circ$C (e.g., jumping from 0.5208\,$^\circ$C to 1.4309\,$^\circ$C at 300\,m in 2021), while B8's reference-free predictions remain tightly bounded at 0.6140--0.6447\,$^\circ$C across every out-of-year horizon.
+\end{enumerate}
+
+\input{tables/tab06_layer_and_basin.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig08_layer_error_comparison.pdf}
+  \caption{Vertical-layer pooled RMSE ($^\circ$C) against GLORYS12V1 for (a) Surface (0--30\,m), (b) Thermocline (50--200\,m), and (c) Deep Ocean (300--1,000\,m) across 2020 Test, 2019 Eval~A, and 2021 Full Year, demonstrating the deep-ocean generalization collapse of 2020-reference-anchored models.}
+  \label{fig:layer_error}
+\end{figure*}
+
+Sub-basin stratification (Table~\ref{tab:layer_basin}) further reveals consistently lower B8 error in the Bay of Bengal (0.7390--0.8193\,$^\circ$C across all four horizons) than in the Arabian Sea (0.9133--1.2155\,$^\circ$C), reflecting the stronger mesoscale eddy activity, coastal upwelling, and sharper subsurface water-mass fronts (Red Sea and Persian Gulf outflows) in the western basin.
+
+% =============================================================================
+\section{Independent ARGO Observational Validation}
+\label{sec:argo}
+% =============================================================================
+
+\subsection{IFREMER ERDDAP Acquisition, Live Unfiltered QC Audit, and Five-Stage Funnel}
+To evaluate models against independent physical ocean observations rather than reanalysis targets alone, full-archive Argo profiling float data were acquired from the IFREMER ERDDAP \texttt{tabledap/ArgoFloats} server over $5^\circ$--$30^\circ$N, $45^\circ$--$105^\circ$E, and $0$--$1{,}000$\,dbar.
+
+A forensic audit of the original ingestion script (\texttt{scripts/download\_argo.py}) revealed an essential methodological caveat that must be stated transparently: lines 57, 85, and 116--118 requested only \texttt{temp\_qc} (omitting \texttt{pres\_qc}, \texttt{position\_qc}, and \texttt{time\_qc}), applied \texttt{.fillna(1)} before integer casting, and prefiltered observations to \texttt{temp\_qc} $\in \{1,2\}$ \emph{prior} to writing CSV files to disk. Consequently, the frozen CSVs in \texttt{data/raw/argo/} are \textbf{QC-prefiltered downloaded observations}, not unfiltered raw sensor archives.
+
+To audit true source-archive retention and multi-field QC integrity without modifying frozen data, \texttt{scripts/audit\_argo\_unfiltered\_qc.py} executed a live 12-month unfiltered ERDDAP query for the complete 2021 calendar year requesting \texttt{temp\_qc}, \texttt{pres\_qc}, \texttt{position\_qc}, and \texttt{time\_qc} (Table~\ref{tab:argo_qc} and Fig.~\ref{fig:argo_qc}):
+\begin{itemize}
+  \item \textbf{Bit-for-Bit Reconciliation:} Of \textbf{1,452,380} unfiltered 2021 source records (0 missing or \texttt{NaN} values in temperature, pressure, or QC flags, confirming \texttt{.fillna(1)} coerced zero records in practice), exactly $1{,}405{,}355$ (Flag~1) $+ 9{,}746$ (Flag~2) $= \mathbf{1{,}415{,}101}$ (97.4332\%) pass \texttt{temp\_qc} $\in \{1,2\}$, matching the frozen on-disk CSV (\texttt{argo\_profiles\_2021-01-01\_2021-12-31.csv}, SHA-256 \texttt{cdec4bc6...a51e869}) with \textbf{zero-row discrepancy ($\Delta = 0$)}.
+  \item \textbf{Multi-Field QC Findings:} All 9,957 bad-pressure records (\texttt{pres\_qc} $= 4$) simultaneously carried \texttt{temp\_qc} $= 4$, so \textbf{zero bad-pressure observations} entered the downloaded dataset. All 1,452,380 records had \texttt{time\_qc} $= 1$. However, exactly \textbf{11,436 records} (0.81\% of the 1,415,101 retained rows) carried \texttt{temp\_qc} $= 1$, \texttt{pres\_qc} $= 1$, and \texttt{position\_qc} $= 8$ (interpolated/estimated float coordinates). Applying strict all-four filtering (\texttt{temp\_qc}, \texttt{pres\_qc}, \texttt{position\_qc}, \texttt{time\_qc} $\in \{1,2\}$) would retain 1,403,665 rows (96.6459\%) and reject 48,715 (3.3541\%).
+  \item \textbf{Five-Stage Collocation Funnel:} Starting from 1,452,380 live unfiltered records (Stage~1) and 1,415,101 \texttt{temp\_qc}-filtered records (Stage~2), collocation to the nearest $0.25^\circ$ valid ocean grid cell ($\le 25$\,km, same UTC calendar day) retains 1,408,201 records (Stage~3); matching canonical depth tolerance bands ($\pm 1$\,m at 0\,m up to $\pm 30$\,m at 1,000\,m) yields 395,346 candidate matches (Stage~4); and minimum-$|\Delta z|$ deduplication per (\texttt{profile\_id}, \texttt{canonical\_depth\_idx}) produces \textbf{49,033 unique matchups} (Stage~5; 0 duplicate keys; 90 physical floats; 3,825 vertical profiles; 48,823 Flag~1 and 210 Flag~2). Companion uncapped funnels yield 34,423 matchups in 2021 Eval~A (90 floats, 2,689 profiles) and 37,700 matchups in 2019 Eval~A (125 floats, 2,880 profiles).
+\end{itemize}
+
+\input{tables/tab07_argo_qc_funnel.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig11_argo_qc_funnel.pdf}
+  \caption{2021 Full-Year ARGO observational data provenance: (a) five-stage processing funnel from live unfiltered IFREMER ERDDAP (1,452,380 rows) to final deduplicated profile--depth matchups (49,033 rows across 90 floats and 3,825 profiles); (b) live unfiltered multi-field QC retention audit distinguishing temperature-only prefiltering (97.43\%) from strict all-four QC filtering (96.65\%).}
+  \label{fig:argo_qc}
+\end{figure*}
+
+\subsection{Three Strictly Separated Observational Comparisons}
+Because GLORYS12V1 is an assimilated reanalysis rather than exact ground truth, Table~\ref{tab:argo_three} and Fig.~\ref{fig:argo_perf} strictly separate three distinct validation questions on the identical 49,033 deduplicated 2021 matchups (plus 2019 Eval~A reference):
+
+\input{tables/tab08_argo_three_comparisons.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig09_argo_performance_comparison.pdf}
+  \caption{2021 Full-Year ARGO benchmark ($N = 49{,}033$, 3,825 profiles, 90 floats) keeping two evaluation questions strictly distinct: (a) direct agreement against in-situ ARGO across point-level, profile-mean, and float-mean aggregations; (b) agreement of frozen ML models against GLORYS12V1 at identical ARGO coordinates (authoritative reconciled B8 pooled RMSE = 0.9401\,$^\circ$C).}
+  \label{fig:argo_perf}
+\end{figure*}
+
+\subsubsection{Comparison A --- GLORYS12V1 versus In-Situ ARGO}
+Against 2021 in-situ ARGO, GLORYS12V1 exhibits a point-level pooled RMSE of \textbf{0.7520\,$^\circ$C} (MAE 0.4842\,$^\circ$C, bias $+0.0951\,^\circ$C, $R = 0.9945$; profile-mean RMSE 0.6705\,$^\circ$C; float-mean RMSE 0.7274\,$^\circ$C), peaking in the thermocline (0.9707\,$^\circ$C) and tightening to 0.4024\,$^\circ$C in the deep ocean (2019 Eval~A pooled: 0.7725\,$^\circ$C). This empirical discrepancy confirms that GLORYS12V1 is an imperfect reanalysis reference; we explicitly refrain from labeling 0.7520\,$^\circ$C an ``absolute ground-truth ceiling.''
+
+\subsubsection{Comparison B --- Frozen ML Models versus In-Situ ARGO}
+Across every aggregation level, B8 decisively outperforms all reference-anchored architectures on independent observations. In 2021 Full Year, B8 achieves \textbf{1.0751\,$^\circ$C} point-level RMSE (MAE 0.7487\,$^\circ$C, bias $-0.0340\,^\circ$C, $R = 0.9883$), 0.9677\,$^\circ$C profile-mean RMSE (median 0.8544\,$^\circ$C), and 0.9688\,$^\circ$C float-mean RMSE (median 0.9132\,$^\circ$C). By contrast, Hybrid~D1 (1.4626\,$^\circ$C), B11 (1.4817\,$^\circ$C), and B10 (1.5421\,$^\circ$C) incur $+0.3875$ to $+0.4670\,^\circ$C higher pooled error, driven overwhelmingly by deep-ocean errors of 1.4277--1.4308\,$^\circ$C (more than double B8's 0.7019\,$^\circ$C). In 2019 Eval~A ($N = 37{,}700$), B8 similarly leads at 1.0900\,$^\circ$C versus 1.2918--1.3322\,$^\circ$C. Fig.~\ref{fig:vertical_profiles} visually confirms that B8 tracks both basin-mean ARGO profiles and individual hydrographic thermocline structure far more faithfully than Hybrid~D1.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig05_vertical_profiles.pdf}
+  \caption{Vertical temperature profiles ($0$--$1{,}000$\,m) from the frozen 2021 Full-Year collocated ARGO dataset: (a) Arabian Sea mean $\pm 1\sigma$ ($N = 36{,}239$); (b) Bay of Bengal mean $\pm 1\sigma$ ($N = 11{,}872$); (c) a representative complete 14-level individual ARGO profile illustrating B8's closer tracking of deep and thermocline structure relative to Hybrid~D1.}
+  \label{fig:vertical_profiles}
+\end{figure*}
+
+\subsubsection{Comparison C --- Frozen ML Models versus GLORYS12V1 at ARGO Coordinates}
+Evaluating ML predictions against GLORYS12V1 specifically at the 49,033 ARGO coordinates yields an authoritative pooled RMSE of \textbf{0.9401\,$^\circ$C} for B8 (surface 0.6699, thermocline 1.1968, deep 0.6595\,$^\circ$C; unweighted 15-depth mean 0.8481\,$^\circ$C; profile mean 0.8407\,$^\circ$C), versus 1.3596\,$^\circ$C (Hybrid~D1), 1.3832\,$^\circ$C (B11), and 1.4424\,$^\circ$C (B10). Our closeout forensic reconciliation (\texttt{b8\_glorys\_argo\_metric\_reconciliation.json}) verified this figure across all six repository collocated CSVs and confirmed that an earlier preliminary report figure (0.8542\,$^\circ$C) was an ungrounded manual transcription error; 0.9401\,$^\circ$C is the sole authoritative metric. Notably, B8's discrepancy against GLORYS12V1 at ARGO locations (0.9401\,$^\circ$C) is nearly identical to its full-grid 2021 Full-Year pooled RMSE (0.9521\,$^\circ$C), confirming that ARGO float tracks sample a representative subset of domain error without artificial bias.
+
+\subsection{Spatial Sampling Imbalance and Coverage Limitations}
+Fig.~\ref{fig:argo_spatial} maps all 3,825 profiles from 2021, exposing a pronounced geographic sampling imbalance: 36,239 matchups (73.9\%) reside in the Arabian Sea ($\le 77.5^\circ$E) versus 11,872 (24.2\%) in the Bay of Bengal ($> 77.5^\circ$E; remaining 922 near boundary/southern margins), with near-zero coverage on shallow continental shelves, the Persian Gulf, and the northern Andaman Sea. Additionally, surface 0\,m has far fewer direct ARGO matchups (520 in 2021) than subsurface levels (2,900--3,700 per level) because profiling floats typically halt pumping a few meters beneath the sea surface to avoid biofouling. Consistent with full-grid GLORYS evaluation, B8's 2021 ARGO RMSE is lower in the Bay of Bengal (0.7893\,$^\circ$C) than in the Arabian Sea (1.1482\,$^\circ$C), meaning the Arabian-Sea-heavy float distribution makes the pooled domain ARGO RMSE (1.0751\,$^\circ$C) conservative.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig04_argo_spatial_distribution.pdf}
+  \caption{Spatial and vertical sampling distribution of the 2021 Full-Year collocated ARGO dataset ($N = 49{,}033$ matchups, 3,825 profiles, 90 floats): (a) profile locations colored by profile-level B8 vs.\ ARGO RMSE ($^\circ$C), highlighting Arabian Sea sampling dominance (73.9\%) and coastal gaps; (b) deduplicated matchup counts per canonical depth partitioned by sub-basin.}
+  \label{fig:argo_spatial}
+\end{figure*}
+
+% =============================================================================
+\section{Statistical Analysis}
+\label{sec:statistics}
+% =============================================================================
+
+Naive pointwise significance tests grossly overstate confidence in geophysical fields due to strong synoptic temporal autocorrelation and spatial/vertical correlation within drifting Argo floats. We therefore quantify paired performance differences $\Delta = \mathrm{RMSE}(\text{Candidate}) - \mathrm{RMSE}(\text{B8})$ (positive $\Delta$ favors B8) across \textbf{five strictly separate paired resampling schemes} (\code{results/audit/bootstrap_complete_comparison.json}), each executed with $B = 1{,}000$ iterations and \code{seed} $= 42$:
+\begin{enumerate}
+  \item \textbf{Scheme 1 (ARGO Profile-Clustered):} Resamples complete vertical profiles (\texttt{profile\_id}) with replacement, preserving vertical error covariance across all depths within a cast.
+  \item \textbf{Scheme 2 (ARGO Float-Clustered):} Resamples entire physical float trajectories (\texttt{argo\_id}; 90 floats in 2021, 125 in 2019), preserving multi-month spatiotemporal autocorrelation along drifting floats.
+  \item \textbf{Schemes 3, 4, and 5 (GLORYS 3-Day, 7-Day, and 14-Day Temporal Blocks):} Resample non-overlapping contiguous multi-day blocks \cite{kunsch1989bootstrap} identically for both compared models across daily sum-of-squared-error tables.
+\end{enumerate}
+
+Following Phipson and Smyth \cite{phipson2010pvalue}, finite-sample $p$-values are never reported as $p = 0$. Letting $b = \min(\#\{\Delta^*_i \ge 0\}, \#\{\Delta^*_i \le 0\})$ denote sign-boundary exceedances across $B = 1{,}000$ paired replicates:
+\begin{equation}
+  p_{\text{one}} = \frac{b + 1}{B + 1}, \qquad p_{\text{two}} = \min\!\left(1,\;\frac{2(b + 1)}{B + 1}\right),
+  \label{eq:pval}
+\end{equation}
+which yields lower bounds $p_{\text{one}} = 0.000999$ and $p_{\text{two}} = 0.001998$ when $b = 0$. Every comparison is independently cross-checked under an explicit zero-mean centered null distribution $\Delta^*_{\text{null}} = \Delta^* - \overline{\Delta^*}$ with $b_{\text{null}} = \#\{|\Delta^*_{\text{null}}| \ge |\Delta_{\text{obs}}|\}$.
+
+Tables~\ref{tab:boot_glorys} and~\ref{tab:boot_argo} and Fig.~\ref{fig:boot_ci} report all five schemes strictly separately without sharing any confidence interval across clustering or blocking methods. Three methodological observations stand out:
+\begin{itemize}
+  \item \textbf{Stability Across Blocking Scales:} Across 3-day, 7-day, and 14-day GLORYS temporal blocks, every single out-of-year comparison (2019 Eval~A, 2021 Eval~A, 2021 Full Year) favors B8 with $b = 0/1{,}000$ ($p_{\text{two}} = 0.001998$; centered-null $b_{\text{null}} = 0/1{,}000$, $p_{\text{null}} = 0.000999$). For 2020 Test (53\,d), 14-day blocking yields only 4 blocks ($35$ unordered multisets), so 3-day (18 blocks) and 7-day (8 blocks) provide finer resolution; all three consistently confirm Hybrid~D1's 2020 in-year advantage ($\Delta = -0.1870\,^\circ$C).
+  \item \textbf{Float vs.\ Profile Clustering Width:} In 2021 Full-Year ARGO validation, clustering by physical float ($N = 90$) widens the 95\% CI for Hybrid~D1 $-$ B8 by $5.1\times$, from $[+0.3688, +0.4074]\,^\circ$C (profile-clustered, $N = 3{,}825$) to $[+0.2834, +0.4817]\,^\circ$C (float-clustered), illustrating why ignoring float autocorrelation severely underestimates uncertainty. Even under the conservative float-clustered scheme, every ML comparison strictly excludes zero in favor of B8 ($b = 0/1{,}000$, $p_{\text{two}} = 0.001998$), while GLORYS12V1 remains significantly closer to ARGO than B8 ($\Delta = -0.3231\,^\circ$C, float 95\% CI $[-0.4024, -0.2522]\,^\circ$C).
+  \item \textbf{Epistemic Boundary:} Statistical significance establishes only that the observed performance differences on the evaluated years are unlikely under finite-sample resampling variability; it does \emph{not} constitute proof of any underlying oceanographic mechanism.
+\end{itemize}
+
+\input{tables/tab09_bootstrap_glorys_blocks.tex}
+\input{tables/tab10_bootstrap_argo_clusters.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig10_bootstrap_ci.pdf}
+  \caption{Paired bootstrap 95\% confidence intervals ($B = 1{,}000$, seed $= 42$) reported separately across all five resampling schemes: (a) GLORYS 3-day, 7-day, and 14-day temporal block bootstraps across all four horizons; (b) in-situ ARGO profile-clustered versus float-clustered paired bootstraps. All intervals strictly exclude $\Delta = 0$ ($b = 0/1{,}000$, $p_{\text{two}} = 0.001998$).}
+  \label{fig:boot_ci}
+\end{figure*}
+
+% =============================================================================
+\section{Physical Interpretation}
+\label{sec:physics}
+% =============================================================================
+
+To maintain strict scientific discipline, Table~\ref{tab:claims} formally separates our interpretations into \textit{Directly demonstrated} results, \textit{Supported interpretations}, \textit{Hypotheses requiring testing}, and \textit{Unsupported} statements (\code{results/audit/final_claim_evidence_matrix.json}).
+
+\input{tables/tab11_claim_evidence_matrix.tex}
+
+\subsection{Supported Oceanographic Interpretations}
+\subsubsection{Single-Year Reference Anchoring vs.\ Interannual Stratification Drift}
+The empirical divergence between 2020 test accuracy (deep RMSE $\approx 0.40\,^\circ$C for B10, Hybrid~D1, and B11) and 2019/2021 out-of-year error (deep RMSE $1.13$--$1.19\,^\circ$C) supports a clear structural interpretation: adding predicted residuals to a fixed 2020 Jan--Sep mean field ($\bar{\theta}_{2020}$) implicitly hard-codes the 2020 background thermocline and intermediate-water state. The Indian Ocean experienced a record positive Indian Ocean Dipole event in 2019 \cite{saji1999iod} (anomalous eastern cooling/thermocline shoaling and western warming/deepening) and La Ni\~{n}a conditions in 2021. Because B10, Hybrid~D1, and B11 were trained on a single calendar year, their residual networks learned small-amplitude intra-annual perturbations around $\bar{\theta}_{2020}$ and could not compensate for multi-degree interannual deep-ocean shifts. By contrast, B8 predicts absolute temperature directly from local 5-day sequences of SST, SSS, SLA, currents, and winds; because SLA reflects depth-integrated steric height and SST/SSS reflect surface water-mass properties, B8 adapts dynamically to interannual state shifts without a frozen background anchor. Nonetheless, without retraining B10/B11 against a multi-year climatology, attributing the entire deep-layer shift to IOD/ENSO water-mass advection remains a \textit{supported interpretation} rather than an isolated causal proof.
+
+\subsubsection{Arabian Sea versus Bay of Bengal Asymmetry}
+Across both GLORYS12V1 (Table~\ref{tab:layer_basin}) and independent ARGO validation (1.1482 vs.\ 0.7893\,$^\circ$C in 2021), B8 achieves substantially lower error in the Bay of Bengal than in the Arabian Sea. This asymmetry is consistent with regional hydrography \cite{schott2001monsoon,thadathil2007barrier}: the Arabian Sea hosts intense southwest-monsoon Somali/Oman coastal upwelling filaments, energetic mesoscale eddies, and intrusive high-salinity Red Sea and Persian Gulf intermediate water masses between 200 and 800\,m that produce sharp horizontal and vertical thermal gradients difficult to infer from $0.25^\circ$ surface fields. Meanwhile, although the Bay of Bengal exhibits strong freshwater-induced barrier layers in the upper 50\,m, its basin-scale vertical stratification below the mixed layer is horizontally smoother over open-ocean ARGO float tracks.
+
+\subsection{Untested Mechanistic Hypotheses}
+Prior exploratory discussions hypothesized that B8 generalizes across years specifically because its Conv2D--GRU layers internalize first-baroclinic-mode Rossby and Kelvin wave coupling between sea-surface height anomalies ($\eta'$) and pycnocline displacement ($h'$). While dynamically plausible in tropical oceanography, \textbf{this mechanism has not been tested}. Establishing whether B8 relies on baroclinic wave dynamics requires targeted SSH permutation/ablation experiments, phase-speed decomposition of latent embeddings $\mathbf{z}_i$, and controlled removal of individual surface predictors. In this manuscript, Rossby/Kelvin wave coupling is explicitly classified as a \textit{hypothesis requiring future testing}, not a demonstrated property of the trained network.
+
+% =============================================================================
+\section{Limitations}
+\label{sec:limitations}
+% =============================================================================
+
+Ten concrete methodological and scientific limitations bound the conclusions of this study:
+\begin{enumerate}
+  \item \textbf{Dependence on GLORYS12V1 Training Targets:} All neural models are supervised exclusively by GLORYS12V1 potential temperature. Systematic biases or assimilation smoothing in GLORYS12V1 are inherited directly by the learned mapping.
+  \item \textbf{Reanalysis vs.\ Physical-Observation Accuracy Gap:} B8's 2021 pooled error increases from 0.9401\,$^\circ$C against GLORYS12V1 at ARGO coordinates to 1.0751\,$^\circ$C against in-situ ARGO, reflecting both model emulation error and the 0.7520\,$^\circ$C discrepancy between GLORYS12V1 and ARGO.
+  \item \textbf{Single Training Year and Limited Evaluation Span:} Training uses only 253 days of 2020 (subsampled to 200,000 columns), and out-of-year testing spans only two additional years (2019 and 2021). Multi-decadal climate trends, extreme positive/negative IOD pairs, and multi-year ENSO cycles remain untested.
+  \item \textbf{Retrospective Nature of 2019 Testing:} Evaluating a 2020-trained model on 2019 is a retrospective out-of-year check, not forward forecasting; climate persistence across the 2019--2020 boundary differs from multi-year forward transfer.
+  \item \textbf{Sparse and Basin-Imbalanced ARGO Coverage:} 73.9\% of 2021 matchups lie in the Arabian Sea, coastal shelves and marginal seas lack float coverage, and surface 0\,m has only 520 matchups. Moreover, 11,436 prefiltered records (0.81\%) carried interpolated position flags (\texttt{position\_qc} $= 8$).
+  \item \textbf{Thermocline Reconstruction Difficulty:} Peak errors in both GLORYS12V1 (0.9707\,$^\circ$C vs.\ ARGO) and B8 (1.3726\,$^\circ$C vs.\ ARGO; 1.3160\,$^\circ$C vs.\ GLORYS) persist across 50--200\,m, where sharp vertical temperature gradients amplify small vertical isotherm-depth errors.
+  \item \textbf{Deterministic Point Estimates Without Predictive Uncertainty:} B8 outputs deterministic point predictions $\hat{y}_{i,d}$ without calibrated aleatoric or epistemic vertical uncertainty intervals per column.
+  \item \textbf{Sensitivity to Training Realization and Random Initialization:} As shown in Section~\ref{sec:exp_design}, two runs of identical B8 architecture with unpinned initialization/shuffling diverged by up to $\pm 0.097\,^\circ$C at individual depths (net $-0.0004\,^\circ$C in overall mean). Full multi-seed ensemble variance remains unquantified.
+  \item \textbf{Absence of Prospective Operational Validation:} All 2021 experiments used archived reprocessed Level-4 satellite products rather than real-time near-real-time (NRT) satellite feeds subject to latency, swath gaps, and sensor outages.
+  \item \textbf{Need for Multi-Decadal Backtesting:} Establishing long-term operational reliability requires multi-decadal hindcasting (e.g., 1993--2024) spanning multiple IOD and ENSO regimes alongside multi-year climatology baselines.
+\end{enumerate}
+
+% =============================================================================
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+% =============================================================================
+
+This study presented and forensically audited a satellite embedding-based Conv2D--GRU framework (Baseline~B8) for daily, 15-depth ($0$--$1{,}000$\,m) subsurface ocean potential temperature reconstruction across the North Indian Ocean, evaluated against GLORYS12V1 across three calendar years (2019, 2020, 2021) and validated independently against 49,033 deduplicated 2021 and 37,700 2019 in-situ ARGO matchups.
+
+Our central empirical finding is a decisive reversal between within-year test accuracy and out-of-year generalization. While single-year-reference residual and hybrid architectures (B10, Hybrid~D1, B11) outperformed B8 on the 2020 holdout test partition (0.7927--0.8672\,$^\circ$C vs.\ 0.9796\,$^\circ$C for persisted B8), they suffered severe deep-ocean degradation across 2019 and 2021 (1.1278--1.3070\,$^\circ$C vs.\ GLORYS; 1.4626--1.5421\,$^\circ$C vs.\ 2021 ARGO). By mapping causal 5-day spatiotemporal satellite cubes directly to vertical temperature profiles without a frozen single-year reference anchor, B8 maintained stable out-of-year GLORYS reconstruction (0.8151--0.8873\,$^\circ$C) and superior independent 2021 ARGO agreement (1.0751\,$^\circ$C pooled; 0.9677\,$^\circ$C profile-mean; 0.9688\,$^\circ$C float-mean), confirmed across all five temporal-block and profile/float-clustered bootstrap schemes ($p_{\text{two}} = 0.001998$).
+
+Accordingly, we state the scoped model-selection conclusion: \emph{B8 is the canonical model for the current evaluated research system. Other models are not selected for the current production baseline because of their weaker generalization and ARGO performance.}
+
+Future work should pursue six directions: (i)~multi-decadal retrospective training and evaluation (1993--2024) encompassing multiple IOD and ENSO phases and genuine multi-year climatology references; (ii)~prospective evaluation on near-real-time satellite feeds under operational latency; (iii)~direct observational fine-tuning or hybrid reanalysis--Argo loss formulations to narrow the 0.7520--1.0751\,$^\circ$C observational gap; (iv)~controlled input-ablation and latent-space diagnostics to test physical coupling hypotheses (including SSH-driven baroclinic modes); (v)~probabilistic multi-seed ensembles or heteroscedastic heads for calibrated depth-wise uncertainty; and (vi)~expanded multi-field QC validation incorporating shipboard CTD, moored RAMA buoy, and BGC-Argo observations across under-sampled Bay of Bengal and coastal shelf regions.
+
+% =============================================================================
+% BIBLIOGRAPHY
+% =============================================================================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
