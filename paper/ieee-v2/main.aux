@@ -1,0 +1,148 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{roemmich2019argo,su2015indian}
+\citation{good2020ostia,donlon2012ostia}
+\citation{droghei2018sss}
+\citation{taburet2019duacs}
+\citation{atlas2011ccmp,mears2019ccmp}
+\citation{roemmich2019argo,wong2020argo}
+\citation{schott2001monsoon,saji1999iod,thadathil2007barrier}
+\citation{ali2004subsurface,su2015indian,su2018jgr,lu2019clustering,han2019cnn,su2021lstm,meng2023pgan}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\citation{lellouche2021glorys12}
+\citation{mcdougall2011gsw}
+\citation{schott2001monsoon}
+\citation{saji1999iod}
+\citation{thadathil2007barrier}
+\citation{ali2004subsurface}
+\citation{ali2004subsurface,su2015indian}
+\citation{su2018jgr}
+\citation{lu2019clustering}
+\citation{han2019cnn}
+\citation{su2021lstm}
+\citation{meng2023pgan}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Physical Oceanography of the North Indian Ocean}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Satellite Altimetry and Pycnocline Dynamics}{2}{subsection.2.2}\protected@file@percent }
+\newlabel{eq:steric_height}{{1}{2}{Satellite Altimetry and Pycnocline Dynamics}{equation.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Machine Learning for Ocean Subsurface Reconstruction}{2}{subsection.2.3}\protected@file@percent }
+\citation{good2020ostia,donlon2012ostia}
+\citation{droghei2018sss}
+\citation{taburet2019duacs}
+\citation{mears2019ccmp}
+\citation{lellouche2021glorys12}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Summary of Multi-Sensor Satellite Observational Data Streams, Atmospheric Forcing, and Ocean Reanalysis Targets}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:datasets}{{I}{3}{Summary of Multi-Sensor Satellite Observational Data Streams, Atmospheric Forcing, and Ocean Reanalysis Targets}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Study Region and Data}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Domain and Canonical Grid}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Multi-Sensor Satellite and Atmospheric Data Streams}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The North Indian Ocean study domain ($5^\circ \text  {--}30^\circ \text  {N}$, $45^\circ \text  {--}105^\circ \text  {E}$) with the canonical $0.25^\circ \times 0.25^\circ $ grid. The domain contains 12,038 active ocean cells partitioned at $77.5^\circ \text  {E}$ into the Arabian Sea (7,614 cells) and the Bay of Bengal (4,424 cells).}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:study_region}{{1}{3}{The North Indian Ocean study domain ($5^\circ \text {--}30^\circ \text {N}$, $45^\circ \text {--}105^\circ \text {E}$) with the canonical $0.25^\circ \times 0.25^\circ $ grid. The domain contains 12,038 active ocean cells partitioned at $77.5^\circ \text {E}$ into the Arabian Sea (7,614 cells) and the Bay of Bengal (4,424 cells)}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Ocean Reanalysis Target Field}{3}{subsection.3.3}\protected@file@percent }
+\citation{roemmich2019argo,wong2020argo}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces End-to-end satellite-to-subsurface temperature reconstruction pipeline. Satellite observations, coordinate harmonics, and local background climatology are fused to reconstruct the 15-depth vertical temperature field. The diagram highlights the CRIT-01 bijective coordinate indexing fix.}}{4}{figure.2}\protected@file@percent }
+\newlabel{fig:pipeline}{{2}{4}{End-to-end satellite-to-subsurface temperature reconstruction pipeline. Satellite observations, coordinate harmonics, and local background climatology are fused to reconstruct the 15-depth vertical temperature field. The diagram highlights the CRIT-01 bijective coordinate indexing fix}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Diagnostic analysis of the CRIT-01 coordinate serialization defect. (a) Legacy row-major floor-truncation mapped oceanic boundary coordinates into adjacent land cells, triggering 14.8\% unflagged zero-fallbacks. (b) Corrected bijective spatial indexing achieves exact oceanic cell matching with 0.000\% fallbacks across all 12,038 active columns.}}{4}{figure.3}\protected@file@percent }
+\newlabel{fig:climatology_diagnostic}{{3}{4}{Diagnostic analysis of the CRIT-01 coordinate serialization defect. (a) Legacy row-major floor-truncation mapped oceanic boundary coordinates into adjacent land cells, triggering 14.8\% unflagged zero-fallbacks. (b) Corrected bijective spatial indexing achieves exact oceanic cell matching with 0.000\% fallbacks across all 12,038 active columns}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}In-Situ Profiling Float Observations (ARGO)}{4}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Satellite Embedding and Reconstruction Methodology}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Harmonic and Spatial Embeddings}{4}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Remediation of Coordinate Serialization Defect (CRIT-01)}{4}{subsection.4.2}\protected@file@percent }
+\newlabel{eq:legacy_bug}{{10}{4}{Remediation of Coordinate Serialization Defect (CRIT-01)}{equation.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Local Background Climatology Synthesis}{4}{subsection.4.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Evaluation Chronology, Dataset Partitions, and Methodological Qualifications}}{5}{table.2}\protected@file@percent }
+\newlabel{tab:chronology}{{II}{5}{Evaluation Chronology, Dataset Partitions, and Methodological Qualifications}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Experimental Design}{5}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Chronological Dataset Partitioning}{5}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Essential Methodological Disclosures}{5}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Evaluation Metrics}{5}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Comparative Model Architectures}{5}{section.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Neural Network Architecture Specifications, Receptive Fields, and Trainable Parameter Counts}}{6}{table.3}\protected@file@percent }
+\newlabel{tab:architectures}{{III}{6}{Neural Network Architecture Specifications, Receptive Fields, and Trainable Parameter Counts}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Detailed schematic of comparative deep learning architectures. (a) Baseline B8 Altimetry-CNN with 1D temporal/vertical convolutions. (b) Baseline B10 Reference-Conditioned ResNet MLP with physical monotonicity constraint. (c) Hybrid D1 Depth-Varying Sigmoidal Blending combining B8 (surface/thermocline) and B10 (deep ocean).}}{6}{figure.4}\protected@file@percent }
+\newlabel{fig:model_architectures}{{4}{6}{Detailed schematic of comparative deep learning architectures. (a) Baseline B8 Altimetry-CNN with 1D temporal/vertical convolutions. (b) Baseline B10 Reference-Conditioned ResNet MLP with physical monotonicity constraint. (c) Hybrid D1 Depth-Varying Sigmoidal Blending combining B8 (surface/thermocline) and B10 (deep ocean)}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Cross-year performance comparison across all five evaluation horizons. (a) Unweighted 15-depth RMSE (°C). (b) Pooled 3D volumetric RMSE (°C). Hybrid D1 consistently achieves the lowest reconstruction error across all horizons.}}{6}{figure.5}\protected@file@percent }
+\newlabel{fig:cross_year}{{5}{6}{Cross-year performance comparison across all five evaluation horizons. (a) Unweighted 15-depth RMSE (°C). (b) Pooled 3D volumetric RMSE (°C). Hybrid D1 consistently achieves the lowest reconstruction error across all horizons}{figure.5}{}}
+\newlabel{eq:hybrid_blend}{{17}{6}{Comparative Model Architectures}{equation.17}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Multi-Seed Protocol}{6}{subsection.6.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Master Cross-Year Reconstruction Performance Matrix Across All Five Evaluation Horizons}}{7}{table.4}\protected@file@percent }
+\newlabel{tab:master_performance}{{IV}{7}{Master Cross-Year Reconstruction Performance Matrix Across All Five Evaluation Horizons}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Multi-seed optimization stability across Seeds 42, 123, 456, showing 3-seed mean and sample standard deviation bars ($s \in [0.0047, 0.0151]^\circ \text  {C}$).}}{7}{figure.6}\protected@file@percent }
+\newlabel{fig:seed_variability}{{6}{7}{Multi-seed optimization stability across Seeds 42, 123, 456, showing 3-seed mean and sample standard deviation bars ($s \in [0.0047, 0.0151]^\circ \text {C}$)}{figure.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Results}{7}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-A}}Headline Cross-Year Performance}{7}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-B}}Multi-Seed Optimization Stability}{7}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-C}}Vertical Depth Breakdown and Thermocline Performance}{7}{subsection.7.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Vertical Depth-Wise Temperature RMSE ($^\circ \mathrm  {C}$) Across All 15 Canonical Depths ($0$ to $1,000\,\mathrm  {m}$)}}{8}{table.5}\protected@file@percent }
+\newlabel{tab:depth_rmse}{{V}{8}{Vertical Depth-Wise Temperature RMSE ($^\circ \mathrm {C}$) Across All 15 Canonical Depths ($0$ to $1,000\,\mathrm {m}$)}{table.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Vertical depth-wise temperature RMSE profiles ($0\text  {--}1,000\,\text  {m}$) across (a) 2020 Test (53 d), (b) 2019 Eval A (252 d), and (c) 2021 Full Year (365 d). Shaded bands demarcate the Surface ($0\text  {--}30\,\text  {m}$), Thermocline ($50\text  {--}200\,\text  {m}$), and Deep Ocean ($300\text  {--}1,000\,\text  {m}$). Note Baseline B8's superior performance in the thermocline and reference-conditioned stabilization at depth.}}{8}{figure.7}\protected@file@percent }
+\newlabel{fig:depth_rmse}{{7}{8}{Vertical depth-wise temperature RMSE profiles ($0\text {--}1,000\,\text {m}$) across (a) 2020 Test (53 d), (b) 2019 Eval A (252 d), and (c) 2021 Full Year (365 d). Shaded bands demarcate the Surface ($0\text {--}30\,\text {m}$), Thermocline ($50\text {--}200\,\text {m}$), and Deep Ocean ($300\text {--}1,000\,\text {m}$). Note Baseline B8's superior performance in the thermocline and reference-conditioned stabilization at depth}{figure.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-D}}Sub-Basin Error Disparity (Arabian Sea vs. Bay of Bengal)}{8}{subsection.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}TEOS-10 ARGO Observational Evaluation}{8}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-A}}Strict Quality Control Funnel}{8}{subsection.8.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Vertical Stratification and Sub-Basin Performance Breakdown Across Key Horizons}}{9}{table.6}\protected@file@percent }
+\newlabel{tab:layers_basins}{{VI}{9}{Vertical Stratification and Sub-Basin Performance Breakdown Across Key Horizons}{table.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces In-Situ ARGO Quality Control Selection Funnel and Collocation Statistics (TEOS-10 Strict QC)}}{9}{table.7}\protected@file@percent }
+\newlabel{tab:argo_qc_funnel}{{VII}{9}{In-Situ ARGO Quality Control Selection Funnel and Collocation Statistics (TEOS-10 Strict QC)}{table.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Three-Way Separated ARGO Observational Evaluation Matrix (TEOS-10 Strict QC)}}{9}{table.8}\protected@file@percent }
+\newlabel{tab:argo_three_way}{{VIII}{9}{Three-Way Separated ARGO Observational Evaluation Matrix (TEOS-10 Strict QC)}{table.8}{}}
+\citation{mcdougall2011gsw}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Vertical layer error decomposition across (a) Surface ($0\text  {--}30\,\text  {m}$), (b) Thermocline ($50\text  {--}200\,\text  {m}$), and (c) Deep Ocean ($300\text  {--}1,000\,\text  {m}$) for 2020 Test, 2019 Eval A, and 2021 Full Year.}}{10}{figure.8}\protected@file@percent }
+\newlabel{fig:layer_decomposition}{{8}{10}{Vertical layer error decomposition across (a) Surface ($0\text {--}30\,\text {m}$), (b) Thermocline ($50\text {--}200\,\text {m}$), and (c) Deep Ocean ($300\text {--}1,000\,\text {m}$) for 2020 Test, 2019 Eval A, and 2021 Full Year}{figure.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Sub-basin error disparity on 2021 Full Year. (a) Arabian Sea ($\leq 77.5^\circ \text  {E}$), where Hybrid D1 leads. (b) Bay of Bengal ($> 77.5^\circ \text  {E}$), where Baseline B8 achieves superior reconstruction due to complex salinity stratification.}}{10}{figure.9}\protected@file@percent }
+\newlabel{fig:subbasin_performance}{{9}{10}{Sub-basin error disparity on 2021 Full Year. (a) Arabian Sea ($\leq 77.5^\circ \text {E}$), where Hybrid D1 leads. (b) Bay of Bengal ($> 77.5^\circ \text {E}$), where Baseline B8 achieves superior reconstruction due to complex salinity stratification}{figure.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Spatial distribution of strictly quality-controlled in-situ ARGO profiling float casts across the North Indian Ocean for (a) 2021 Full Year (2,675 profiles, 67 floats) and (b) 2019 Eval A (2,560 profiles, 113 floats).}}{10}{figure.10}\protected@file@percent }
+\newlabel{fig:argo_spatial}{{10}{10}{Spatial distribution of strictly quality-controlled in-situ ARGO profiling float casts across the North Indian Ocean for (a) 2021 Full Year (2,675 profiles, 67 floats) and (b) 2019 Eval A (2,560 profiles, 113 floats)}{figure.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Objective median-RMSE in-situ ARGO vertical temperature profile comparisons for (a) Arabian Sea (Float 2902277, 2021-06-30, 19.26°N, 68.77°E) and (b) Bay of Bengal (Float 2902680, 2021-08-08, 9.24°N, 88.17°E). Profiles were selected by a predeclared objective rule minimizing $|RMSE(B8) - \text  {median}(RMSE(B8))|$.}}{10}{figure.11}\protected@file@percent }
+\newlabel{fig:argo_profiles}{{11}{10}{Objective median-RMSE in-situ ARGO vertical temperature profile comparisons for (a) Arabian Sea (Float 2902277, 2021-06-30, 19.26°N, 68.77°E) and (b) Bay of Bengal (Float 2902680, 2021-08-08, 9.24°N, 88.17°E). Profiles were selected by a predeclared objective rule minimizing $|RMSE(B8) - \text {median}(RMSE(B8))|$}{figure.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-B}}TEOS-10 Thermodynamic Harmonization}{10}{subsection.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-C}}Three-Way Separated Comparison Matrix}{10}{subsection.8.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-D}}Objective Representative Profiles}{10}{subsection.8.4}\protected@file@percent }
+\citation{kunsch1989bootstrap,politis1994stationary}
+\citation{holm1979bonferroni}
+\citation{thadathil2007barrier}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Bootstrap paired difference distributions ($\Delta \text  {RMSE} = \text  {Model} - \text  {B8}$) with 95\% confidence intervals across (a) 2021 Full Year Circular MBB (7-d blocks), (b) 2021 Float-Clustered ARGO ($G=67$ floats), and (c) 2019 Float-Clustered ARGO ($G=113$ floats). Asterisks denote significance under Holm-Bonferroni FWER control ($p < 0.05$).}}{11}{figure.12}\protected@file@percent }
+\newlabel{fig:bootstrap_ci}{{12}{11}{Bootstrap paired difference distributions ($\Delta \text {RMSE} = \text {Model} - \text {B8}$) with 95\% confidence intervals across (a) 2021 Full Year Circular MBB (7-d blocks), (b) 2021 Float-Clustered ARGO ($G=67$ floats), and (c) 2019 Float-Clustered ARGO ($G=113$ floats). Asterisks denote significance under Holm-Bonferroni FWER control ($p < 0.05$)}{figure.12}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Statistical Analysis}{11}{section.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-A}}Resampling Design and Hypothesis Testing}{11}{subsection.9.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-B}}Multiple Testing Corrections across the 69-Test Family}{11}{subsection.9.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-C}}Degeneracy in 53-Day Testing with 14-Day Blocks}{11}{subsection.9.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {X}Physical Interpretation}{11}{section.10}\protected@file@percent }
+\citation{schott2001monsoon}
+\@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Circular Moving-Block Bootstrap (MBB) Hypothesis Tests for Temporal Domain Generalization ($m=69$)}}{12}{table.9}\protected@file@percent }
+\newlabel{tab:mbb_bootstrap}{{IX}{12}{Circular Moving-Block Bootstrap (MBB) Hypothesis Tests for Temporal Domain Generalization ($m=69$)}{table.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {X}{\ignorespaces Float-Clustered In-Situ ARGO Bootstrap Hypothesis Tests ($G$ Independent Float Clusters)}}{12}{table.10}\protected@file@percent }
+\newlabel{tab:argo_cluster_bootstrap}{{X}{12}{Float-Clustered In-Situ ARGO Bootstrap Hypothesis Tests ($G$ Independent Float Clusters)}{table.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {XI}Limitations}{12}{section.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {XII}Conclusion and Future Work}{12}{section.12}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{roemmich2019argo}{1}
+\bibcite{su2015indian}{2}
+\bibcite{good2020ostia}{3}
+\bibcite{donlon2012ostia}{4}
+\bibcite{droghei2018sss}{5}
+\bibcite{taburet2019duacs}{6}
+\bibcite{atlas2011ccmp}{7}
+\bibcite{mears2019ccmp}{8}
+\bibcite{wong2020argo}{9}
+\bibcite{schott2001monsoon}{10}
+\bibcite{saji1999iod}{11}
+\bibcite{thadathil2007barrier}{12}
+\bibcite{ali2004subsurface}{13}
+\bibcite{su2018jgr}{14}
+\bibcite{lu2019clustering}{15}
+\bibcite{han2019cnn}{16}
+\bibcite{su2021lstm}{17}
+\bibcite{meng2023pgan}{18}
+\bibcite{lellouche2021glorys12}{19}
+\bibcite{mcdougall2011gsw}{20}
+\bibcite{kunsch1989bootstrap}{21}
+\@writefile{lot}{\contentsline {table}{\numberline {XI}{\ignorespaces Scientific Claim-Evidence Traceability and Verification Cross-Reference Matrix}}{13}{table.11}\protected@file@percent }
+\newlabel{tab:traceability}{{XI}{13}{Scientific Claim-Evidence Traceability and Verification Cross-Reference Matrix}{table.11}{}}
+\@writefile{toc}{\contentsline {section}{References}{13}{section*.1}\protected@file@percent }
+\bibcite{politis1994stationary}{22}
+\bibcite{holm1979bonferroni}{23}
+\gdef \@abspage@last{14}

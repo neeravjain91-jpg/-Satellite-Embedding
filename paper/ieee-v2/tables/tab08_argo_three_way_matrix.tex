@@ -1,0 +1,33 @@
+\begin{table*}[!t]
+\caption{Three-Way Separated ARGO Observational Evaluation Matrix (TEOS-10 Strict QC)}
+\label{tab:argo_three_way}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l ccc ccc}
+\hline\hline
+\multirow{2}{*}{\textbf{Comparison Framework / Evaluated Entity}} & \multicolumn{3}{c}{\textbf{2021 Full Year ($N=34,334$ pts, $67$ floats)}} & \multicolumn{3}{c}{\textbf{2019 Eval A ($N=33,352$ pts, $113$ floats)}} \\
+\cline{2-4} \cline{5-7}
+ & \textbf{Point RMSE} & \textbf{Profile Mean} & \textbf{Float Mean} & \textbf{Point RMSE} & \textbf{Profile Mean} & \textbf{Float Mean} \\
+\hline
+\multicolumn{7}{l}{\textbf{Comparison A: GLORYS12V1 vs. In-Situ ARGO (In-Sample Assimilation Residual, Non-Independent)}} \\
+GLORYS12V1 Reanalysis & 0.7357 & 0.6683 & 0.7209 & 0.6976 & 0.6144 & 0.8633 \\
+\hline
+\multicolumn{7}{l}{\textbf{Comparison B: ML Models vs. In-Situ ARGO (True Out-of-Sample Observational Validation)}} \\
+B1 Climatology & 1.4548 & 1.3150 & 1.4248 & 1.3738 & 1.2368 & 1.5193 \\
+B8 Frozen & 1.0305 & 0.9390 & 0.9746 & 1.0457 & 0.9278 & 1.1492 \\
+B9 ResNet & 0.9735 & 0.8980 & 0.9694 & 0.8890 & 0.7918 & 1.0364 \\
+B10 Ref-Cond. & 0.9741 & 0.8988 & 0.9692 & 0.8895 & 0.7926 & 1.0370 \\
+Hybrid D1 (Lead) & \textbf{0.9507} & 0.8770 & 0.9520 & \textbf{0.8847} & 0.7894 & 1.0362 \\
+B11 Dual-Branch & 0.9642 & 0.8837 & 0.9659 & 0.8930 & 0.7883 & 1.0361 \\
+\hline
+\multicolumn{7}{l}{\textbf{Comparison C: ML Models vs. GLORYS12V1 at ARGO Coordinates (Reanalysis Target Fidelity)}} \\
+B1 Climatology & 1.3559 & 1.2293 & 1.3319 & 1.2411 & 1.0959 & 1.2035 \\
+B8 Frozen & 0.9069 & 0.8227 & 0.8361 & 0.9339 & 0.8029 & 0.8424 \\
+B9 ResNet & 0.8659 & 0.7908 & 0.8570 & 0.7685 & 0.6635 & 0.7338 \\
+B10 Ref-Cond. & 0.8647 & 0.7897 & 0.8547 & 0.7674 & 0.6627 & 0.7329 \\
+Hybrid D1 (Lead) & \textbf{0.8352} & 0.7632 & 0.8338 & \textbf{0.7573} & 0.6537 & 0.7264 \\
+B11 Dual-Branch & 0.8675 & 0.7887 & 0.8612 & 0.7840 & 0.6752 & 0.7467 \\
+\hline\hline
+\end{tabular}
+\end{table*}

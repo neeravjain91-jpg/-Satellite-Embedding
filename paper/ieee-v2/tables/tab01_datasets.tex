@@ -1,0 +1,21 @@
+\begin{table*}[!t]
+\caption{Summary of Multi-Sensor Satellite Observational Data Streams, Atmospheric Forcing, and Ocean Reanalysis Targets}
+\label{tab:datasets}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{2.6cm} p{2.2cm} p{1.8cm} p{1.6cm} p{3.6cm} p{3.8cm}}
+\hline\hline
+\textbf{Variable / Field} & \textbf{Data Product} & \textbf{Source / Sensor} & \textbf{Spatial Res.} & \textbf{Temporal Res. \& Coverage} & \textbf{Processing \& Methodological Role} \\
+\hline
+Sea Surface Temp. ($SST$) & OSTIA & Multi-satellite IR/MW & $0.05^\circ \to 0.25^\circ$ & Daily (2019--2021) & Bilinear remap; upper thermodynamic boundary. \\
+Sea Surface Salinity ($SSS$) & SMAP SSS L3 v5.0 & NASA JPL SMAP radiometer & $0.25^\circ$ & 8-day running mean, daily & Barrier-layer indicator and density constraint. \\
+Sea Level Anomaly ($SLA$) & CMEMS DUACS & Multi-mission altimetry & $0.25^\circ$ & Daily (2019--2021) & Pycnocline/thermocline baroclinic displacement. \\
+Absolute Dyn. Topog. ($ADT$) & CMEMS DUACS & Multi-mission altimetry & $0.25^\circ$ & Daily (2019--2021) & Mean dynamic topography + SLA. \\
+Geostrophic Currents ($U_g, V_g$) & CMEMS DUACS & Altimetric geostrophy & $0.25^\circ$ & Daily (2019--2021) & Geostrophic velocity balance constraint. \\
+Surface 10m Winds ($U_{10}, V_{10}$) & ECMWF ERA5 & Atmospheric reanalysis & $0.25^\circ$ & Daily mean (2019--2021) & Ekman pumping, wind-driven mixing, coastal upwelling. \\
+Subsurface Temp. ($\theta_0$) & GLORYS12V1 & Mercator Ocean / CMEMS & $1/12^\circ \to 0.25^\circ$ & Daily (2019--2021) & 15 depths ($0-1000\,\mathrm{m}$); training target and reanalysis benchmark. \\
+In-Situ Temp. \& Salinity & ARGO GDAC & Autonomous profiling floats & In-situ point & Event-based profiles (2019, 2021) & Independent TEOS-10 observational validation ($\theta_0$). \\
+\hline\hline
+\end{tabular}
+\end{table*}

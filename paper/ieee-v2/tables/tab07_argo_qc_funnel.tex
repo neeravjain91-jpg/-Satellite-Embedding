@@ -1,0 +1,24 @@
+\begin{table*}[!t]
+\caption{In-Situ ARGO Quality Control Selection Funnel and Collocation Statistics (TEOS-10 Strict QC)}
+\label{tab:argo_qc_funnel}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{6.8cm} p{4.2cm} p{4.2cm}}
+\hline\hline
+\textbf{Selection Stage / Filtering Criteria} & \textbf{2021 Full Year ($N=365\,\mathrm{d}$)} & \textbf{2019 Eval A ($N=252\,\mathrm{d}$)} \\
+\hline
+Stage 1: Raw Unfiltered ERDDAP Observations & 1,487,901 records & 914,363 records \\
+Stage 2: Strict 5-Field QC \& Finite TEOS-10 & 973,122 records & 690,803 records \\
+Stage 3: Oceanic Grid Collocation ($\leq 25\,\mathrm{km}$) & 970,349 records & 678,520 records \\
+Stage 4: Canonical Depth Tolerance Matches & 282,073 records & 196,187 records \\
+Stage 5: Final Deduplicated Matchup Grid Points & \textbf{34,334} matchups & \textbf{33,352} matchups \\
+\hline
+Unique Profiling Float Casts & 2,675 profiles & 2,560 profiles \\
+Unique Independent WMO Float Platforms & \textbf{67} floats & \textbf{113} floats \\
+Arabian Sea Matchups ($\leq 77.5^\circ\mathrm{E}$) & 23,382 matchups & 24,474 matchups \\
+Bay of Bengal Matchups ($> 77.5^\circ\mathrm{E}$) & 10,952 matchups & 8,878 matchups \\
+Position QC 8 Matchups (Rejected under Strict QC) & 0 records & 0 records \\
+\hline\hline
+\end{tabular}
+\end{table*}

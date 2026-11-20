@@ -1,0 +1,862 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  20 NOV 2026 14:13
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-09-09>
+(c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/ieeetran/IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+\@IEEEtrantmpdimenA=\dimen150
+\@IEEEtrantmpdimenB=\dimen151
+\@IEEEtrantmpdimenC=\dimen152
+\@IEEEtrantmpcountA=\count276
+\@IEEEtrantmpcountB=\count277
+\@IEEEtrantmpcountC=\count278
+\@IEEEtrantmptoksA=\toks17
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 503.
+(c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/psnfss/ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+\@IEEEnormalsizeunitybaselineskip=\dimen153
+-- This is a 10 point document.
+LaTeX Encoding Info:    Redeclaring text command \textunderscore (encoding ?) on input line 937.
+\CLASSINFOnormalsizebaselineskip=\dimen154
+\CLASSINFOnormalsizeunitybaselineskip=\dimen155
+\IEEEnormaljot=\dimen156
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+\IEEEquantizedlength=\dimen157
+\IEEEquantizedlengthdiff=\dimen158
+\IEEEquantizedtextheightdiff=\dimen159
+\IEEEilabelindentA=\dimen160
+\IEEEilabelindentB=\dimen161
+\IEEEilabelindent=\dimen162
+\IEEEelabelindent=\dimen163
+\IEEEdlabelindent=\dimen164
+\IEEElabelindent=\dimen165
+\IEEEiednormlabelsep=\dimen166
+\IEEEiedmathlabelsep=\dimen167
+\IEEEiedtopsep=\skip49
+\c@section=\count279
+\c@subsection=\count280
+\c@subsubsection=\count281
+\c@paragraph=\count282
+\c@IEEEsubequation=\count283
+\abovecaptionskip=\skip50
+\belowcaptionskip=\skip51
+\c@figure=\count284
+\c@table=\count285
+\@IEEEeqnnumcols=\count286
+\@IEEEeqncolcnt=\count287
+\@IEEEsubeqnnumrollback=\count288
+\@IEEEquantizeheightA=\dimen168
+\@IEEEquantizeheightB=\dimen169
+\@IEEEquantizeheightC=\dimen170
+\@IEEEquantizeprevdepth=\dimen171
+\@IEEEquantizemultiple=\count289
+\@IEEEquantizeboxA=\box53
+\@IEEEtmpitemindent=\dimen172
+\IEEEPARstartletwidth=\dimen173
+\c@IEEEbiography=\count290
+\@IEEEtranrubishbin=\box54
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2026/05/19 v2.18d AMS math features
+\@mathmargin=\skip52
+
+For additional information on amsmath, use the `?' option.
+(c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks18
+\ex@=\dimen174
+)) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen175
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count291
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count292
+\leftroot@=\count293
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count294
+\DOTSCASE@=\count295
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box55
+\strutbox@=\box56
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen176
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count296
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count297
+\dotsspace@=\muskip17
+\c@parentequation=\count298
+\dspbrk@lvl=\count299
+\tag@help=\toks19
+\row@=\count300
+\column@=\count301
+\maxfields@=\count302
+\andhelp@=\toks20
+\eqnshift@=\dimen177
+\alignsep@=\dimen178
+\tagshift@=\dimen179
+\tagwidth@=\dimen180
+\totwidth@=\dimen181
+\lineht@=\dimen182
+\@envbody=\toks21
+\multlinegap=\skip53
+\multlinetaggap=\skip54
+\mathdisplay@stack=\toks22
+LaTeX Info: Redefining \[ on input line 2965.
+LaTeX Info: Redefining \] on input line 2966.
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/algorithms/algorithmic.sty
+Package: algorithmic 2009/08/24 v0.1 Document Style `algorithmic'
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2026-05-17 v1.15 key=value parser (DPC)
+\KV@toks@=\toks23
+)
+\c@ALC@unique=\count303
+\c@ALC@line=\count304
+\c@ALC@rem=\count305
+\c@ALC@depth=\count306
+\ALC@tlm=\skip55
+\algorithmicindent=\skip56
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2026-05-17 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen183
+\Gin@req@width=\dimen184
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/base/textcomp.sty
+Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen185
+\lightrulewidth=\dimen186
+\cmidrulewidth=\dimen187
+\belowrulesep=\dimen188
+\belowbottomsep=\dimen189
+\aboverulesep=\dimen190
+\abovetopsep=\dimen191
+\cmidrulesep=\dimen192
+\cmidrulekern=\dimen193
+\defaultaddspace=\dimen194
+\@cmidla=\count307
+\@cmidlb=\count308
+\@aboverulesep=\dimen195
+\@belowrulesep=\dimen196
+\@thisruleclass=\count309
+\@lastruleclass=\count310
+\@thisrulewidth=\dimen197
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip57
+\multirow@cntb=\count311
+\multirow@dima=\skip58
+\bigstrutjot=\dimen198
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/tools/array.sty
+Package: array 2026/02/24 v2.7b Tabular extension package (FMi)
+\col@sep=\dimen199
+\ar@mcellbox=\box57
+\extrarowheight=\dimen256
+\NC@list=\toks24
+\extratabsurround=\skip59
+\backup@length=\skip60
+\ar@cellbox=\box58
+)
+\TX@col@width=\dimen257
+\TX@old@table=\dimen258
+\TX@old@col=\dimen259
+\TX@target=\dimen260
+\TX@delta=\dimen261
+\TX@cols=\count312
+\TX@ftn=\toks25
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/cite/cite.sty
+LaTeX Info: Redefining \cite on input line 302.
+LaTeX Info: Redefining \nocite on input line 332.
+Package: cite 2015/02/27  v 5.5
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty
+Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count313
+)
+\MT@toks=\toks26
+\MT@tempbox=\box59
+\MT@count=\count314
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
+LaTeX Info: Redefining \leftprotrusion on input line 1085.
+\MT@prot@toks=\toks27
+LaTeX Info: Redefining \rightprotrusion on input line 1104.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen262
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count315
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def
+File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
+LaTeX Info: Redefining \lsstyle on input line 944.
+LaTeX Info: Redefining \lslig on input line 944.
+\MT@outer@space=\skip61
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg
+File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-10-09 v7.01s Hypertext links for LaTeX
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count316
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+\@linkdim=\dimen263
+\Hy@linkcounter=\count317
+\Hy@pagecounter=\count318
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-10-09 v7.01s Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count319
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-10-09 v7.01s Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 4070.
+Package hyperref Info: Hyper figures OFF on input line 4199.
+Package hyperref Info: Link nesting OFF on input line 4204.
+Package hyperref Info: Hyper index ON on input line 4207.
+Package hyperref Info: Plain pages OFF on input line 4214.
+Package hyperref Info: Backreferencing OFF on input line 4219.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4466.
+\c@Hy@tempcnt=\count320
+LaTeX Info: Redefining \url on input line 4805.
+\XeTeXLinkMargin=\dimen264
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count321
+\Field@Width=\dimen265
+\Fld@charsize=\dimen266
+Package hyperref Info: Hyper figures OFF on input line 6091.
+Package hyperref Info: Link nesting OFF on input line 6096.
+Package hyperref Info: Hyper index ON on input line 6099.
+Package hyperref Info: backreferencing OFF on input line 6106.
+Package hyperref Info: Link coloring ON on input line 6109.
+Package hyperref Info: Link coloring with OCG OFF on input line 6116.
+Package hyperref Info: PDF/A mode OFF on input line 6121.
+\Hy@abspage=\count322
+\c@Item=\count323
+\c@Hfootnote=\count324
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2026-10-09 v7.01s Hyperref driver for pdfTeX
+\Fld@listcount=\count325
+\c@bookmark@seq@number=\count326
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)
+\Hy@SectionHShift=\skip62
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
+File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count327
+) (./main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+
+-- Lines per column: 58 (exact).
+(c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
+))
+LaTeX Info: Redefining \microtypecontext on input line 18.
+Package microtype Info: Applying patch `item' on input line 18.
+Package microtype Info: Applying patch `toc' on input line 18.
+Package microtype Info: Applying patch `eqnum' on input line 18.
+Package microtype Info: Applying patch `footnote' on input line 18.
+Package microtype Info: Applying patch `verbatim' on input line 18.
+LaTeX Info: Redefining \microtypesetup on input line 18.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg
+File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
+)
+Package hyperref Info: Link coloring ON on input line 18.
+ (./main.out) (./main.out)
+\@outlinefile=\write3
+\openout3 = `main.out'.
+
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 30.
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msa on input line 32.
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 32.
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+! Undefined control sequence.
+l.40 \IEEEPARSTART
+                  {T}{he} three-dimensional thermal structure of the ocean g...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+Underfull \vbox (badness 1024) has occurred while \output is active []
+
+ [1{c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}
+
+
+] (./tables/tab01_datasets.tex
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+[]|\OT1/ptm/m/n/8 (+20) Sea Sur-face Temp.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+[]|\OT1/ptm/m/n/8 (+20) Multi-satellite
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+[]|$\OT1/cmr/m/n/8 0\OML/cmm/m/it/8 :\OT1/cmr/m/n/8 05[] \OMS/cmsy/m/n/8 !
+ []
+
+
+Underfull \hbox (badness 2111) in paragraph at lines 12--12
+[]|\OT1/ptm/m/n/8 (+20) Sea Sur-face Salin-ity
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\OT1/ptm/m/n/8 (+20) NASA JPL
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+\OT1/ptm/m/n/8 (+20) SMAP
+ []
+
+
+Underfull \hbox (badness 4048) in paragraph at lines 13--13
+[]|\OT1/ptm/m/n/8 (+20) Sea Level Anomaly
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+[]|\OT1/ptm/m/n/8 (+20) Multi-mission
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 14--14
+[]|\OT1/ptm/m/n/8 (+20) Multi-mission
+ []
+
+
+Underfull \hbox (badness 4108) in paragraph at lines 14--15
+[]|\OT1/ptm/m/n/8 (+20) Mean dy-namic to-pog-ra-phy +
+ []
+
+
+Underfull \hbox (badness 1874) in paragraph at lines 15--15
+[]|\OT1/ptm/m/n/8 (+20) Geostrophic Cur-rents
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]|\OT1/ptm/m/n/8 (+20) Altimetric
+ []
+
+
+Underfull \hbox (badness 3758) in paragraph at lines 16--16
+[]|\OT1/ptm/m/n/8 (+20) Surface 10m Winds
+ []
+
+
+Underfull \hbox (badness 4886) in paragraph at lines 16--17
+[]|\OT1/ptm/m/n/8 (+20) Ekman pump-ing, wind-driven
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 17--17
+[]|$\OT1/cmr/m/n/8 1\OML/cmm/m/it/8 =\OT1/cmr/m/n/8 12[] \OMS/cmsy/m/n/8 !
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 18--18
+[]|\OT1/ptm/m/n/8 (+20) Autonomous
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 18--18
+[]|\OT1/ptm/m/n/8 (+20) Event-based pro-files (2019,
+ []
+
+)
+Overfull \hbox (1.7095pt too wide) detected at line 90
+[][][]\OT1/cmr/m/n/10 ^^H = \OMS/cmsy/m/n/10 f\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^^; ^^U\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 j \OT1/cmr/m/n/10 5\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0[][] \OMS/cmsy/m/n/10 ^^T \OML/cmm/m/it/10 ^^^ \OMS/cmsy/m/n/10 ^^T \OT1/cmr/m/n/10 30\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0[][]\OML/cmm/m/it/10 ;  \OT1/cmr/m/n/10 45\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0[][] \OMS/cmsy/m/n/10 ^^T \OML/cmm/m/it/10 ^^U \OMS/cmsy/m/n/10 ^^T \OT1/cmr/m/n/10 105\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0[][]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 :
+ []
+
+[2]
+Overfull \hbox (19.00653pt too wide) detected at line 97
+[]
+ []
+
+<figures/fig01_study_region_grid.pdf, id=237, 437.40663pt x 214.49295pt>
+File: figures/fig01_study_region_grid.pdf Graphic file (type pdf)
+<use figures/fig01_study_region_grid.pdf>
+Package pdftex.def Info: figures/fig01_study_region_grid.pdf  used on input line 102.
+(pdftex.def)             Requested size: 252.0pt x 123.57794pt.
+[3 <./figures/fig01_study_region_grid.pdf>]
+Overfull \hbox (151.4261pt too wide) detected at line 124
+[][][]\OML/cmm/m/it/10 z \OMS/cmsy/m/n/10 2 f\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 5\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 10\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 20\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 30\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 50\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 75\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 100\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 125\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 150\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 200\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 300\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 500\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 700\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 1000\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0\OMS/cmsy/m/n/10 g []\OML/cmm/m/it/10 :
+ []
+
+<figures/fig02_satellite_pipeline.pdf, id=294, 410.49359pt x 259.79987pt>
+File: figures/fig02_satellite_pipeline.pdf Graphic file (type pdf)
+<use figures/fig02_satellite_pipeline.pdf>
+Package pdftex.def Info: figures/fig02_satellite_pipeline.pdf  used on input line 138.
+(pdftex.def)             Requested size: 252.0pt x 159.49252pt.
+<figures/fig04_climatology_diagnostic.pdf, id=295, 509.14781pt x 238.7221pt>
+File: figures/fig04_climatology_diagnostic.pdf Graphic file (type pdf)
+<use figures/fig04_climatology_diagnostic.pdf>
+Package pdftex.def Info: figures/fig04_climatology_diagnostic.pdf  used on input line 145.
+(pdftex.def)             Requested size: 252.0pt x 118.15506pt.
+(./tables/tab02_evaluation_chronology.tex
+Underfull \hbox (badness 10000) in paragraph at lines 9--9
+[]|\OT1/ptm/b/n/8 (+20) Active Columns
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+[]|\OT1/ptm/m/n/8 (+20) 2020-01-01 to
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\OT1/ptm/m/n/8 (+20) 2020-09-15 to
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+[]|\OT1/ptm/m/n/8 (+20) 2020-11-09 to
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 14--14
+[]|\OT1/ptm/m/n/8 (+20) 2019-01-01 to
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]|\OT1/ptm/m/n/8 (+20) 2021-01-01 to
+ []
+
+
+Underfull \hbox (badness 2469) in paragraph at lines 15--16
+[]|\OT1/ptm/m/n/8 (+20) Calendar-matched prospec-tive out-of-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 16--16
+[]|\OT1/ptm/m/n/8 (+20) 2021-01-01 to
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 17--17
+[]|\OT1/ptm/m/n/8 (+20) 2021-11-09 to
+ []
+
+
+Overfull \hbox (5.55359pt too wide) in paragraph at lines 7--20
+ [][] 
+ []
+
+) [4 <./figures/fig02_satellite_pipeline.pdf> <./figures/fig04_climatology_diagnostic.pdf>]
+Overfull \hbox (0.92862pt too wide) in paragraph at lines 194--195
+[]\OT1/ptm/b/n/10 (-20) 2021 Full Year\OT1/ptm/m/n/10 (-20) : Jan-uary 1 to De-cem-ber 31, 2021 (Days 0--
+ []
+
+(./tables/tab03_model_architectures.tex
+Underfull \hbox (badness 3568) in paragraph at lines 11--11
+[]|\OT1/ptm/m/n/8 (+20) Lat, Lon, Depth,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\OT1/ptm/m/n/8 (+20) Surface satel-lite
+ []
+
+
+Underfull \hbox (badness 7099) in paragraph at lines 12--13
+[]|\OT1/ptm/m/n/8 (+20) Certified frozen check-
+ []
+
+
+Underfull \hbox (badness 4060) in paragraph at lines 13--13
+[]|\OT1/ptm/m/n/8 (+20) 4 Resid-ual Blocks (256
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 14--14
+[]|\OT1/ptm/m/n/8 (+20) B10 Ref-
+ []
+
+
+Underfull \hbox (badness 2547) in paragraph at lines 14--14
+[]|\OT1/ptm/m/n/8 (+20) Satellite + Lo-cal
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--16
+[]|\OT1/ptm/m/n/8 (+20) Combines B8
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--16
+\OT1/ptm/m/n/8 (+20) (sur-face/therm) with
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 16--16
+[]|\OT1/ptm/m/n/8 (+20) Dual par-al-lel branches
+ []
+
+
+Underfull \hbox (badness 2903) in paragraph at lines 16--17
+[]|\OT1/ptm/m/n/8 (+20) End-to-end multi-branch
+ []
+
+)
+<figures/fig03_model_architectures.pdf, id=380, 410.76382pt x 233.57663pt>
+File: figures/fig03_model_architectures.pdf Graphic file (type pdf)
+<use figures/fig03_model_architectures.pdf>
+Package pdftex.def Info: figures/fig03_model_architectures.pdf  used on input line 218.
+(pdftex.def)             Requested size: 252.0pt x 143.30127pt.
+ [5] (./tables/tab04_master_performance.tex
+Overfull \hbox (54.11635pt too wide) in paragraph at lines 7--34
+ [][] 
+ []
+
+)
+<figures/fig07_cross_year_comparison.pdf, id=402, 509.3887pt x 245.80269pt>
+File: figures/fig07_cross_year_comparison.pdf Graphic file (type pdf)
+<use figures/fig07_cross_year_comparison.pdf>
+Package pdftex.def Info: figures/fig07_cross_year_comparison.pdf  used on input line 253.
+(pdftex.def)             Requested size: 252.0pt x 121.6033pt.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 254.
+ (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+<figures/fig08_seed_level_variability.pdf, id=403, 509.4552pt x 235.05379pt>
+File: figures/fig08_seed_level_variability.pdf Graphic file (type pdf)
+<use figures/fig08_seed_level_variability.pdf>
+Package pdftex.def Info: figures/fig08_seed_level_variability.pdf  used on input line 260.
+(pdftex.def)             Requested size: 252.0pt x 116.26768pt.
+ [6 <./figures/fig03_model_architectures.pdf> <./figures/fig07_cross_year_comparison.pdf>]
+Underfull \hbox (badness 2726) in paragraph at lines 273--274
+[]\OT1/ptm/b/n/10 (+20) Baseline B1 (Cli-ma-tol-ogy) \OT1/ptm/m/n/10 (+20) ex-hibits se-vere er-rors
+ []
+
+(./tables/tab05_depth_rmse.tex)
+<figures/fig06_depth_rmse_profiles.pdf, id=471, 509.31404pt x 267.22635pt>
+File: figures/fig06_depth_rmse_profiles.pdf Graphic file (type pdf)
+<use figures/fig06_depth_rmse_profiles.pdf>
+Package pdftex.def Info: figures/fig06_depth_rmse_profiles.pdf  used on input line 284.
+(pdftex.def)             Requested size: 516.0pt x 270.73238pt.
+ (./tables/tab06_layers_basins.tex)
+<figures/fig09_layer_error_decomposition.pdf, id=474, 509.3887pt x 238.76822pt>
+File: figures/fig09_layer_error_decomposition.pdf Graphic file (type pdf)
+<use figures/fig09_layer_error_decomposition.pdf>
+Package pdftex.def Info: figures/fig09_layer_error_decomposition.pdf  used on input line 301.
+(pdftex.def)             Requested size: 252.0pt x 118.12321pt.
+<figures/fig10_subbasin_performance.pdf, id=475, 509.3887pt x 246.10336pt>
+File: figures/fig10_subbasin_performance.pdf Graphic file (type pdf)
+<use figures/fig10_subbasin_performance.pdf>
+Package pdftex.def Info: figures/fig10_subbasin_performance.pdf  used on input line 308.
+(pdftex.def)             Requested size: 252.0pt x 121.75206pt.
+ [7 <./figures/fig08_seed_level_variability.pdf>]
+<figures/fig05_argo_spatial_distribution.pdf, id=536, 509.35547pt x 245.97897pt>
+File: figures/fig05_argo_spatial_distribution.pdf Graphic file (type pdf)
+<use figures/fig05_argo_spatial_distribution.pdf>
+Package pdftex.def Info: figures/fig05_argo_spatial_distribution.pdf  used on input line 323.
+(pdftex.def)             Requested size: 252.0pt x 121.69803pt.
+ (./tables/tab07_argo_qc_funnel.tex) (./tables/tab08_argo_three_way_matrix.tex) [8 <./figures/fig06_depth_rmse_profiles.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [9]
+Underfull \vbox (badness 2359) has occurred while \output is active []
+
+<figures/fig11_argo_representative_profiles.pdf, id=593, 508.66548pt x 281.39127pt>
+File: figures/fig11_argo_representative_profiles.pdf Graphic file (type pdf)
+<use figures/fig11_argo_representative_profiles.pdf>
+Package pdftex.def Info: figures/fig11_argo_representative_profiles.pdf  used on input line 362.
+(pdftex.def)             Requested size: 252.0pt x 139.40718pt.
+ [10 <./figures/fig09_layer_error_decomposition.pdf> <./figures/fig10_subbasin_performance.pdf> <./figures/fig05_argo_spatial_distribution.pdf> <./figures/fig11_argo_representative_profiles.pdf>] (./tables/tab09_mbb_bootstrap_tests.tex) (./tables/tab10_argo_float_cluster_bootstrap.tex)
+<figures/fig12_bootstrap_confidence_intervals.pdf, id=716, 509.03864pt x 238.89651pt>
+File: figures/fig12_bootstrap_confidence_intervals.pdf Graphic file (type pdf)
+<use figures/fig12_bootstrap_confidence_intervals.pdf>
+Package pdftex.def Info: figures/fig12_bootstrap_confidence_intervals.pdf  used on input line 381.
+(pdftex.def)             Requested size: 252.0pt x 118.26689pt.
+ [11 <./figures/fig12_bootstrap_confidence_intervals.pdf>] (./tables/tab11_claim_traceability_matrix.tex
+Overfull \hbox (41.91727pt too wide) in paragraph at lines 11--11
+[]|\OT1/pcr/m/n/8 hybrid_d1_corr_seed42_2021_full_year| 
+ []
+
+
+Underfull \hbox (badness 7273) in paragraph at lines 12--12
+[]|$\OT1/cmr/m/n/8 1\OML/cmm/m/it/8 :\OT1/cmr/m/n/8 3160[]C$ \OT1/ptm/m/n/8 (+20) vs $\OT1/cmr/m/n/8 1\OML/cmm/m/it/8 :\OT1/cmr/m/n/8 3627[]C$
+ []
+
+
+Overfull \hbox (61.11728pt too wide) in paragraph at lines 12--12
+[]|\OT1/pcr/m/n/8 b8_frozen_2021_full_year_predictions.npy| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--13
+[]|\OT1/ptm/m/n/8 (+20) Baroclinic al-ti-met-ric py-c-n-o-cline
+ []
+
+
+Underfull \hbox (badness 7273) in paragraph at lines 13--13
+[]|$\OT1/cmr/m/n/8 0\OML/cmm/m/it/8 :\OT1/cmr/m/n/8 4679[]C$ \OT1/ptm/m/n/8 (+20) vs $\OT1/cmr/m/n/8 0\OML/cmm/m/it/8 :\OT1/cmr/m/n/8 6447[]C$
+ []
+
+
+Overfull \hbox (70.71729pt too wide) in paragraph at lines 13--13
+[]|\OT1/pcr/m/n/8 b10_corr_seed42_2021_full_year_predictions| 
+ []
+
+
+Underfull \hbox (badness 1910) in paragraph at lines 14--14
+[]|\OT1/ptm/m/n/8 (+20) 0 ac-tive fall-backs across
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]|$\OT1/cmr/m/n/8 0\OML/cmm/m/it/8 :\OT1/cmr/m/n/8 9507[]C$ \OT1/ptm/m/n/8 (+20) point RMSE
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 16--16
+[]|\OT1/ptm/m/n/8 (+20) Statistically sig-nif-i-cant float-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 16--16
+[]|$\OT1/cmr/m/n/8 ^^A = \OMS/cmsy/m/n/8 ^^@\OT1/cmr/m/n/8 0\OML/cmm/m/it/8 :\OT1/cmr/m/n/8 0797[]C$\OT1/ptm/m/n/8 (+20) ,
+ []
+
+) [12] (./main.bbl
+Underfull \vbox (badness 1314) has occurred while \output is active []
+
+ [13]) [14
+
+] (./main.aux)
+ ***********
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-09-09>
+ ***********
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: BEFB8D038B8C0B83533A653EC3CA3B4D;8607.
+ ) 
+Here is how much of TeX's memory you used:
+ 14284 strings out of 468979
+ 233124 string characters out of 5452708
+ 724227 words of memory out of 5000000
+ 42560 multiletter control sequences out of 15000+600000
+ 693998 words of font info for 436 fonts, out of 8000000 for 9000
+ 36 hyphenation exceptions out of 8191
+ 74i,12n,79p,2727b,607s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (14 pages, 1202856 bytes).
+PDF statistics:
+ 933 PDF objects out of 1000 (max. 8388607)
+ 674 compressed objects within 7 object streams
+ 161 named destinations out of 1000 (max. 500000)
+ 72557 words of extra memory for PDF output out of 74296 (max. 10000000)
+
