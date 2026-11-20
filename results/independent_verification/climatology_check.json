@@ -1,0 +1,144 @@
+{
+  "verified_at_utc": "2026-11-20T13:30:00Z",
+  "source_target_zarr": {
+    "path": "data/processed/ml_dataset_full-year_target.zarr",
+    "training_days_used": "Days 0..252 (253 days)"
+  },
+  "remediation_artifact": {
+    "path": "results/remediation/climatology/corrected_training_climatology.npz",
+    "sha256": "10007b5360646b9586d432c3a39a5856b4989da47d6fdbd096862cbf8c24afed"
+  },
+  "grid_math_verification": {
+    "total_grid_points": 24341,
+    "unique_flat_indices": 24341,
+    "bijection_passed": true,
+    "fractional_coordinates_passed": true,
+    "fractional_samples": [
+      {
+        "query": [
+          5.25,
+          45.25
+        ],
+        "indices": [
+          1,
+          1
+        ],
+        "recovered": [
+          5.25,
+          45.25
+        ],
+        "exact": true
+      },
+      {
+        "query": [
+          5.5,
+          45.5
+        ],
+        "indices": [
+          2,
+          2
+        ],
+        "recovered": [
+          5.5,
+          45.5
+        ],
+        "exact": true
+      },
+      {
+        "query": [
+          5.75,
+          45.75
+        ],
+        "indices": [
+          3,
+          3
+        ],
+        "recovered": [
+          5.75,
+          45.75
+        ],
+        "exact": true
+      },
+      {
+        "query": [
+          12.25,
+          68.75
+        ],
+        "indices": [
+          29,
+          95
+        ],
+        "recovered": [
+          12.25,
+          68.75
+        ],
+        "exact": true
+      },
+      {
+        "query": [
+          15.5,
+          77.5
+        ],
+        "indices": [
+          42,
+          130
+        ],
+        "recovered": [
+          15.5,
+          77.5
+        ],
+        "exact": true
+      },
+      {
+        "query": [
+          22.75,
+          88.25
+        ],
+        "indices": [
+          71,
+          173
+        ],
+        "recovered": [
+          22.75,
+          88.25
+        ],
+        "exact": true
+      },
+      {
+        "query": [
+          30.0,
+          105.0
+        ],
+        "indices": [
+          100,
+          240
+        ],
+        "recovered": [
+          30.0,
+          105.0
+        ],
+        "exact": true
+      }
+    ],
+    "out_of_bounds_handling_passed": true
+  },
+  "ocean_cells_audit": {
+    "canonical_ocean_cells": 12038,
+    "independently_covered_cells": 12038,
+    "coverage_percentage": 100.0,
+    "unassigned_or_missing_ocean_cells": 0
+  },
+  "numerical_comparison_against_remediation": {
+    "valid_depth_entries_evaluated": 156043,
+    "mask_discrepancies": 0,
+    "cell_mask_discrepancies": 0,
+    "counts_max_difference": 0,
+    "max_absolute_difference_deg_c": 0.0,
+    "mean_absolute_difference_deg_c": 0.0,
+    "mismatched_cells_gt_1e_6": 0,
+    "global_depth_clim_max_diff_deg_c": 1.9073486328125e-06,
+    "serialization_roundtrip_max_diff_deg_c": 0.0,
+    "identical_within_float32_precision": true
+  },
+  "verdict": "VERIFIED"
+}

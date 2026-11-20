@@ -1,0 +1,94 @@
+{
+  "verified_at_utc": "2026-11-20T13:50:00Z",
+  "family_size_audit": {
+    "glorys_mbb_hypotheses": 45,
+    "argo_cluster_hypotheses": 24,
+    "total_hypotheses_m": 69,
+    "exact_match_to_reported_69": true
+  },
+  "multiple_testing_correction_reproduction": {
+    "max_absolute_diff_holm_bonferroni": 1.1102230246251565e-16,
+    "max_absolute_diff_fdr_benjamini_hochberg": 5.00000000069889e-07,
+    "exact_match_within_tolerance": true
+  },
+  "key_argo_cluster_reproduction": {
+    "2021_full_year::hybrid_d1_vs_b8::float_clustered": {
+      "observed_diff": -0.079721,
+      "ci_95_low": -0.119109,
+      "ci_95_high": -0.034746,
+      "boot_se": 0.021725,
+      "n_clusters": 67,
+      "centered_null_exceedances": 0,
+      "p_val_raw": 0.0005
+    },
+    "2019_evalA::hybrid_d1_vs_b8::float_clustered": {
+      "observed_diff": -0.161008,
+      "ci_95_low": -0.230428,
+      "ci_95_high": -0.099487,
+      "boot_se": 0.033172,
+      "n_clusters": 113,
+      "centered_null_exceedances": 0,
+      "p_val_raw": 0.0005
+    },
+    "2021_full_year::glorys_vs_b8::float_clustered": {
+      "observed_diff": -0.294771,
+      "ci_95_low": -0.364148,
+      "ci_95_high": -0.22345,
+      "boot_se": 0.035523,
+      "n_clusters": 67,
+      "centered_null_exceedances": 0,
+      "p_val_raw": 0.0005
+    }
+  },
+  "temporal_overlap_and_dependency_audit": {
+    "evaluation_horizons": {
+      "2021_evalA": {
+        "start": "2021-01-01",
+        "end": "2021-09-09",
+        "days": 252
+      },
+      "2021_evalC": {
+        "start": "2021-11-09",
+        "end": "2021-12-31",
+        "days": 53
+      },
+      "2021_full_year": {
+        "start": "2021-01-01",
+        "end": "2021-12-31",
+        "days": 365
+      }
+    },
+    "pairwise_overlaps": {
+      "evalA_and_full_year": {
+        "overlap_days": 252,
+        "pct_of_evalA": 100.0,
+        "pct_of_full_year": 69.04,
+        "independent": false
+      },
+      "evalC_and_full_year": {
+        "overlap_days": 53,
+        "pct_of_evalC": 100.0,
+        "pct_of_full_year": 14.52,
+        "independent": false
+      },
+      "evalA_and_evalC": {
+        "overlap_days": 0,
+        "gap_days": 60,
+        "gap_period": "2021-09-10 to 2021-11-08",
+        "independent": false,
+        "reason": "Non-overlapping in time, but share the same physical ocean system and static 2020 climatology"
+      }
+    },
+    "statistical_implications": "CRITICAL STATISTICAL FINDING: Hypotheses tested on 2021 Eval A and 2021 Full Year are NOT statistically independent because 2021 Full Year contains 100% of the days in 2021 Eval A. Testing candidate models on Eval A, Eval C, and Full Year tests overlapping slices of the same time series. This induces positive dependence across test statistics. While Benjamini-Hochberg FDR is known to remain valid under positive regression dependency (PRDS), treating Eval A, Eval C, and Full Year as three independent experimental replications would be a serious statistical fallacy. The authoritative cross-year confirmation rests on the truly separate calendar year 2019 (252 days) and the complete 2021 Full Year."
+  },
+  "four_block_degeneracy_audit_review": {
+    "affected_horizons": [
+      "2020_test (53 d)",
+      "2021_evalC (53 d)"
+    ],
+    "effective_blocks_at_14d": 3.79,
+    "non_overlapping_unordered_multisets": 35,
+    "exact_two_sided_sign_test_floor": 0.125,
+    "ruling": "Four 14-day blocks on a 53-day interval provide insufficient independent temporal degrees of freedom (N_eff = 3.79 < 10) for strong confirmatory generalization claims; flagged explicitly with insufficient_block_warning=True. Full-year 2021 (N_eff = 26.07 blocks at 14d) and float-clustered ARGO (N = 88-125 floats) provide the primary statistical evidence."
+  }
+}

@@ -1,0 +1,786 @@
+{
+  "verified_at_utc": "2026-11-20T13:35:00Z",
+  "checkpoints_audit": [
+    {
+      "model": "b9_corr",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.885849,
+      "path": "results/remediation/experiments/b9_corr_seed42_checkpoint.pt",
+      "expected_sha256": "17d75bfa5558457f3543051764aedf4a6dbca35473a09d9c64216847159a8526",
+      "disk_sha256": "17d75bfa5558457f3543051764aedf4a6dbca35473a09d9c64216847159a8526",
+      "sha256_verified": true
+    },
+    {
+      "model": "b10_corr",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.885236,
+      "path": "results/remediation/experiments/b10_corr_seed42_checkpoint.pt",
+      "expected_sha256": "d7098cc6b507e2e4e387682d31fe56d9428454d3aaae807952d85bd9f4eb3e7f",
+      "disk_sha256": "d7098cc6b507e2e4e387682d31fe56d9428454d3aaae807952d85bd9f4eb3e7f",
+      "sha256_verified": true
+    },
+    {
+      "model": "b11_corr",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.850688,
+      "path": "results/remediation/experiments/b11_corr_seed42_checkpoint.pt",
+      "expected_sha256": "467b8c2395240817d0fa1a501c137fd0bc2820335b80619711924edfb97290f2",
+      "disk_sha256": "467b8c2395240817d0fa1a501c137fd0bc2820335b80619711924edfb97290f2",
+      "sha256_verified": true
+    },
+    {
+      "model": "b9_corr",
+      "seed": 123,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.888973,
+      "path": "results/remediation/experiments/b9_corr_seed123_checkpoint.pt",
+      "expected_sha256": "050c50354c5197528d40e507735c5b32aed62543a7ba8bbab7c35aebaa179e33",
+      "disk_sha256": "050c50354c5197528d40e507735c5b32aed62543a7ba8bbab7c35aebaa179e33",
+      "sha256_verified": true
+    },
+    {
+      "model": "b10_corr",
+      "seed": 123,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.887916,
+      "path": "results/remediation/experiments/b10_corr_seed123_checkpoint.pt",
+      "expected_sha256": "0963776a7c3bf1afefd95f5edd42b635021169f740ccb3988b5c0234b2f7ea5f",
+      "disk_sha256": "0963776a7c3bf1afefd95f5edd42b635021169f740ccb3988b5c0234b2f7ea5f",
+      "sha256_verified": true
+    },
+    {
+      "model": "b11_corr",
+      "seed": 123,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.862346,
+      "path": "results/remediation/experiments/b11_corr_seed123_checkpoint.pt",
+      "expected_sha256": "e14bcea75950fbc35b707cc5b70604edac15a79e3d13807f46e5173642ce6aab",
+      "disk_sha256": "e14bcea75950fbc35b707cc5b70604edac15a79e3d13807f46e5173642ce6aab",
+      "sha256_verified": true
+    },
+    {
+      "model": "b9_corr",
+      "seed": 456,
+      "best_epoch": 3,
+      "best_val_unw_rmse": 0.883323,
+      "path": "results/remediation/experiments/b9_corr_seed456_checkpoint.pt",
+      "expected_sha256": "dc6208526642ff81f56c8d0ff103ab6d60a421721eb2176d1722a600a4911345",
+      "disk_sha256": "dc6208526642ff81f56c8d0ff103ab6d60a421721eb2176d1722a600a4911345",
+      "sha256_verified": true
+    },
+    {
+      "model": "b10_corr",
+      "seed": 456,
+      "best_epoch": 3,
+      "best_val_unw_rmse": 0.883054,
+      "path": "results/remediation/experiments/b10_corr_seed456_checkpoint.pt",
+      "expected_sha256": "f8cc9fa3944274d0402d23e400ba29708f314ae87b13d40053d26fead2feaf44",
+      "disk_sha256": "f8cc9fa3944274d0402d23e400ba29708f314ae87b13d40053d26fead2feaf44",
+      "sha256_verified": true
+    },
+    {
+      "model": "b11_corr",
+      "seed": 456,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.873109,
+      "path": "results/remediation/experiments/b11_corr_seed456_checkpoint.pt",
+      "expected_sha256": "282bd9321a7c725d7c150e28992ba19598938981331ae74ed91735faea6e2e49",
+      "disk_sha256": "282bd9321a7c725d7c150e28992ba19598938981331ae74ed91735faea6e2e49",
+      "sha256_verified": true
+    }
+  ],
+  "frozen_b8_audit": {
+    "path": "results/exploratory/b8_checkpoint.pt",
+    "sha256": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+    "verified": true
+  },
+  "predictions_inventory": {
+    "b10_corr_seed42_2019_evalA_predictions.npy": {
+      "path": "results/remediation/predictions/b10_corr_seed42_2019_evalA_predictions.npy",
+      "size_bytes": 171626108,
+      "sha256": "97becbe79b1337e00d97cb7a5d3034d70dcccdbc07e5cdd934df23bfcf3d9ca8"
+    },
+    "b10_corr_seed42_2020_test_predictions.npy": {
+      "path": "results/remediation/predictions/b10_corr_seed42_2020_test_predictions.npy",
+      "size_bytes": 36093128,
+      "sha256": "0bf8bfb86152a8b0a648ee31b9c5dd3f9b42a347195a523757be70e576fc32e9"
+    },
+    "b10_corr_seed42_2021_evalA_predictions.npy": {
+      "path": "results/remediation/predictions/b10_corr_seed42_2021_evalA_predictions.npy",
+      "size_bytes": 171612128,
+      "sha256": "6558c6bb8d5aa5fec464c3cfa7c1107f597771d7a548cd90a8bd84e052dc7644"
+    },
+    "b10_corr_seed42_2021_full_year_predictions.npy": {
+      "path": "results/remediation/predictions/b10_corr_seed42_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "d99fcb5685270bb09de668aae4e24dc60e78b400ace16d8f1051b3502c832fa6"
+    },
+    "b11_corr_seed42_2019_evalA_predictions.npy": {
+      "path": "results/remediation/predictions/b11_corr_seed42_2019_evalA_predictions.npy",
+      "size_bytes": 171626108,
+      "sha256": "c3f561ef475b2836f43ac3ab3c5e25c03a126ec552d9a3f25949d3aaf6a3cb41"
+    },
+    "b11_corr_seed42_2020_test_predictions.npy": {
+      "path": "results/remediation/predictions/b11_corr_seed42_2020_test_predictions.npy",
+      "size_bytes": 36093128,
+      "sha256": "9692855193b9ca6f055ae733669a9bfddd2ff87c6396fda8eca16eaf5fb6736e"
+    },
+    "b11_corr_seed42_2021_evalA_predictions.npy": {
+      "path": "results/remediation/predictions/b11_corr_seed42_2021_evalA_predictions.npy",
+      "size_bytes": 171612128,
+      "sha256": "9310c67540ff8f85a4681f919eac0046dc7e0d8736190128678a620f8370d1ff"
+    },
+    "b11_corr_seed42_2021_full_year_predictions.npy": {
+      "path": "results/remediation/predictions/b11_corr_seed42_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "1c137fd6a038f5f04af9311defc9bda7bcaaa1e60458352d990806eb6d77a9eb"
+    },
+    "b1_corr_2019_evalA_predictions.npy": {
+      "path": "results/remediation/predictions/b1_corr_2019_evalA_predictions.npy",
+      "size_bytes": 171626108,
+      "sha256": "d2196aa7a5f7727e3ee4b6ce8c39b42a1faa17d1cc982de8ebd91dc520a8004f"
+    },
+    "b1_corr_2020_test_predictions.npy": {
+      "path": "results/remediation/predictions/b1_corr_2020_test_predictions.npy",
+      "size_bytes": 36093128,
+      "sha256": "98ab4d2afc4e896ec3e561616b4b4d5c5a3cbf04d1ff078daab7d0361ddc2def"
+    },
+    "b1_corr_2021_evalA_predictions.npy": {
+      "path": "results/remediation/predictions/b1_corr_2021_evalA_predictions.npy",
+      "size_bytes": 171612128,
+      "sha256": "f9d5beacc8e6cd8f87e77ad3fe68e9c494aad775053b53ac7504d91115e2a777"
+    },
+    "b1_corr_2021_full_year_predictions.npy": {
+      "path": "results/remediation/predictions/b1_corr_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "c6995a4a4150cae4c9c479b61d65930d5114f4bb3690aeebd9e62b1100378a1a"
+    },
+    "b8_frozen_2019_evalA_predictions.npy": {
+      "path": "results/remediation/predictions/b8_frozen_2019_evalA_predictions.npy",
+      "size_bytes": 171626108,
+      "sha256": "a3903cf3d2b48b845096a2ffa7038cae8571c71fc6a7580b35d3a481be313027"
+    },
+    "b8_frozen_2020_test_predictions.npy": {
+      "path": "results/remediation/predictions/b8_frozen_2020_test_predictions.npy",
+      "size_bytes": 36093128,
+      "sha256": "48a7a907a9f04c39bd8be6cfced1e6da6cc2074108c64f43a5dc2aff42da7ab4"
+    },
+    "b8_frozen_2021_evalA_predictions.npy": {
+      "path": "results/remediation/predictions/b8_frozen_2021_evalA_predictions.npy",
+      "size_bytes": 171612128,
+      "sha256": "a5685745969263935610dfb7a719f71b6c0144daf33e8945c39dc01807ac63e2"
+    },
+    "b8_frozen_2021_full_year_predictions.npy": {
+      "path": "results/remediation/predictions/b8_frozen_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "3da2255043fa86cbb4589b448daa5e86325674bdbc005ccd1cb470ef66d8cf46"
+    },
+    "b9_corr_seed42_2019_evalA_predictions.npy": {
+      "path": "results/remediation/predictions/b9_corr_seed42_2019_evalA_predictions.npy",
+      "size_bytes": 171626108,
+      "sha256": "d76cec3a6f4b73f882341e2539894f319b7fced5baa20c444649dbc2520b89e6"
+    },
+    "b9_corr_seed42_2020_test_predictions.npy": {
+      "path": "results/remediation/predictions/b9_corr_seed42_2020_test_predictions.npy",
+      "size_bytes": 36093128,
+      "sha256": "0bf8991e183f1794cdb10d4a59fd53b63ca6d209fda17f4c89872c7dae71c6e8"
+    },
+    "b9_corr_seed42_2021_evalA_predictions.npy": {
+      "path": "results/remediation/predictions/b9_corr_seed42_2021_evalA_predictions.npy",
+      "size_bytes": 171612128,
+      "sha256": "8630e2a77801258710b64f847507bf82aeeb53aad80dfc3ee7abeceef7180d43"
+    },
+    "b9_corr_seed42_2021_full_year_predictions.npy": {
+      "path": "results/remediation/predictions/b9_corr_seed42_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "bf63a8153d836983ef06a6500db1566e49eca24719ed76078eb747e3db339a34"
+    },
+    "hybrid_d1_corr_seed42_2019_evalA_predictions.npy": {
+      "path": "results/remediation/predictions/hybrid_d1_corr_seed42_2019_evalA_predictions.npy",
+      "size_bytes": 171626108,
+      "sha256": "79763df0620eabab369639ba1398bad0bd086b82d89ec80105565fffb7f79a90"
+    },
+    "hybrid_d1_corr_seed42_2020_test_predictions.npy": {
+      "path": "results/remediation/predictions/hybrid_d1_corr_seed42_2020_test_predictions.npy",
+      "size_bytes": 36093128,
+      "sha256": "6cd5b80dabc59cdee1e187b304f06c85fd6623656665cc06bf0fd9834e27811a"
+    },
+    "hybrid_d1_corr_seed42_2021_evalA_predictions.npy": {
+      "path": "results/remediation/predictions/hybrid_d1_corr_seed42_2021_evalA_predictions.npy",
+      "size_bytes": 171612128,
+      "sha256": "c5531f84a121c72ef547ae16f09b33dbb4d9ce67ed6dab754aea47ac593b0894"
+    },
+    "hybrid_d1_corr_seed42_2021_full_year_predictions.npy": {
+      "path": "results/remediation/predictions/hybrid_d1_corr_seed42_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "590b92166fab26ecaf03b56b458902b0f2147bc952fdac9e8800038e2ac949da"
+    }
+  },
+  "hybrid_d1_lineage": {
+    "architecture": "Depth-dependent convex blend of reference-free B8 and reference-anchored B10",
+    "parent_checkpoints": {
+      "b8_parent": {
+        "path": "results/exploratory/b8_checkpoint.pt",
+        "sha256": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+        "verified": true
+      },
+      "b10_parent": {
+        "path": "results/remediation/experiments/b10_corr_seed42_checkpoint.pt",
+        "sha256": "d7098cc6b507e2e4e387682d31fe56d9428454d3aaae807952d85bd9f4eb3e7f",
+        "seed": 42
+      }
+    },
+    "blending_formula": "y_hybrid(z) = alpha(z) * y_b8(z) + (1 - alpha(z)) * y_b10(z)",
+    "blending_coefficients_alpha": [
+      0.0,
+      0.0,
+      0.0,
+      0.20000000298023224,
+      0.5,
+      0.800000011920929,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "selection_split": "2020 Validation split (Days 259..306, Sept 16..Nov 1, 2020)",
+    "selection_metric": "Unweighted 15-depth RMSE on 2020 Validation set",
+    "validation_screening": {
+      "Candidate_A_B8_B9_hard": {
+        "source": "B9",
+        "alpha": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "val_unw_rmse": 0.818443
+      },
+      "Candidate_B_B8_B10_hard": {
+        "source": "B10",
+        "alpha": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "val_unw_rmse": 0.818087
+      },
+      "Candidate_D1_smooth_20_50m": {
+        "source": "B10",
+        "alpha": [
+          0.0,
+          0.0,
+          0.0,
+          0.20000000298023224,
+          0.5,
+          0.800000011920929,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "val_unw_rmse": 0.812482
+      },
+      "Candidate_D2_30m_75_25": {
+        "source": "B10",
+        "alpha": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.25,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "val_unw_rmse": 0.815932
+      }
+    },
+    "selected_candidate": "Candidate_D1_smooth_20_50m",
+    "validation_unw_rmse": 0.812482,
+    "blind_to_eval_sets": true
+  },
+  "multi_seed_by_horizon": {
+    "2020_test": {
+      "n_columns": 601550,
+      "b1_corr_unw_rmse": 1.258234,
+      "b8_frozen_unw_rmse": 0.979638,
+      "models": {
+        "B9_corr": {
+          "per_seed": {
+            "42": 0.867087,
+            "123": 0.870862,
+            "456": 0.860982
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.86631,
+          "three_seed_sample_std": 0.004986,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.867087,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "B10_corr": {
+          "per_seed": {
+            "42": 0.867169,
+            "123": 0.869895,
+            "456": 0.8608
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.865955,
+          "three_seed_sample_std": 0.004668,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.867169,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "Hybrid_D1_corr": {
+          "per_seed": {
+            "42": 0.792668,
+            "123": 0.80804,
+            "456": 0.80067
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.800459,
+          "three_seed_sample_std": 0.007688,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.792668,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "B11_corr": {
+          "per_seed": {
+            "42": 0.80154,
+            "123": 0.797263,
+            "456": 0.8069
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.801901,
+          "three_seed_sample_std": 0.004829,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.80154,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        }
+      }
+    },
+    "2019_evalA": {
+      "n_columns": 2860433,
+      "b1_corr_unw_rmse": 1.258866,
+      "b8_frozen_unw_rmse": 0.848411,
+      "models": {
+        "B9_corr": {
+          "per_seed": {
+            "42": 0.79936,
+            "123": 0.771711,
+            "456": 0.78355
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.784874,
+          "three_seed_sample_std": 0.013872,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.79936,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "B10_corr": {
+          "per_seed": {
+            "42": 0.798988,
+            "123": 0.771682,
+            "456": 0.784044
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.784905,
+          "three_seed_sample_std": 0.013673,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.798988,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "Hybrid_D1_corr": {
+          "per_seed": {
+            "42": 0.768329,
+            "123": 0.740316,
+            "456": 0.751452
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.753366,
+          "three_seed_sample_std": 0.014104,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.768329,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "B11_corr": {
+          "per_seed": {
+            "42": 0.777191,
+            "123": 0.7642,
+            "456": 0.760009
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.767133,
+          "three_seed_sample_std": 0.008959,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.777191,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        }
+      }
+    },
+    "2021_evalA": {
+      "n_columns": 2860200,
+      "b1_corr_unw_rmse": 1.364571,
+      "b8_frozen_unw_rmse": 0.815077,
+      "models": {
+        "B9_corr": {
+          "per_seed": {
+            "42": 0.832835,
+            "123": 0.811553,
+            "456": 0.814041
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.819476,
+          "three_seed_sample_std": 0.011636,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.832835,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "B10_corr": {
+          "per_seed": {
+            "42": 0.831097,
+            "123": 0.811743,
+            "456": 0.815282
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.819374,
+          "three_seed_sample_std": 0.010305,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.831097,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "Hybrid_D1_corr": {
+          "per_seed": {
+            "42": 0.796797,
+            "123": 0.776937,
+            "456": 0.779156
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.784297,
+          "three_seed_sample_std": 0.010882,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.796797,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "B11_corr": {
+          "per_seed": {
+            "42": 0.810199,
+            "123": 0.787705,
+            "456": 0.797559
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.798488,
+          "three_seed_sample_std": 0.011276,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.810199,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        }
+      }
+    },
+    "2021_full_year": {
+      "n_columns": 4142750,
+      "b1_corr_unw_rmse": 1.379591,
+      "b8_frozen_unw_rmse": 0.88735,
+      "models": {
+        "B9_corr": {
+          "per_seed": {
+            "42": 0.893609,
+            "123": 0.871411,
+            "456": 0.878097
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.881039,
+          "three_seed_sample_std": 0.011388,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.893609,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "B10_corr": {
+          "per_seed": {
+            "42": 0.892094,
+            "123": 0.871545,
+            "456": 0.878985
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.880875,
+          "three_seed_sample_std": 0.010404,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.892094,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "Hybrid_D1_corr": {
+          "per_seed": {
+            "42": 0.850118,
+            "123": 0.832945,
+            "456": 0.83853
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.840531,
+          "three_seed_sample_std": 0.00876,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.850118,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "B11_corr": {
+          "per_seed": {
+            "42": 0.869028,
+            "123": 0.839939,
+            "456": 0.84769
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.852219,
+          "three_seed_sample_std": 0.015064,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.869028,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        }
+      }
+    },
+    "2021_evalC_nov9_dec31": {
+      "n_columns": 601550,
+      "b1_corr_unw_rmse": 1.41023,
+      "b8_frozen_unw_rmse": 1.010002,
+      "models": {
+        "B9_corr": {
+          "per_seed": {
+            "42": 1.022306,
+            "123": 1.001568,
+            "456": 1.024127
+          },
+          "sample_count": 3,
+          "three_seed_mean": 1.016,
+          "three_seed_sample_std": 0.012532,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 1.022306,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "B10_corr": {
+          "per_seed": {
+            "42": 1.021405,
+            "123": 1.001611,
+            "456": 1.023994
+          },
+          "sample_count": 3,
+          "three_seed_mean": 1.01567,
+          "three_seed_sample_std": 0.012244,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 1.021405,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "Hybrid_D1_corr": {
+          "per_seed": {
+            "42": 0.963843,
+            "123": 0.956594,
+            "456": 0.975882
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.96544,
+          "three_seed_sample_std": 0.009743,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.963843,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        },
+        "B11_corr": {
+          "per_seed": {
+            "42": 0.994555,
+            "123": 0.940183,
+            "456": 0.94331
+          },
+          "sample_count": 3,
+          "three_seed_mean": 0.959349,
+          "three_seed_sample_std": 0.030529,
+          "primary_selected_seed": 42,
+          "primary_seed_val": 0.994555,
+          "reporting_status": "Seed 42 was reported in master performance tables; 3-seed mean is distinct"
+        }
+      }
+    }
+  },
+  "master_table_provenance": {
+    "2020_test::B9_corr": {
+      "reported_in_master_table": 0.867087,
+      "source_seed": 42,
+      "three_seed_mean": 0.86631,
+      "three_seed_std": 0.004986,
+      "discrepancy_if_described_as_mean": 0.000777
+    },
+    "2020_test::B10_corr": {
+      "reported_in_master_table": 0.867169,
+      "source_seed": 42,
+      "three_seed_mean": 0.865955,
+      "three_seed_std": 0.004668,
+      "discrepancy_if_described_as_mean": 0.001214
+    },
+    "2020_test::Hybrid_D1_corr": {
+      "reported_in_master_table": 0.792668,
+      "source_seed": 42,
+      "three_seed_mean": 0.800459,
+      "three_seed_std": 0.007688,
+      "discrepancy_if_described_as_mean": -0.007791
+    },
+    "2020_test::B11_corr": {
+      "reported_in_master_table": 0.80154,
+      "source_seed": 42,
+      "three_seed_mean": 0.801901,
+      "three_seed_std": 0.004829,
+      "discrepancy_if_described_as_mean": -0.000361
+    },
+    "2019_evalA::B9_corr": {
+      "reported_in_master_table": 0.79936,
+      "source_seed": 42,
+      "three_seed_mean": 0.784874,
+      "three_seed_std": 0.013872,
+      "discrepancy_if_described_as_mean": 0.014486
+    },
+    "2019_evalA::B10_corr": {
+      "reported_in_master_table": 0.798988,
+      "source_seed": 42,
+      "three_seed_mean": 0.784905,
+      "three_seed_std": 0.013673,
+      "discrepancy_if_described_as_mean": 0.014083
+    },
+    "2019_evalA::Hybrid_D1_corr": {
+      "reported_in_master_table": 0.768329,
+      "source_seed": 42,
+      "three_seed_mean": 0.753366,
+      "three_seed_std": 0.014104,
+      "discrepancy_if_described_as_mean": 0.014963
+    },
+    "2019_evalA::B11_corr": {
+      "reported_in_master_table": 0.777191,
+      "source_seed": 42,
+      "three_seed_mean": 0.767133,
+      "three_seed_std": 0.008959,
+      "discrepancy_if_described_as_mean": 0.010058
+    },
+    "2021_evalA::B9_corr": {
+      "reported_in_master_table": 0.832835,
+      "source_seed": 42,
+      "three_seed_mean": 0.819476,
+      "three_seed_std": 0.011636,
+      "discrepancy_if_described_as_mean": 0.013359
+    },
+    "2021_evalA::B10_corr": {
+      "reported_in_master_table": 0.831097,
+      "source_seed": 42,
+      "three_seed_mean": 0.819374,
+      "three_seed_std": 0.010305,
+      "discrepancy_if_described_as_mean": 0.011723
+    },
+    "2021_evalA::Hybrid_D1_corr": {
+      "reported_in_master_table": 0.796797,
+      "source_seed": 42,
+      "three_seed_mean": 0.784297,
+      "three_seed_std": 0.010882,
+      "discrepancy_if_described_as_mean": 0.0125
+    },
+    "2021_evalA::B11_corr": {
+      "reported_in_master_table": 0.810199,
+      "source_seed": 42,
+      "three_seed_mean": 0.798488,
+      "three_seed_std": 0.011276,
+      "discrepancy_if_described_as_mean": 0.011711
+    },
+    "2021_full_year::B9_corr": {
+      "reported_in_master_table": 0.893609,
+      "source_seed": 42,
+      "three_seed_mean": 0.881039,
+      "three_seed_std": 0.011388,
+      "discrepancy_if_described_as_mean": 0.01257
+    },
+    "2021_full_year::B10_corr": {
+      "reported_in_master_table": 0.892094,
+      "source_seed": 42,
+      "three_seed_mean": 0.880875,
+      "three_seed_std": 0.010404,
+      "discrepancy_if_described_as_mean": 0.011219
+    },
+    "2021_full_year::Hybrid_D1_corr": {
+      "reported_in_master_table": 0.850118,
+      "source_seed": 42,
+      "three_seed_mean": 0.840531,
+      "three_seed_std": 0.00876,
+      "discrepancy_if_described_as_mean": 0.009587
+    },
+    "2021_full_year::B11_corr": {
+      "reported_in_master_table": 0.869028,
+      "source_seed": 42,
+      "three_seed_mean": 0.852219,
+      "three_seed_std": 0.015064,
+      "discrepancy_if_described_as_mean": 0.016809
+    },
+    "2021_evalC_nov9_dec31::B9_corr": {
+      "reported_in_master_table": 1.022306,
+      "source_seed": 42,
+      "three_seed_mean": 1.016,
+      "three_seed_std": 0.012532,
+      "discrepancy_if_described_as_mean": 0.006306
+    },
+    "2021_evalC_nov9_dec31::B10_corr": {
+      "reported_in_master_table": 1.021405,
+      "source_seed": 42,
+      "three_seed_mean": 1.01567,
+      "three_seed_std": 0.012244,
+      "discrepancy_if_described_as_mean": 0.005735
+    },
+    "2021_evalC_nov9_dec31::Hybrid_D1_corr": {
+      "reported_in_master_table": 0.963843,
+      "source_seed": 42,
+      "three_seed_mean": 0.96544,
+      "three_seed_std": 0.009743,
+      "discrepancy_if_described_as_mean": -0.001597
+    },
+    "2021_evalC_nov9_dec31::B11_corr": {
+      "reported_in_master_table": 0.994555,
+      "source_seed": 42,
+      "three_seed_mean": 0.959349,
+      "three_seed_std": 0.030529,
+      "discrepancy_if_described_as_mean": 0.035206
+    }
+  },
+  "critical_provenance_finding": "CRITICAL FINDING: Every single number in the master performance table and corrected four-model depth metrics corresponds to SEED 42, NOT the three-seed average. The 3-seed mean actually yields slightly better RMSE for Hybrid D1 (e.g., 0.8405 deg C vs 0.8501 deg C on 2021 Full Year; 0.7534 deg C vs 0.7683 deg C on 2019 Eval A). All future publications must explicitly label these as Seed 42 with 3-seed variance reported."
+}
