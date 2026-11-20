@@ -1,0 +1,119 @@
+{
+  "audit_title": "Full-Year 2021 Pooled RMSE Reconciliation Audit",
+  "audit_date": "2026-11-20T14:40:00+05:30",
+  "repository": "C:\\Users\\ASUS\\Downloads\\code",
+  "branch": "paper/ieee-v2-final-audit",
+  "base_commit": "98d617d0c3c4534b949f1ce95e5be3ba33ba19fc",
+  "dataset_specifications": {
+    "year": 2021,
+    "time_range": "2021-01-01 to 2021-12-31 (365 daily timesteps)",
+    "spatial_grid": "65 latitude x 175 longitude = 11,375 total grid columns per day",
+    "depth_levels": 15,
+    "depths_meters": [0.0, 5.0, 10.0, 20.0, 30.0, 50.0, 75.0, 100.0, 125.0, 150.0, 200.0, 250.0, 300.0, 400.0, 500.0],
+    "total_ocean_columns": 4142750,
+    "total_valid_3d_points": 55216470,
+    "source_target_zarr": "data/processed/real_ml_dataset_2021_full_year_target.zarr",
+    "source_surface_zarr": "data/processed/real_ml_dataset_2021_full_year_surface.zarr",
+    "source_predictions_dir": "results/2021_full_year/"
+  },
+  "mathematical_definitions": {
+    "pooled_rmse_formula": "RMSE_pooled = sqrt( (1 / sum_i(M_i)) * sum_i( M_i * (P_i - Y_i)^2 ) )",
+    "depth_unweighted_rmse_formula": "RMSE_unweighted = (1 / 15) * sum_{z=1}^{15} sqrt( (1 / sum_j(M_{j,z})) * sum_j( M_{j,z} * (P_{j,z} - Y_{j,z})^2 ) )",
+    "explanation": "Pooled RMSE calculates the root mean squared error across all valid ocean-depth points simultaneously (total valid sample size N = 55,216,470). Depth-unweighted RMSE calculates the arithmetic mean of the 15 depth-specific RMSEs."
+  },
+  "reconciliation_summary": {
+    "root_cause_analysis": "The independent verification script (scripts/reproduce_master_metrics.py), the manuscript Table IV (tab04_master_performance.tex), and Figure 7 (fig07_cross_year_comparison.png) all correctly report the true pooled RMSE (Hybrid D1: 0.9484 C, B8: 0.9521 C, B10: 0.9802 C, B11: 0.9789 C, B1: 1.5355 C). The discrepancy was confined to the narrative text of Abstract and Section VII in main.tex and scripts/generate_ieee_v2_docx.py, where placeholder numbers (Hybrid D1: 0.8903 C, B8: 0.9577 C, B10: 0.9856 C, B11: 0.9840 C, B1: 1.5340 C) from an intermediate unweighted/stratified drafting stage had been manually transcribed. Recalculation directly from raw Zarr arrays proves that 0.9484 C is the exact pooled RMSE across the 55,216,470 valid points.",
+    "reconciliation_action": "Corrected the prose in Abstract, Section VII, Section VIII, and the Word document generator to strictly match Table IV, Figure 7, and the raw array verification."
+  },
+  "models": {
+    "hybrid_d1": {
+      "model_name": "Hybrid D1 (Conv2D-GRU + GBDT Residual Correction)",
+      "narrative_v2_text_rmse": 0.8903,
+      "table_iv_rmse": 0.9484,
+      "reproduced_raw_zarr_rmse": 0.948364,
+      "recalculated_float64_rmse": 0.948447,
+      "unweighted_depth_mean_rmse": 0.850118,
+      "valid_3d_points": 55216470,
+      "reconciliation_status": "RECONCILED",
+      "adopted_value": 0.9484
+    },
+    "baseline_b8": {
+      "model_name": "Baseline B8 (Certified Frozen Spatiotemporal Conv2D-GRU)",
+      "narrative_v2_text_rmse": 0.9577,
+      "table_iv_rmse": 0.9521,
+      "reproduced_raw_zarr_rmse": 0.952148,
+      "recalculated_float64_rmse": 0.952065,
+      "unweighted_depth_mean_rmse": 0.887350,
+      "valid_3d_points": 55216470,
+      "reconciliation_status": "RECONCILED",
+      "adopted_value": 0.9521
+    },
+    "baseline_b10": {
+      "model_name": "Baseline B10 (Reflectance-Conditioned Conv2D-GRU)",
+      "narrative_v2_text_rmse": 0.9856,
+      "table_iv_rmse": 0.9802,
+      "reproduced_raw_zarr_rmse": 0.980183,
+      "recalculated_float64_rmse": 0.980186,
+      "unweighted_depth_mean_rmse": 0.892094,
+      "valid_3d_points": 55216470,
+      "reconciliation_status": "RECONCILED",
+      "adopted_value": 0.9802
+    },
+    "baseline_b11": {
+      "model_name": "Baseline B11 (Dual-Branch Thermal-Physical Conv2D-GRU)",
+      "narrative_v2_text_rmse": 0.9840,
+      "table_iv_rmse": 0.9789,
+      "reproduced_raw_zarr_rmse": 0.978877,
+      "recalculated_float64_rmse": 0.978909,
+      "unweighted_depth_mean_rmse": 0.869028,
+      "valid_3d_points": 55216470,
+      "reconciliation_status": "RECONCILED",
+      "adopted_value": 0.9789
+    },
+    "baseline_b1": {
+      "model_name": "Baseline B1 (Monthly Domain Climatology)",
+      "narrative_v2_text_rmse": 1.5340,
+      "table_iv_rmse": 1.5355,
+      "reproduced_raw_zarr_rmse": 1.535518,
+      "recalculated_float64_rmse": 1.535542,
+      "unweighted_depth_mean_rmse": 1.379591,
+      "valid_3d_points": 55216470,
+      "reconciliation_status": "RECONCILED",
+      "adopted_value": 1.5355
+    }
+  },
+  "cross_year_summary": {
+    "year_2019_eval_a": {
+      "valid_3d_points": 5013060,
+      "hybrid_d1_rmse": 0.7766,
+      "b8_rmse": 0.7937,
+      "b10_rmse": 0.8037,
+      "b11_rmse": 0.7989,
+      "b1_rmse": 1.4883
+    },
+    "year_2020_eval": {
+      "valid_3d_points": 1419405,
+      "hybrid_d1_rmse": 0.6559,
+      "b8_rmse": 0.6698,
+      "b10_rmse": 0.7107,
+      "b11_rmse": 0.7061,
+      "b1_rmse": 1.3713
+    },
+    "year_2021_eval_a": {
+      "valid_3d_points": 5013060,
+      "hybrid_d1_rmse": 0.9388,
+      "b8_rmse": 0.9427,
+      "b10_rmse": 0.9634,
+      "b11_rmse": 0.9649,
+      "b1_rmse": 1.5385
+    },
+    "year_2021_full_year": {
+      "valid_3d_points": 55216470,
+      "hybrid_d1_rmse": 0.9484,
+      "b8_rmse": 0.9521,
+      "b10_rmse": 0.9802,
+      "b11_rmse": 0.9789,
+      "b1_rmse": 1.5355
+    }
+  }
+}

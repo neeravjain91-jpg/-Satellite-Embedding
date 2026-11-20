@@ -8,11 +8,11 @@
 \hline\hline
 \textbf{Manuscript Finding / Claim} & \textbf{Quantitative Evidence} & \textbf{Underlying Data Artifact} & \textbf{Verification Audit Check} \\
 \hline
-Hybrid D1 overall prospective lead & $0.8501^\circ\mathrm{C}$ unw. RMSE (365 d) & \texttt{hybrid\_d1\_corr\_seed42\_2021\_full\_year} & Recalculated from raw Zarrs; diff $< 10^{-14}$. \\
+Hybrid D1 2021 temporal-transfer lead & $0.8501^\circ\mathrm{C}$ unw.~($0.9484^\circ\mathrm{C}$ pooled) & \texttt{hybrid\_d1\_corr\_seed42\_2021\_full\_year} & Recalculated from raw Zarrs; diff $< 10^{-14}$. \\
 Baseline B8 thermocline superiority & $1.3160^\circ\mathrm{C}$ vs $1.3627^\circ\mathrm{C}$ (50--200 m) & \texttt{b8\_frozen\_2021\_full\_year\_predictions.npy} & Baroclinic altimetric pycnocline tracking. \\
-Deep-ocean reference stabilization & $0.4679^\circ\mathrm{C}$ vs $0.6447^\circ\mathrm{C}$ (300--1000 m) & \texttt{b10\_corr\_seed42\_2021\_full\_year\_predictions} & Anchoring prevents variance inflation. \\
+Deep-ocean reference stabilization & $0.4679^\circ\mathrm{C}$ vs $0.6447^\circ\mathrm{C}$ (300--500 m) & \texttt{b10\_corr\_seed42\_2021\_full\_year\_predictions} & Anchoring prevents variance inflation. \\
 Elimination of coordinate serialization defect & 0 active fallbacks across 12,038 ocean columns & \texttt{climatology\_check.json} & Verified bijective index re-synthesis ($0.0\,\mu\mathrm{K}$ diff). \\
-In-situ TEOS-10 ARGO observational lead & $0.9507^\circ\mathrm{C}$ point RMSE (34,334 matchups) & \texttt{argo\_comparison\_matrix.json} & Reconciled 35,521 ERDDAP records; $gsw$ v3.6.23. \\
+In-situ TEOS-10 ARGO observational lead & $0.9507^\circ\mathrm{C}$ point RMSE (34,334 matchups) & \texttt{argo\_comparison\_matrix.json} & Reconciled across 2,675 profiles and 67 floats; $gsw$ v3.6.23. \\
 Statistically significant float-clustered lead & $\Delta = -0.0797^\circ\mathrm{C}$, $p_{\mathrm{holm}}=0.0345$ & \texttt{bootstrap\_reproduction.json} & Cluster-bootstrapped over $G=67$ floats ($m=69$). \\
 \hline\hline
 \end{tabular}

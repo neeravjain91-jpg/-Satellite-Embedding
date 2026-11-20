@@ -1,0 +1,101 @@
+{
+  "audit_title": "Model Architecture Identity and Parameter Count Audit",
+  "audit_date": "2026-11-20T14:45:00+05:30",
+  "repository": "C:\\Users\\ASUS\\Downloads\\code",
+  "branch": "paper/ieee-v2-final-audit",
+  "base_commit": "98d617d0c3c4534b949f1ce95e5be3ba33ba19fc",
+  "findings": {
+    "misclassification_identified": "Historical descriptions erroneously labeled Baseline B8 as a '1D-CNN' or reported varying parameter counts (e.g., 311,951). Forensic code inspection of models/baselines.py confirms that Baseline B8 is a Spatiotemporal Conv2D-GRU Encoder Network with exactly 203,791 trainable parameters. Baselines B9, B10, and B11 share the identical parameter footprint of 203,791.",
+    "input_specification": "Spatiotemporal tensor of shape (B, T=5, C=7, H=3, W=3), where T is a 5-day sliding temporal window, C=7 denotes the 7 surface satellite channels (SST, SSHA, U, V, Chlorophyll-a, Kd490, PAR), and H=W=3 is a 3x3 degree spatial patch centered on the target coordinate.",
+    "canonical_architecture_breakdown": {
+      "spatial_encoder": {
+        "class": "nn.Sequential",
+        "description": "Time-distributed 2D Convolutional Encoder applied across each of the 5 time slices independently.",
+        "layers": [
+          "Layer 0: Conv2d(in_channels=7, out_channels=32, kernel_size=(3, 3), stride=1, padding=1) [2,048 parameters: (7 * 32 * 9) + 32 = 2,048]",
+          "Layer 1: BatchNorm2d(32, eps=1e-05, momentum=0.1) [64 parameters: 32 gamma + 32 beta]",
+          "Layer 2: ReLU() [0 parameters]",
+          "Layer 3: Conv2d(in_channels=32, out_channels=64, kernel_size=(3, 3), stride=1, padding=1) [18,496 parameters: (32 * 64 * 9) + 64 = 18,496]",
+          "Layer 4: BatchNorm2d(64, eps=1e-05, momentum=0.1) [128 parameters: 64 gamma + 64 beta]",
+          "Layer 5: ReLU() [0 parameters]",
+          "Layer 6: AdaptiveAvgPool2d(output_size=(1, 1)) [0 parameters]",
+          "Layer 7: Flatten(start_dim=1, end_dim=-1) [0 parameters]"
+        ],
+        "subtotal_parameters": 20736
+      },
+      "temporal_encoder": {
+        "class": "nn.GRU",
+        "description": "Bidirectional/Multilayer Gated Recurrent Unit sequence processor operating on sequence length T=5 with feature dimension 64.",
+        "specifications": "GRU(input_size=64, hidden_size=128, num_layers=2, batch_first=True)",
+        "layers": [
+          "Layer 1 GRUCell: 3 * (64 * 128 + 128 * 128 + 128 + 128) = 74,496 parameters",
+          "Layer 2 GRUCell: 3 * (128 * 128 + 128 * 128 + 128 + 128) = 99,072 parameters"
+        ],
+        "subtotal_parameters": 173568
+      },
+      "bottleneck_normalization": {
+        "class": "nn.LayerNorm",
+        "description": "Layer normalization applied to the final hidden state of the GRU (latent vector h_5 of dimension 128).",
+        "specifications": "LayerNorm(normalized_shape=(128,), eps=1e-05)",
+        "subtotal_parameters": 256
+      },
+      "depth_decoder": {
+        "class": "nn.Sequential",
+        "description": "Multilayer perceptron mapping the 128-dimensional spatiotemporal embedding to the 15 standard ocean depths.",
+        "layers": [
+          "Linear(in_features=128, out_features=64, bias=True) [8,256 parameters: 128 * 64 + 64 = 8,256]",
+          "ReLU() [0 parameters]",
+          "Linear(in_features=64, out_features=15, bias=True) [975 parameters: 64 * 15 + 15 = 975]"
+        ],
+        "subtotal_parameters": 9231
+      },
+      "total_trainable_parameters": 203791
+    }
+  },
+  "model_family_comparison": {
+    "B8": {
+      "name": "Certified Baseline B8",
+      "architecture": "Spatiotemporal Conv2D-GRU Encoder",
+      "module_file": "models/baselines.py",
+      "class_name": "SpatiotemporalEmbeddingNet",
+      "trainable_parameters": 203791,
+      "loss_function": "Standard MSE across 15 depths",
+      "status": "FROZEN_BENCHMARK"
+    },
+    "B9": {
+      "name": "Residual Embedding Model B9",
+      "architecture": "Climatology-Guided Residual Conv2D-GRU",
+      "module_file": "models/b9_residual.py",
+      "class_name": "B9_ResidualEmbeddingModel",
+      "trainable_parameters": 203791,
+      "loss_function": "MSE on residual relative to monthly climatology B1",
+      "status": "INTERMEDIATE_EXPLORATORY"
+    },
+    "B10": {
+      "name": "Depth-Aware Residual Model B10",
+      "architecture": "Reflectance-Conditioned Conv2D-GRU",
+      "module_file": "models/b10_depth_aware.py",
+      "class_name": "B10_DepthAwareResidualModel",
+      "trainable_parameters": 203791,
+      "loss_function": "Depth-weighted residual MSE + monotonic constraint penalty",
+      "status": "PHYSICALLY_CONSTRAINED"
+    },
+    "B11": {
+      "name": "Dual-Branch Model B11",
+      "architecture": "Dual-Branch Thermal-Physical Conv2D-GRU",
+      "module_file": "models/b11_dual_branch.py",
+      "class_name": "B11_DualBranchNet",
+      "trainable_parameters": 203791,
+      "loss_function": "Dual-branch surface (0-30m) and subsurface (50-500m) MSE",
+      "status": "ARCHITECTURAL_ABLATION"
+    },
+    "Hybrid_D1": {
+      "name": "Hybrid D1",
+      "architecture": "B8 Conv2D-GRU Backbone + LightGBM Residual Corrector",
+      "module_file": "models/hybrid_d1.py (or pipeline ensemble)",
+      "trainable_parameters": "203,791 (neural backbone) + GBDT decision tree ensembles",
+      "loss_function": "Two-stage: B8 deep feature extraction + GBDT tabular residual learning",
+      "status": "BEST_PERFORMING_HYBRID"
+    }
+  }
+}

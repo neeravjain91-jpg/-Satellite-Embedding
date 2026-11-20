@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  20 NOV 2026 14:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  20 NOV 2026 15:16
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -481,10 +481,7 @@ misspelled it (e.g., `\hobx'), type `I' and the correct
 spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
-
-Underfull \vbox (badness 1024) has occurred while \output is active []
-
- [1{c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}
+[1{c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
 
 ] (./tables/tab01_datasets.tex
@@ -633,11 +630,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 15--15
  []
 
 
-Underfull \hbox (badness 2469) in paragraph at lines 15--16
-[]|\OT1/ptm/m/n/8 (+20) Calendar-matched prospec-tive out-of-
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 16--16
 []|\OT1/ptm/m/n/8 (+20) 2021-01-01 to
  []
@@ -652,29 +644,39 @@ Overfull \hbox (5.55359pt too wide) in paragraph at lines 7--20
  [][] 
  []
 
-) [4 <./figures/fig02_satellite_pipeline.pdf> <./figures/fig04_climatology_diagnostic.pdf>]
-Overfull \hbox (0.92862pt too wide) in paragraph at lines 194--195
-[]\OT1/ptm/b/n/10 (-20) 2021 Full Year\OT1/ptm/m/n/10 (-20) : Jan-uary 1 to De-cem-ber 31, 2021 (Days 0--
- []
-
-(./tables/tab03_model_architectures.tex
+) [4 <./figures/fig02_satellite_pipeline.pdf> <./figures/fig04_climatology_diagnostic.pdf>] (./tables/tab03_model_architectures.tex
 Underfull \hbox (badness 3568) in paragraph at lines 11--11
 []|\OT1/ptm/m/n/8 (+20) Lat, Lon, Depth,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 12--12
-[]|\OT1/ptm/m/n/8 (+20) Surface satel-lite
+Underfull \hbox (badness 1721) in paragraph at lines 12--12
+[]|$\OT1/cmr/m/n/8 5 \OMS/cmsy/m/n/8 ^^B \OT1/cmr/m/n/8 7 \OMS/cmsy/m/n/8 ^^B \OT1/cmr/m/n/8 3 \OMS/cmsy/m/n/8 ^^B \OT1/cmr/m/n/8 3$
  []
 
 
-Underfull \hbox (badness 7099) in paragraph at lines 12--13
-[]|\OT1/ptm/m/n/8 (+20) Certified frozen check-
+Underfull \hbox (badness 2626) in paragraph at lines 12--12
+\OT1/ptm/m/n/8 (+20) patch (7 satel-lite
  []
 
 
-Underfull \hbox (badness 4060) in paragraph at lines 13--13
-[]|\OT1/ptm/m/n/8 (+20) 4 Resid-ual Blocks (256
+Underfull \hbox (badness 10000) in paragraph at lines 12--13
+[]|\OT1/ptm/m/n/8 (+20) Certified frozen
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--13
+\OT1/ptm/m/n/8 (+20) bench-mark check-point
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+[]|\OT1/ptm/m/n/8 (+20) Climatology-Guided
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+[]|\OT1/ptm/m/n/8 (+20) Conv2D--GRU back-bone
  []
 
 
@@ -683,8 +685,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 14--14
  []
 
 
-Underfull \hbox (badness 2547) in paragraph at lines 14--14
-[]|\OT1/ptm/m/n/8 (+20) Satellite + Lo-cal
+Underfull \hbox (badness 3128) in paragraph at lines 15--15
+[]|\OT1/ptm/m/n/8 (+20) 203,791 (com-pos-
  []
 
 
@@ -699,7 +701,27 @@ Underfull \hbox (badness 10000) in paragraph at lines 15--16
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 16--16
-[]|\OT1/ptm/m/n/8 (+20) Dual par-al-lel branches
+[]|\OT1/ptm/m/n/8 (+20) Dual-Branch Thermal-
+ []
+
+
+Underfull \hbox (badness 1721) in paragraph at lines 16--16
+[]|$\OT1/cmr/m/n/8 5 \OMS/cmsy/m/n/8 ^^B \OT1/cmr/m/n/8 7 \OMS/cmsy/m/n/8 ^^B \OT1/cmr/m/n/8 3 \OMS/cmsy/m/n/8 ^^B \OT1/cmr/m/n/8 3$
+ []
+
+
+Underfull \hbox (badness 2626) in paragraph at lines 16--16
+\OT1/ptm/m/n/8 (+20) patch (7 satel-lite
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 16--16
+[]|\OT1/ptm/m/n/8 (+20) Conv2D--GRU back-bone
+ []
+
+
+Underfull \hbox (badness 2875) in paragraph at lines 16--16
+\OT1/ptm/m/n/8 (+20) + split sur-face/subsurface
  []
 
 
@@ -708,80 +730,78 @@ Underfull \hbox (badness 2903) in paragraph at lines 16--17
  []
 
 )
-<figures/fig03_model_architectures.pdf, id=380, 410.76382pt x 233.57663pt>
+<figures/fig03_model_architectures.pdf, id=380, 416.44913pt x 233.57663pt>
 File: figures/fig03_model_architectures.pdf Graphic file (type pdf)
 <use figures/fig03_model_architectures.pdf>
 Package pdftex.def Info: figures/fig03_model_architectures.pdf  used on input line 218.
-(pdftex.def)             Requested size: 252.0pt x 143.30127pt.
+(pdftex.def)             Requested size: 252.0pt x 141.34102pt.
  [5] (./tables/tab04_master_performance.tex
 Overfull \hbox (54.11635pt too wide) in paragraph at lines 7--34
  [][] 
  []
 
 )
-<figures/fig07_cross_year_comparison.pdf, id=402, 509.3887pt x 245.80269pt>
+<figures/fig07_cross_year_comparison.pdf, id=400, 509.3887pt x 245.80269pt>
 File: figures/fig07_cross_year_comparison.pdf Graphic file (type pdf)
 <use figures/fig07_cross_year_comparison.pdf>
-Package pdftex.def Info: figures/fig07_cross_year_comparison.pdf  used on input line 253.
+Package pdftex.def Info: figures/fig07_cross_year_comparison.pdf  used on input line 250.
 (pdftex.def)             Requested size: 252.0pt x 121.6033pt.
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 254.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 251.
  (c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-<figures/fig08_seed_level_variability.pdf, id=403, 509.4552pt x 235.05379pt>
+<figures/fig08_seed_level_variability.pdf, id=401, 509.4552pt x 235.05379pt>
 File: figures/fig08_seed_level_variability.pdf Graphic file (type pdf)
 <use figures/fig08_seed_level_variability.pdf>
-Package pdftex.def Info: figures/fig08_seed_level_variability.pdf  used on input line 260.
+Package pdftex.def Info: figures/fig08_seed_level_variability.pdf  used on input line 257.
 (pdftex.def)             Requested size: 252.0pt x 116.26768pt.
- [6 <./figures/fig03_model_architectures.pdf> <./figures/fig07_cross_year_comparison.pdf>]
-Underfull \hbox (badness 2726) in paragraph at lines 273--274
+ [6 <./figures/fig03_model_architectures.pdf>]
+Underfull \hbox (badness 2726) in paragraph at lines 270--271
 []\OT1/ptm/b/n/10 (+20) Baseline B1 (Cli-ma-tol-ogy) \OT1/ptm/m/n/10 (+20) ex-hibits se-vere er-rors
  []
 
 (./tables/tab05_depth_rmse.tex)
-<figures/fig06_depth_rmse_profiles.pdf, id=471, 509.31404pt x 267.22635pt>
+<figures/fig06_depth_rmse_profiles.pdf, id=447, 509.31404pt x 267.22635pt>
 File: figures/fig06_depth_rmse_profiles.pdf Graphic file (type pdf)
 <use figures/fig06_depth_rmse_profiles.pdf>
-Package pdftex.def Info: figures/fig06_depth_rmse_profiles.pdf  used on input line 284.
+Package pdftex.def Info: figures/fig06_depth_rmse_profiles.pdf  used on input line 281.
 (pdftex.def)             Requested size: 516.0pt x 270.73238pt.
+ [7 <./figures/fig07_cross_year_comparison.pdf> <./figures/fig08_seed_level_variability.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
  (./tables/tab06_layers_basins.tex)
-<figures/fig09_layer_error_decomposition.pdf, id=474, 509.3887pt x 238.76822pt>
+<figures/fig09_layer_error_decomposition.pdf, id=529, 509.3887pt x 238.76822pt>
 File: figures/fig09_layer_error_decomposition.pdf Graphic file (type pdf)
 <use figures/fig09_layer_error_decomposition.pdf>
-Package pdftex.def Info: figures/fig09_layer_error_decomposition.pdf  used on input line 301.
+Package pdftex.def Info: figures/fig09_layer_error_decomposition.pdf  used on input line 298.
 (pdftex.def)             Requested size: 252.0pt x 118.12321pt.
-<figures/fig10_subbasin_performance.pdf, id=475, 509.3887pt x 246.10336pt>
+<figures/fig10_subbasin_performance.pdf, id=530, 509.3887pt x 246.10336pt>
 File: figures/fig10_subbasin_performance.pdf Graphic file (type pdf)
 <use figures/fig10_subbasin_performance.pdf>
-Package pdftex.def Info: figures/fig10_subbasin_performance.pdf  used on input line 308.
+Package pdftex.def Info: figures/fig10_subbasin_performance.pdf  used on input line 305.
 (pdftex.def)             Requested size: 252.0pt x 121.75206pt.
- [7 <./figures/fig08_seed_level_variability.pdf>]
-<figures/fig05_argo_spatial_distribution.pdf, id=536, 509.35547pt x 245.97897pt>
+ [8 <./figures/fig06_depth_rmse_profiles.pdf>]
+<figures/fig05_argo_spatial_distribution.pdf, id=578, 509.35547pt x 245.97897pt>
 File: figures/fig05_argo_spatial_distribution.pdf Graphic file (type pdf)
 <use figures/fig05_argo_spatial_distribution.pdf>
-Package pdftex.def Info: figures/fig05_argo_spatial_distribution.pdf  used on input line 323.
+Package pdftex.def Info: figures/fig05_argo_spatial_distribution.pdf  used on input line 320.
 (pdftex.def)             Requested size: 252.0pt x 121.69803pt.
- (./tables/tab07_argo_qc_funnel.tex) (./tables/tab08_argo_three_way_matrix.tex) [8 <./figures/fig06_depth_rmse_profiles.pdf>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [9]
-Underfull \vbox (badness 2359) has occurred while \output is active []
-
-<figures/fig11_argo_representative_profiles.pdf, id=593, 508.66548pt x 281.39127pt>
+ (./tables/tab07_argo_qc_funnel.tex) (./tables/tab08_argo_three_way_matrix.tex) [9 <./figures/fig09_layer_error_decomposition.pdf> <./figures/fig10_subbasin_performance.pdf> <./figures/fig05_argo_spatial_distribution.pdf>]
+<figures/fig11_argo_representative_profiles.pdf, id=670, 508.66548pt x 281.39127pt>
 File: figures/fig11_argo_representative_profiles.pdf Graphic file (type pdf)
 <use figures/fig11_argo_representative_profiles.pdf>
-Package pdftex.def Info: figures/fig11_argo_representative_profiles.pdf  used on input line 362.
+Package pdftex.def Info: figures/fig11_argo_representative_profiles.pdf  used on input line 359.
 (pdftex.def)             Requested size: 252.0pt x 139.40718pt.
- [10 <./figures/fig09_layer_error_decomposition.pdf> <./figures/fig10_subbasin_performance.pdf> <./figures/fig05_argo_spatial_distribution.pdf> <./figures/fig11_argo_representative_profiles.pdf>] (./tables/tab09_mbb_bootstrap_tests.tex) (./tables/tab10_argo_float_cluster_bootstrap.tex)
-<figures/fig12_bootstrap_confidence_intervals.pdf, id=716, 509.03864pt x 238.89651pt>
+ [10] (./tables/tab09_mbb_bootstrap_tests.tex) (./tables/tab10_argo_float_cluster_bootstrap.tex)
+<figures/fig12_bootstrap_confidence_intervals.pdf, id=683, 509.03864pt x 238.89651pt>
 File: figures/fig12_bootstrap_confidence_intervals.pdf Graphic file (type pdf)
 <use figures/fig12_bootstrap_confidence_intervals.pdf>
-Package pdftex.def Info: figures/fig12_bootstrap_confidence_intervals.pdf  used on input line 381.
+Package pdftex.def Info: figures/fig12_bootstrap_confidence_intervals.pdf  used on input line 378.
 (pdftex.def)             Requested size: 252.0pt x 118.26689pt.
- [11 <./figures/fig12_bootstrap_confidence_intervals.pdf>] (./tables/tab11_claim_traceability_matrix.tex
+ [11 <./figures/fig11_argo_representative_profiles.pdf> <./figures/fig12_bootstrap_confidence_intervals.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ (./tables/tab11_claim_traceability_matrix.tex
 Overfull \hbox (41.91727pt too wide) in paragraph at lines 11--11
 []|\OT1/pcr/m/n/8 hybrid_d1_corr_seed42_2021_full_year| 
  []
@@ -831,10 +851,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 16--16
 []|$\OT1/cmr/m/n/8 ^^A = \OMS/cmsy/m/n/8 ^^@\OT1/cmr/m/n/8 0\OML/cmm/m/it/8 :\OT1/cmr/m/n/8 0797[]C$\OT1/ptm/m/n/8 (+20) ,
  []
 
-) [12] (./main.bbl
-Underfull \vbox (badness 1314) has occurred while \output is active []
+) [12]
+Underfull \hbox (badness 1472) in paragraph at lines 429--430
+\OT1/ptm/m/n/10 (+20) ($\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 9484[][]$ \OT1/ptm/m/n/10 (+20) pooled RMSE) on 2021 Full Year and
+ []
 
- [13]) [14
+(./main.bbl [13]) [14
 
 ] (./main.aux)
  ***********
@@ -842,18 +864,18 @@ LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: BEFB8D038B8C0B83533A653EC3CA3B4D;8607.
+(rerunfilecheck)             Checksum: DEF18F5173E9186C3E196938C3409050;8607.
  ) 
 Here is how much of TeX's memory you used:
- 14284 strings out of 468979
- 233124 string characters out of 5452708
- 724227 words of memory out of 5000000
+ 14293 strings out of 468979
+ 233207 string characters out of 5452708
+ 717173 words of memory out of 5000000
  42560 multiletter control sequences out of 15000+600000
- 693998 words of font info for 436 fonts, out of 8000000 for 9000
+ 694346 words of font info for 442 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 74i,12n,79p,2727b,607s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,12n,79p,2888b,610s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/Users/ASUS/AppData/Local/Programs/TinyTeX/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (14 pages, 1202856 bytes).
+Output written on main.pdf (14 pages, 1210871 bytes).
 PDF statistics:
  933 PDF objects out of 1000 (max. 8388607)
  674 compressed objects within 7 object streams

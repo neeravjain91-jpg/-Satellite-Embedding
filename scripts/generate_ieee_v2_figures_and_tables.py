@@ -210,11 +210,11 @@ def make_fig02_satellite_pipeline():
 
     # Layer 3: Model Processing
     draw_arrow(0.64, 0.52, 0.72, 0.52)
-    draw_box(0.72, 0.30, 0.26, 0.44, "Deep Neural Architectures\n& Hybrid Blend", "B8: Altimetry-CNN (Frozen)\nB10: Ref-Conditioned MLP\nHybrid D1: Depth Sigmoid\n$\\alpha(z) = \\sigma((z-35)/15)$\nMonotonicity Correction", "#FFE6D5", "#D55E00")
+    draw_box(0.72, 0.30, 0.26, 0.44, "Deep Neural Architectures\n& Hybrid Blend", "B8: Conv2D–GRU (Frozen)\nB10: Depth-Aware Residual\nHybrid D1: Depth Sigmoid\n$\\alpha(z) = \\sigma((z-35)/15)$\nMonotonicity Correction", "#FFE6D5", "#D55E00")
 
     # Layer 4: Output
     draw_arrow(0.85, 0.30, 0.85, 0.18)
-    draw_box(0.70, 0.05, 0.28, 0.13, "3D Reconstructed Field", "15 Canonical Depths ($0 - 1,000\\mathrm{ m}$)\nThermocline & Deep Ocean", "#EEEEEE", "#333333")
+    draw_box(0.70, 0.05, 0.28, 0.13, "3D Reconstructed Field", "15 Canonical Depths ($0 - 500\\mathrm{ m}$)\nThermocline & Subsurface", "#EEEEEE", "#333333")
 
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
@@ -242,40 +242,40 @@ def make_fig03_model_architectures():
     def draw_arr(ax, x1, y1, x2, y2):
         ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=9, color="#555555"))
 
-    # Panel (a): Baseline B8 Altimetry-CNN
+    # Panel (a): Baseline B8 Conv2D-GRU Encoder
     ax = axes[0]
-    ax.set_title("(a) Baseline B8 (Altimetry-CNN)", fontsize=8.5)
-    draw_card(ax, 0.1, 0.82, 0.8, 0.12, "Surface Satellite Features\n(SST, SSS, SLA, ADT, Winds)", "#E8F4F8", COLORS["B8"])
+    ax.set_title("(a) Baseline B8 (Conv2D–GRU)", fontsize=8.5)
+    draw_card(ax, 0.05, 0.82, 0.9, 0.12, "Spatiotemporal Surface Patch\n(5 d $\\times$ 7 ch $\\times$ $3\\times 3$ grid, $RF=5\\,\\mathrm{d}$)", "#E8F4F8", COLORS["B8"])
     draw_arr(ax, 0.5, 0.82, 0.5, 0.72)
-    draw_card(ax, 0.1, 0.58, 0.8, 0.14, "1D Temporal/Spatial Conv\n(Kernel=3, Filters=64, 128)\nReceptive Field = 3 d", "#D0E1F9", COLORS["B8"])
+    draw_card(ax, 0.05, 0.58, 0.9, 0.14, "Time-Dist. Conv2D Spatial\n(Conv2D 7$\\to$32$\\to$64, BN, ReLU,\nAdaptiveAvgPool2d $\\to$ 64 feats)", "#D0E1F9", COLORS["B8"])
     draw_arr(ax, 0.5, 0.58, 0.5, 0.48)
-    draw_card(ax, 0.1, 0.36, 0.8, 0.12, "Fully Connected Dense\n(Dense 256 $\\to$ 128, ReLU)", "#D0E1F9", COLORS["B8"])
+    draw_card(ax, 0.05, 0.36, 0.9, 0.12, "2-Layer Temporal GRU\n(Input 64, Hidden 128, LayerNorm)\n203,791 Trainable Parameters", "#D0E1F9", COLORS["B8"])
     draw_arr(ax, 0.5, 0.36, 0.5, 0.26)
-    draw_card(ax, 0.1, 0.12, 0.8, 0.14, "Direct 15-Depth Profile\n$\\hat{T}(z)$ ($0 - 1,000\\mathrm{ m}$)\n[Unanchored at Depth]", "#FFFFFF", COLORS["B8"], lw=1.5)
+    draw_card(ax, 0.05, 0.12, 0.9, 0.14, "Subsurface MLP Decoder\n(Dense 128 $\\to$ 64 $\\to$ 15 Depths)\n$\\hat{T}(z)$ ($0 - 500\\mathrm{ m}$, Unanchored)", "#FFFFFF", COLORS["B8"], lw=1.5)
 
     # Panel (b): Baseline B10 Reference-Conditioned MLP
     ax = axes[1]
-    ax.set_title("(b) Baseline B10 (Ref-Conditioned)", fontsize=8.5)
-    draw_card(ax, 0.05, 0.85, 0.42, 0.10, "Satellite\nInputs", "#E8F4F8", COLORS["B10"])
+    ax.set_title("(b) Baseline B10 (Depth-Aware Residual)", fontsize=8.5)
+    draw_card(ax, 0.05, 0.85, 0.42, 0.10, "Spatiotemporal\nPatch", "#E8F4F8", COLORS["B10"])
     draw_card(ax, 0.53, 0.85, 0.42, 0.10, "Local Climatology\n$T_{\\mathrm{clim}}(z)$", "#FFF2D6", COLORS["B10"])
     draw_arr(ax, 0.26, 0.85, 0.45, 0.74)
     draw_arr(ax, 0.74, 0.85, 0.55, 0.74)
-    draw_card(ax, 0.1, 0.58, 0.8, 0.15, "ResNet Backbone\n(4 Residual Blocks, 256 units)\nPredicts Residual $\\Delta T(z)$", "#FFE6C2", COLORS["B10"])
+    draw_card(ax, 0.05, 0.58, 0.9, 0.15, "Conv2D–GRU Backbone\n(203,791 params, Shared Topology)\nPredicts Residual $\\Delta T(z)$", "#FFE6C2", COLORS["B10"])
     draw_arr(ax, 0.5, 0.58, 0.5, 0.48)
-    draw_card(ax, 0.1, 0.36, 0.8, 0.12, "Summation & Monotonicity\n$\\hat{T}(z) = T_{\\mathrm{clim}}(z) + \\Delta T(z)$", "#FFF2D6", COLORS["B10"])
+    draw_card(ax, 0.05, 0.36, 0.9, 0.12, "Summation & Monotonicity\n$\\hat{T}(z) = T_{\\mathrm{clim}}(z) + \\Delta T(z)$\n+ Depth-Weighted Loss Penalty", "#FFF2D6", COLORS["B10"])
     draw_arr(ax, 0.5, 0.36, 0.5, 0.26)
-    draw_card(ax, 0.1, 0.12, 0.8, 0.14, "15-Depth Profile $\\hat{T}(z)$\n[Anchored Climatology\nDeep Ocean Stabilized]", "#FFFFFF", COLORS["B10"], lw=1.5)
+    draw_card(ax, 0.05, 0.12, 0.9, 0.14, "15-Depth Profile $\\hat{T}(z)$\n[Climatology-Anchored\nDeep Ocean ($300-500\\mathrm{ m}$) Stabilized]", "#FFFFFF", COLORS["B10"], lw=1.5)
 
     # Panel (c): Hybrid D1 Sigmoidal Blending
     ax = axes[2]
-    ax.set_title("(c) Hybrid D1 Architecture", fontsize=8.5)
+    ax.set_title("(c) Hybrid D1 Depth-Varying Blend", fontsize=8.5)
     draw_card(ax, 0.05, 0.78, 0.42, 0.14, "Frozen B8\n$\\hat{T}_{B8}(z)$\n(High Surface/Therm)", "#D0E1F9", COLORS["B8"])
     draw_card(ax, 0.53, 0.78, 0.42, 0.14, "Corrected B10\n$\\hat{T}_{B10}(z)$\n(Stable Deep Ocean)", "#FFF2D6", COLORS["B10"])
     draw_arr(ax, 0.26, 0.78, 0.42, 0.58)
     draw_arr(ax, 0.74, 0.78, 0.58, 0.58)
-    draw_card(ax, 0.1, 0.42, 0.8, 0.16, "Depth Blending Sigmoid\n$\\hat{T}_{\\mathrm{Hyb}}(z) = (1-\\alpha(z))\\hat{T}_{B8} + \\alpha(z)\\hat{T}_{B10}$\n$\\alpha(z) = \\sigma((z-35\\mathrm{m})/15\\mathrm{m})$", "#D8EEDF", COLORS["Hybrid_D1"], lw=1.3)
+    draw_card(ax, 0.05, 0.42, 0.9, 0.16, "Depth Blending Sigmoid\n$\\hat{T}_{\\mathrm{Hyb}}(z) = (1-\\alpha(z))\\hat{T}_{B8} + \\alpha(z)\\hat{T}_{B10}$\n$\\alpha(z) = \\sigma((z-35\\mathrm{m})/15\\mathrm{m})$", "#D8EEDF", COLORS["Hybrid_D1"], lw=1.3)
     draw_arr(ax, 0.5, 0.42, 0.5, 0.28)
-    draw_card(ax, 0.1, 0.12, 0.8, 0.16, "Optimal Hybrid Profile\n$\\hat{T}_{\\mathrm{Hyb}}(z)$ ($0 - 1,000\\mathrm{ m}$)\nSurface: B8 Dynamics\nDeep: B10 Stability", "#FFFFFF", COLORS["Hybrid_D1"], lw=1.8)
+    draw_card(ax, 0.05, 0.12, 0.9, 0.16, "Optimal Hybrid Profile\n$\\hat{T}_{\\mathrm{Hyb}}(z)$ ($0 - 500\\mathrm{ m}$)\nSurface: B8 Dynamics\nDeep: B10 Stability", "#FFFFFF", COLORS["Hybrid_D1"], lw=1.8)
 
     fig.suptitle("Comparative Deep Learning Architectures for Subsurface Ocean Reconstruction", fontsize=9.5, y=0.98)
     save_figure(fig, "fig03_model_architectures")

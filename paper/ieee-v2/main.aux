@@ -61,14 +61,14 @@
 \@writefile{toc}{\contentsline {section}{\numberline {VI}Comparative Model Architectures}{5}{section.6}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Neural Network Architecture Specifications, Receptive Fields, and Trainable Parameter Counts}}{6}{table.3}\protected@file@percent }
 \newlabel{tab:architectures}{{III}{6}{Neural Network Architecture Specifications, Receptive Fields, and Trainable Parameter Counts}{table.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Detailed schematic of comparative deep learning architectures. (a) Baseline B8 Altimetry-CNN with 1D temporal/vertical convolutions. (b) Baseline B10 Reference-Conditioned ResNet MLP with physical monotonicity constraint. (c) Hybrid D1 Depth-Varying Sigmoidal Blending combining B8 (surface/thermocline) and B10 (deep ocean).}}{6}{figure.4}\protected@file@percent }
-\newlabel{fig:model_architectures}{{4}{6}{Detailed schematic of comparative deep learning architectures. (a) Baseline B8 Altimetry-CNN with 1D temporal/vertical convolutions. (b) Baseline B10 Reference-Conditioned ResNet MLP with physical monotonicity constraint. (c) Hybrid D1 Depth-Varying Sigmoidal Blending combining B8 (surface/thermocline) and B10 (deep ocean)}{figure.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Cross-year performance comparison across all five evaluation horizons. (a) Unweighted 15-depth RMSE (°C). (b) Pooled 3D volumetric RMSE (°C). Hybrid D1 consistently achieves the lowest reconstruction error across all horizons.}}{6}{figure.5}\protected@file@percent }
-\newlabel{fig:cross_year}{{5}{6}{Cross-year performance comparison across all five evaluation horizons. (a) Unweighted 15-depth RMSE (°C). (b) Pooled 3D volumetric RMSE (°C). Hybrid D1 consistently achieves the lowest reconstruction error across all horizons}{figure.5}{}}
-\newlabel{eq:hybrid_blend}{{17}{6}{Comparative Model Architectures}{equation.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Detailed schematic of comparative deep learning architectures. (a) Baseline B8 Conv2D--GRU Encoder with time-distributed 2D spatial convolution and 2-layer temporal GRU sequence bottleneck. (b) Baseline B10 Reference-Conditioned Conv2D--GRU with physical monotonicity constraint and depth-weighted loss. (c) Hybrid D1 Depth-Varying Sigmoidal Blending combining B8 (surface/thermocline) and B10 (deep ocean).}}{6}{figure.4}\protected@file@percent }
+\newlabel{fig:model_architectures}{{4}{6}{Detailed schematic of comparative deep learning architectures. (a) Baseline B8 Conv2D--GRU Encoder with time-distributed 2D spatial convolution and 2-layer temporal GRU sequence bottleneck. (b) Baseline B10 Reference-Conditioned Conv2D--GRU with physical monotonicity constraint and depth-weighted loss. (c) Hybrid D1 Depth-Varying Sigmoidal Blending combining B8 (surface/thermocline) and B10 (deep ocean)}{figure.4}{}}
+\newlabel{eq:hybrid_blend}{{16}{6}{Comparative Model Architectures}{equation.16}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Multi-Seed Protocol}{6}{subsection.6.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Master Cross-Year Reconstruction Performance Matrix Across All Five Evaluation Horizons}}{7}{table.4}\protected@file@percent }
 \newlabel{tab:master_performance}{{IV}{7}{Master Cross-Year Reconstruction Performance Matrix Across All Five Evaluation Horizons}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Cross-year performance comparison across all five evaluation horizons. (a) Unweighted 15-depth RMSE (°C). (b) Pooled 3D volumetric RMSE (°C). Hybrid D1 consistently achieves the lowest reconstruction error across all horizons.}}{7}{figure.5}\protected@file@percent }
+\newlabel{fig:cross_year}{{5}{7}{Cross-year performance comparison across all five evaluation horizons. (a) Unweighted 15-depth RMSE (°C). (b) Pooled 3D volumetric RMSE (°C). Hybrid D1 consistently achieves the lowest reconstruction error across all horizons}{figure.5}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Multi-seed optimization stability across Seeds 42, 123, 456, showing 3-seed mean and sample standard deviation bars ($s \in [0.0047, 0.0151]^\circ \text  {C}$).}}{7}{figure.6}\protected@file@percent }
 \newlabel{fig:seed_variability}{{6}{7}{Multi-seed optimization stability across Seeds 42, 123, 456, showing 3-seed mean and sample standard deviation bars ($s \in [0.0047, 0.0151]^\circ \text {C}$)}{figure.6}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VII}Results}{7}{section.7}\protected@file@percent }
@@ -77,46 +77,45 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-C}}Vertical Depth Breakdown and Thermocline Performance}{7}{subsection.7.3}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Vertical Depth-Wise Temperature RMSE ($^\circ \mathrm  {C}$) Across All 15 Canonical Depths ($0$ to $1,000\,\mathrm  {m}$)}}{8}{table.5}\protected@file@percent }
 \newlabel{tab:depth_rmse}{{V}{8}{Vertical Depth-Wise Temperature RMSE ($^\circ \mathrm {C}$) Across All 15 Canonical Depths ($0$ to $1,000\,\mathrm {m}$)}{table.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Vertical depth-wise temperature RMSE profiles ($0\text  {--}1,000\,\text  {m}$) across (a) 2020 Test (53 d), (b) 2019 Eval A (252 d), and (c) 2021 Full Year (365 d). Shaded bands demarcate the Surface ($0\text  {--}30\,\text  {m}$), Thermocline ($50\text  {--}200\,\text  {m}$), and Deep Ocean ($300\text  {--}1,000\,\text  {m}$). Note Baseline B8's superior performance in the thermocline and reference-conditioned stabilization at depth.}}{8}{figure.7}\protected@file@percent }
-\newlabel{fig:depth_rmse}{{7}{8}{Vertical depth-wise temperature RMSE profiles ($0\text {--}1,000\,\text {m}$) across (a) 2020 Test (53 d), (b) 2019 Eval A (252 d), and (c) 2021 Full Year (365 d). Shaded bands demarcate the Surface ($0\text {--}30\,\text {m}$), Thermocline ($50\text {--}200\,\text {m}$), and Deep Ocean ($300\text {--}1,000\,\text {m}$). Note Baseline B8's superior performance in the thermocline and reference-conditioned stabilization at depth}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Vertical depth-wise temperature RMSE profiles ($0\text  {--}500\,\text  {m}$) across (a) 2020 Test (53 d), (b) 2019 Eval A (252 d), and (c) 2021 Full Year (365 d). Shaded bands demarcate the Surface ($0\text  {--}30\,\text  {m}$), Thermocline ($50\text  {--}200\,\text  {m}$), and Deep Ocean ($300\text  {--}500\,\text  {m}$). Note Baseline B8's superior performance in the thermocline and reference-conditioned stabilization at depth.}}{8}{figure.7}\protected@file@percent }
+\newlabel{fig:depth_rmse}{{7}{8}{Vertical depth-wise temperature RMSE profiles ($0\text {--}500\,\text {m}$) across (a) 2020 Test (53 d), (b) 2019 Eval A (252 d), and (c) 2021 Full Year (365 d). Shaded bands demarcate the Surface ($0\text {--}30\,\text {m}$), Thermocline ($50\text {--}200\,\text {m}$), and Deep Ocean ($300\text {--}500\,\text {m}$). Note Baseline B8's superior performance in the thermocline and reference-conditioned stabilization at depth}{figure.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-D}}Sub-Basin Error Disparity (Arabian Sea vs. Bay of Bengal)}{8}{subsection.7.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {VIII}TEOS-10 ARGO Observational Evaluation}{8}{section.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-A}}Strict Quality Control Funnel}{8}{subsection.8.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Vertical Stratification and Sub-Basin Performance Breakdown Across Key Horizons}}{9}{table.6}\protected@file@percent }
 \newlabel{tab:layers_basins}{{VI}{9}{Vertical Stratification and Sub-Basin Performance Breakdown Across Key Horizons}{table.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces In-Situ ARGO Quality Control Selection Funnel and Collocation Statistics (TEOS-10 Strict QC)}}{9}{table.7}\protected@file@percent }
-\newlabel{tab:argo_qc_funnel}{{VII}{9}{In-Situ ARGO Quality Control Selection Funnel and Collocation Statistics (TEOS-10 Strict QC)}{table.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Three-Way Separated ARGO Observational Evaluation Matrix (TEOS-10 Strict QC)}}{9}{table.8}\protected@file@percent }
-\newlabel{tab:argo_three_way}{{VIII}{9}{Three-Way Separated ARGO Observational Evaluation Matrix (TEOS-10 Strict QC)}{table.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Vertical layer error decomposition across (a) Surface ($0\text  {--}30\,\text  {m}$), (b) Thermocline ($50\text  {--}200\,\text  {m}$), and (c) Deep Ocean ($300\text  {--}1,000\,\text  {m}$) for 2020 Test, 2019 Eval A, and 2021 Full Year.}}{9}{figure.8}\protected@file@percent }
+\newlabel{fig:layer_decomposition}{{8}{9}{Vertical layer error decomposition across (a) Surface ($0\text {--}30\,\text {m}$), (b) Thermocline ($50\text {--}200\,\text {m}$), and (c) Deep Ocean ($300\text {--}1,000\,\text {m}$) for 2020 Test, 2019 Eval A, and 2021 Full Year}{figure.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Sub-basin error disparity on 2021 Full Year. (a) Arabian Sea ($\leq 77.5^\circ \text  {E}$), where Hybrid D1 leads. (b) Bay of Bengal ($> 77.5^\circ \text  {E}$), where Baseline B8 achieves superior reconstruction due to complex salinity stratification.}}{9}{figure.9}\protected@file@percent }
+\newlabel{fig:subbasin_performance}{{9}{9}{Sub-basin error disparity on 2021 Full Year. (a) Arabian Sea ($\leq 77.5^\circ \text {E}$), where Hybrid D1 leads. (b) Bay of Bengal ($> 77.5^\circ \text {E}$), where Baseline B8 achieves superior reconstruction due to complex salinity stratification}{figure.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Spatial distribution of strictly quality-controlled in-situ ARGO profiling float casts across the North Indian Ocean for (a) 2021 Full Year (2,675 profiles, 67 floats) and (b) 2019 Eval A (2,560 profiles, 113 floats).}}{9}{figure.10}\protected@file@percent }
+\newlabel{fig:argo_spatial}{{10}{9}{Spatial distribution of strictly quality-controlled in-situ ARGO profiling float casts across the North Indian Ocean for (a) 2021 Full Year (2,675 profiles, 67 floats) and (b) 2019 Eval A (2,560 profiles, 113 floats)}{figure.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}TEOS-10 ARGO Observational Evaluation}{9}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-A}}Strict Quality Control Funnel}{9}{subsection.8.1}\protected@file@percent }
 \citation{mcdougall2011gsw}
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Vertical layer error decomposition across (a) Surface ($0\text  {--}30\,\text  {m}$), (b) Thermocline ($50\text  {--}200\,\text  {m}$), and (c) Deep Ocean ($300\text  {--}1,000\,\text  {m}$) for 2020 Test, 2019 Eval A, and 2021 Full Year.}}{10}{figure.8}\protected@file@percent }
-\newlabel{fig:layer_decomposition}{{8}{10}{Vertical layer error decomposition across (a) Surface ($0\text {--}30\,\text {m}$), (b) Thermocline ($50\text {--}200\,\text {m}$), and (c) Deep Ocean ($300\text {--}1,000\,\text {m}$) for 2020 Test, 2019 Eval A, and 2021 Full Year}{figure.8}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Sub-basin error disparity on 2021 Full Year. (a) Arabian Sea ($\leq 77.5^\circ \text  {E}$), where Hybrid D1 leads. (b) Bay of Bengal ($> 77.5^\circ \text  {E}$), where Baseline B8 achieves superior reconstruction due to complex salinity stratification.}}{10}{figure.9}\protected@file@percent }
-\newlabel{fig:subbasin_performance}{{9}{10}{Sub-basin error disparity on 2021 Full Year. (a) Arabian Sea ($\leq 77.5^\circ \text {E}$), where Hybrid D1 leads. (b) Bay of Bengal ($> 77.5^\circ \text {E}$), where Baseline B8 achieves superior reconstruction due to complex salinity stratification}{figure.9}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Spatial distribution of strictly quality-controlled in-situ ARGO profiling float casts across the North Indian Ocean for (a) 2021 Full Year (2,675 profiles, 67 floats) and (b) 2019 Eval A (2,560 profiles, 113 floats).}}{10}{figure.10}\protected@file@percent }
-\newlabel{fig:argo_spatial}{{10}{10}{Spatial distribution of strictly quality-controlled in-situ ARGO profiling float casts across the North Indian Ocean for (a) 2021 Full Year (2,675 profiles, 67 floats) and (b) 2019 Eval A (2,560 profiles, 113 floats)}{figure.10}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Objective median-RMSE in-situ ARGO vertical temperature profile comparisons for (a) Arabian Sea (Float 2902277, 2021-06-30, 19.26°N, 68.77°E) and (b) Bay of Bengal (Float 2902680, 2021-08-08, 9.24°N, 88.17°E). Profiles were selected by a predeclared objective rule minimizing $|RMSE(B8) - \text  {median}(RMSE(B8))|$.}}{10}{figure.11}\protected@file@percent }
-\newlabel{fig:argo_profiles}{{11}{10}{Objective median-RMSE in-situ ARGO vertical temperature profile comparisons for (a) Arabian Sea (Float 2902277, 2021-06-30, 19.26°N, 68.77°E) and (b) Bay of Bengal (Float 2902680, 2021-08-08, 9.24°N, 88.17°E). Profiles were selected by a predeclared objective rule minimizing $|RMSE(B8) - \text {median}(RMSE(B8))|$}{figure.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces In-Situ ARGO Quality Control Selection Funnel and Collocation Statistics (TEOS-10 Strict QC)}}{10}{table.7}\protected@file@percent }
+\newlabel{tab:argo_qc_funnel}{{VII}{10}{In-Situ ARGO Quality Control Selection Funnel and Collocation Statistics (TEOS-10 Strict QC)}{table.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Three-Way Separated ARGO Observational Evaluation Matrix (TEOS-10 Strict QC)}}{10}{table.8}\protected@file@percent }
+\newlabel{tab:argo_three_way}{{VIII}{10}{Three-Way Separated ARGO Observational Evaluation Matrix (TEOS-10 Strict QC)}{table.8}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-B}}TEOS-10 Thermodynamic Harmonization}{10}{subsection.8.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-C}}Three-Way Separated Comparison Matrix}{10}{subsection.8.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-D}}Objective Representative Profiles}{10}{subsection.8.4}\protected@file@percent }
 \citation{kunsch1989bootstrap,politis1994stationary}
 \citation{holm1979bonferroni}
-\citation{thadathil2007barrier}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Objective median-RMSE in-situ ARGO vertical temperature profile comparisons for (a) Arabian Sea (Float 2902277, 2021-06-30, 19.26°N, 68.77°E) and (b) Bay of Bengal (Float 2902680, 2021-08-08, 9.24°N, 88.17°E). Profiles were selected by a predeclared objective rule minimizing $|RMSE(B8) - \text  {median}(RMSE(B8))|$.}}{11}{figure.11}\protected@file@percent }
+\newlabel{fig:argo_profiles}{{11}{11}{Objective median-RMSE in-situ ARGO vertical temperature profile comparisons for (a) Arabian Sea (Float 2902277, 2021-06-30, 19.26°N, 68.77°E) and (b) Bay of Bengal (Float 2902680, 2021-08-08, 9.24°N, 88.17°E). Profiles were selected by a predeclared objective rule minimizing $|RMSE(B8) - \text {median}(RMSE(B8))|$}{figure.11}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Bootstrap paired difference distributions ($\Delta \text  {RMSE} = \text  {Model} - \text  {B8}$) with 95\% confidence intervals across (a) 2021 Full Year Circular MBB (7-d blocks), (b) 2021 Float-Clustered ARGO ($G=67$ floats), and (c) 2019 Float-Clustered ARGO ($G=113$ floats). Asterisks denote significance under Holm-Bonferroni FWER control ($p < 0.05$).}}{11}{figure.12}\protected@file@percent }
 \newlabel{fig:bootstrap_ci}{{12}{11}{Bootstrap paired difference distributions ($\Delta \text {RMSE} = \text {Model} - \text {B8}$) with 95\% confidence intervals across (a) 2021 Full Year Circular MBB (7-d blocks), (b) 2021 Float-Clustered ARGO ($G=67$ floats), and (c) 2019 Float-Clustered ARGO ($G=113$ floats). Asterisks denote significance under Holm-Bonferroni FWER control ($p < 0.05$)}{figure.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-D}}Objective Representative Profiles}{11}{subsection.8.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {IX}Statistical Analysis}{11}{section.9}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-A}}Resampling Design and Hypothesis Testing}{11}{subsection.9.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-B}}Multiple Testing Corrections across the 69-Test Family}{11}{subsection.9.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-C}}Degeneracy in 53-Day Testing with 14-Day Blocks}{11}{subsection.9.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {X}Physical Interpretation}{11}{section.10}\protected@file@percent }
+\citation{thadathil2007barrier}
 \citation{schott2001monsoon}
 \@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Circular Moving-Block Bootstrap (MBB) Hypothesis Tests for Temporal Domain Generalization ($m=69$)}}{12}{table.9}\protected@file@percent }
 \newlabel{tab:mbb_bootstrap}{{IX}{12}{Circular Moving-Block Bootstrap (MBB) Hypothesis Tests for Temporal Domain Generalization ($m=69$)}{table.9}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {X}{\ignorespaces Float-Clustered In-Situ ARGO Bootstrap Hypothesis Tests ($G$ Independent Float Clusters)}}{12}{table.10}\protected@file@percent }
 \newlabel{tab:argo_cluster_bootstrap}{{X}{12}{Float-Clustered In-Situ ARGO Bootstrap Hypothesis Tests ($G$ Independent Float Clusters)}{table.10}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {XI}Limitations}{12}{section.11}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {XII}Conclusion and Future Work}{12}{section.12}\protected@file@percent }
 \bibstyle{IEEEtran}
 \bibdata{references}
 \bibcite{roemmich2019argo}{1}
@@ -133,6 +132,10 @@
 \bibcite{thadathil2007barrier}{12}
 \bibcite{ali2004subsurface}{13}
 \bibcite{su2018jgr}{14}
+\@writefile{lot}{\contentsline {table}{\numberline {XI}{\ignorespaces Scientific Claim-Evidence Traceability and Verification Cross-Reference Matrix}}{13}{table.11}\protected@file@percent }
+\newlabel{tab:traceability}{{XI}{13}{Scientific Claim-Evidence Traceability and Verification Cross-Reference Matrix}{table.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {XII}Conclusion and Future Work}{13}{section.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{13}{section*.2}\protected@file@percent }
 \bibcite{lu2019clustering}{15}
 \bibcite{han2019cnn}{16}
 \bibcite{su2021lstm}{17}
@@ -140,9 +143,6 @@
 \bibcite{lellouche2021glorys12}{19}
 \bibcite{mcdougall2011gsw}{20}
 \bibcite{kunsch1989bootstrap}{21}
-\@writefile{lot}{\contentsline {table}{\numberline {XI}{\ignorespaces Scientific Claim-Evidence Traceability and Verification Cross-Reference Matrix}}{13}{table.11}\protected@file@percent }
-\newlabel{tab:traceability}{{XI}{13}{Scientific Claim-Evidence Traceability and Verification Cross-Reference Matrix}{table.11}{}}
-\@writefile{toc}{\contentsline {section}{References}{13}{section*.1}\protected@file@percent }
 \bibcite{politis1994stationary}{22}
 \bibcite{holm1979bonferroni}{23}
 \gdef \@abspage@last{14}

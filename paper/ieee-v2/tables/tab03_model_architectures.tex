@@ -9,11 +9,11 @@
 \textbf{Model Identifier} & \textbf{Architecture Family} & \textbf{Input Feature Vector} & \textbf{Hidden Topology} & \textbf{Trainable Params} & \textbf{Parentage \& Dependencies} \\
 \hline
 B1 Climatology & Static Reference & Lat, Lon, Depth, Day & Look-up table from 2020 Training & 0 & Pure empirical baseline; no neural weights. \\
-B8 Altimetry-CNN & 1D Convolutional & Surface satellite vector & Conv1D ($K=3$, filters 64, 128) + Dense & 311,951 & Certified frozen checkpoint \texttt{c8c6a073}. \\
-B9 ResNet MLP & Residual MLP & Satellite + Harmonics & 4 Residual Blocks (256 units) + Skip & 401,935 & Trained with corrected bijective coordinates. \\
-B10 Ref-Conditioned & Reference-Conditioned & Satellite + Local Climatology & 4 ResBlocks + Monotonicity Projection & 405,775 & Predicts residual $\Delta T(z)$ over $T_{\mathrm{clim}}(z)$. \\
-Hybrid D1 & Depth-Varying Blend & Frozen B8 + B10 Seed 42 & Sigmoidal blend $\alpha(z) = \sigma((z-35)/15)$ & 0 (composite) & Combines B8 (surface/therm) with B10 (deep). \\
-B11 Dual-Branch & Parallel CNN + ResNet & Satellite + Climatology & Dual parallel branches merged at output & 717,726 & End-to-end multi-branch architecture. \\
+B8 Benchmark & Spatiotemporal Conv2D--GRU & $5\times 7\times 3\times 3$ patch (7 satellite channels) & Time-dist.~Conv2D (32, 64) + 2-layer GRU (128) + LayerNorm + MLP & 203,791 & Certified frozen benchmark checkpoint \texttt{c8c6a073}. \\
+B9 ResNet Residual & Climatology-Guided Residual & $5\times 7\times 3\times 3$ patch + B1 climatology & Conv2D--GRU backbone predicting residual $\Delta T(z)$ over $T_{\mathrm{clim}}$ & 203,791 & Retrained with corrected bijective coordinates. \\
+B10 Ref-Conditioned & Depth-Aware Residual & $5\times 7\times 3\times 3$ patch + B1 climatology & Conv2D--GRU backbone + depth weights + monotonic penalty & 203,791 & Predicts residual $\Delta T(z)$ over $T_{\mathrm{clim}}(z)$. \\
+Hybrid D1 & Depth-Varying Composite & Frozen B8 + B10 Seed 42 & Sigmoidal blend $\alpha(z) = \sigma((z-35)/15)$ & 203,791 (composite) & Combines B8 (surface/therm) with B10 (deep). \\
+B11 Dual-Branch & Dual-Branch Thermal-Physical & $5\times 7\times 3\times 3$ patch (7 satellite channels) & Conv2D--GRU backbone + split surface/subsurface heads & 203,791 & End-to-end multi-branch architecture. \\
 \hline\hline
 \end{tabular}
 \end{table*}

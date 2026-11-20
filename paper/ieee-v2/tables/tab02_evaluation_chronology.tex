@@ -11,10 +11,10 @@
 2020 Training & 2020-01-01 to 2020-09-08 & 252 d & 3,033,576 & Mutually exclusive & In-sample parameter optimization. Zero test exposure. \\
 2020 Validation & 2020-09-15 to 2020-11-01 & 47 d & 565,786 & Mutually exclusive & Hyperparameter tuning; selection of Hybrid D1 sigmoid $\alpha(z)$. \\
 2020 Test & 2020-11-09 to 2020-12-31 & 53 d & 638,014 & Mutually exclusive & In-year seasonal holdout. Note: 4-block degeneracy at $L=14\,\mathrm{d}$. \\
-2019 Eval A (Retrospective) & 2019-01-01 to 2019-09-09 & 252 d & 2,860,084 & Mutually exclusive & Retrospective out-of-year domain generalization benchmark. \\
-2021 Eval A (Prospective) & 2021-01-01 to 2021-09-09 & 252 d & 2,860,084 & Strict subset of Full Year & Calendar-matched prospective out-of-year evaluation. \\
-2021 Full Year & 2021-01-01 to 2021-12-31 & 365 d & 4,142,750 & Parent interval & Complete annual cycle; authoritative out-of-year benchmark. \\
-2021 Late-Year (Eval C) & 2021-11-09 to 2021-12-31 & 53 d & 601,550 & Strict subset of Full Year & Calendar-matched to 2020 Test. Not a blind holdout (pre-exposed). \\
+2019 Eval A (Prior Year) & 2019-01-01 to 2019-09-09 & 252 d & 2,860,084 & Mutually exclusive & Prior-year domain generalization benchmark (IOD+ event). \\
+2021 Eval A (Calendar Match) & 2021-01-01 to 2021-09-09 & 252 d & 2,860,084 & Strict subset of Full Year & Calendar-matched out-of-year transfer evaluation. Note: Nested subset of 2021 Full Year; not an independent replication. \\
+2021 Full Year & 2021-01-01 to 2021-12-31 & 365 d & 4,142,750 & Parent interval & Later-year temporal-transfer evaluation using the complete 2021 calendar year. Primary comprehensive benchmark. \\
+2021 Late-Year (Eval C) & 2021-11-09 to 2021-12-31 & 53 d & 601,550 & Strict subset of Full Year & Separately reported late-year 2021 evaluation period calendar-matched to 2020 Test season. Pre-exposed in full-year analysis; not a blind holdout. \\
 \hline\hline
 \end{tabular}
 \end{table*}

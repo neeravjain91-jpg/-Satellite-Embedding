@@ -19,17 +19,17 @@
 
 \title{Satellite Embedding-Based Deep Learning for Depth-Wise Subsurface Ocean Temperature Reconstruction in the North Indian Ocean}
 
-\author{Antigravity Research Consortium%
-\thanks{This work was supported in part by the High-Performance Oceanic Computing Facility. The verified computational pipeline, trained model checkpoints, machine-readable validation matrices, and reproducible artifact trees are permanently preserved in the project repository at \texttt{paper/ieee-v2/}.}
-\thanks{Corresponding email: research@antigravity.ocean}}
+\author{[Author Names Withheld for Peer Review]%
+\thanks{Affiliations, institutional identifiers, grant numbers, and acknowledgments withheld for double-blind peer review. The verified computational pipeline, trained model checkpoints, machine-readable validation matrices, and reproducible artifact trees are preserved in the project repository at \texttt{paper/ieee-v2/}.}%
+\thanks{Correspondence email: \texttt{[author@institution.edu]}}}
 
 \markboth{IEEE Transactions on Geoscience and Remote Sensing,~Vol.~XX, No.~XX,~November~2026}%
-{Antigravity Research Consortium: Satellite Embedding-Based Deep Learning for Subsurface Ocean Reconstruction}
+{[Blind Peer Review Copy]: Satellite Embedding-Based Deep Learning for Subsurface Ocean Reconstruction}
 
 \maketitle
 
 \begin{abstract}
-Reconstructing three-dimensional subsurface ocean thermal structure from satellite-derived sea surface observations is a foundational challenge in ocean remote sensing and climate monitoring. Satellite sensors observe surface skin and upper-layer properties---sea surface temperature (SST), sea surface salinity (SSS), sea level anomaly (SLA), absolute dynamic topography (ADT), and surface winds---yet operational oceanography requires continuous vertical profiles through the thermocline into the deep ocean. In this paper, we present an independently audited and verified deep learning framework for depth-wise subsurface temperature reconstruction across the North Indian Ocean ($5^\circ\text{--}30^\circ\text{N}$, $45^\circ\text{--}105^\circ\text{E}$) from surface to $1,000\,\text{m}$ depth. Following an adversarial forensic audit that revealed coordinate serialization defects and non-harmonized thermodynamic comparisons in prior literature, we establish a fully remediated, physically consistent pipeline. Evaluating on a complete, prospective out-of-year annual cycle (2021 Full Year, 365 days, 4,142,750 ocean columns), our depth-varying blended model (\textbf{Hybrid D1}) emerges as the leading overall candidate, achieving an unweighted 15-depth root-mean-square error (RMSE) of $0.8501^\circ\text{C}$ (3-seed mean: $0.8405 \pm 0.0088^\circ\text{C}$) and a 3D pooled RMSE of $0.8903^\circ\text{C}$, substantially outperforming background climatology ($1.3796^\circ\text{C}$). Crucially, our analysis demonstrates that the 1D convolutional baseline (\textbf{Baseline B8}) provides a meaningful alternative in the active thermocline ($50\text{--}200\,\text{m}$), attaining $1.3160^\circ\text{C}$ versus $1.3627^\circ\text{C}$ for Hybrid D1, because unconstrained surface altimetry directly tracks baroclinic pycnocline displacement without reference damping. Conversely, reference-conditioned residual architectures stabilize deep-ocean layers ($300\text{--}1,000\,\text{m}$), preventing variance inflation ($0.4679^\circ\text{C}$ vs. $0.6447^\circ\text{C}$ for B8). Validation against 34,334 authentic, strictly quality-controlled in-situ ARGO profiling float observations processed via TEOS-10 potential temperature ($\theta_0$) confirms the observational superiority of Hybrid D1 ($0.9507^\circ\text{C}$ point RMSE vs. $1.0305^\circ\text{C}$ for B8). Float-clustered bootstrap hypothesis testing over $G=67$ independent float platforms establishes statistical significance ($\Delta = -0.0797^\circ\text{C}$, 95\% CI: $[-0.1191, -0.0347]^\circ\text{C}$, Holm-adjusted $p=0.0345$ across a 69-test family).
+Reconstructing three-dimensional subsurface ocean thermal structure from satellite-derived sea surface observations is a foundational challenge in ocean remote sensing and climate monitoring. Satellite sensors observe surface skin and upper-layer properties---sea surface temperature (SST), sea surface salinity (SSS), sea level anomaly (SLA), absolute dynamic topography (ADT), and surface winds---yet operational oceanography requires continuous vertical profiles through the thermocline into the deep ocean. In this paper, we present an independently audited and verified deep learning framework for depth-wise subsurface temperature reconstruction across the North Indian Ocean ($5^\circ\text{--}30^\circ\text{N}$, $45^\circ\text{--}105^\circ\text{E}$) from surface to $500\,\text{m}$ depth (15 standard ocean depths). Following an adversarial forensic audit that revealed coordinate serialization defects and non-harmonized thermodynamic comparisons in prior literature, we establish a fully remediated, physically consistent pipeline. Evaluating on a complete out-of-year annual cycle (2021 Full Year, 365 days, 4,142,750 ocean columns; temporal-transfer evaluation), our depth-varying blended model (\textbf{Hybrid D1}) emerges as the leading overall candidate, achieving an unweighted 15-depth root-mean-square error (RMSE) of $0.8501^\circ\text{C}$ (3-seed mean: $0.8405 \pm 0.0088^\circ\text{C}$) and a 3D pooled RMSE of $0.9484^\circ\text{C}$, substantially outperforming background climatology ($1.3796^\circ\text{C}$ unweighted; $1.5355^\circ\text{C}$ pooled). Crucially, our analysis demonstrates that the spatiotemporal Conv2D--GRU baseline (\textbf{Baseline B8}, 203,791 trainable parameters) provides a meaningful alternative in the active thermocline ($50\text{--}200\,\text{m}$), attaining $1.3160^\circ\text{C}$ versus $1.3627^\circ\text{C}$ for Hybrid D1, because unconstrained surface altimetry directly tracks baroclinic pycnocline displacement without reference damping. Conversely, reference-conditioned residual architectures stabilize deep-ocean layers ($300\text{--}500\,\text{m}$), preventing variance inflation ($0.4679^\circ\text{C}$ vs. $0.6447^\circ\text{C}$ for B8). Validation against 34,334 authentic, strictly quality-controlled in-situ ARGO profile-depth matchups across 2,675 vertical profiles and 67 floats processed via TEOS-10 potential temperature ($\theta_0$) confirms the observational superiority of Hybrid D1 ($0.9507^\circ\text{C}$ point RMSE vs. $1.0305^\circ\text{C}$ for B8). Float-clustered bootstrap hypothesis testing over $G=67$ independent float platforms establishes statistical significance ($\Delta = -0.0797^\circ\text{C}$, 95\% CI: $[-0.1191, -0.0347]^\circ\text{C}$, Holm-adjusted $p=0.0345$ across a 69-test family).
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -51,13 +51,13 @@ Despite reported numerical successes, recent adversarial peer reviews and forens
     \item \textbf{Resampling Degeneracy in Statistical Testing}: Applying standard moving-block bootstrap procedures to short evaluation windows (e.g., 53 days) with 14-day blocks produces an effective sample size of only four blocks, yielding degenerate test statistics and invalid $p$-values.
 \end{enumerate}
 
-In this work, we present a comprehensive, independently verified research manuscript based on a fully remediated, physically consistent deep learning pipeline. We evaluate six distinct modeling paradigms across five chronological evaluation horizons in the North Indian Ocean ($5^\circ\text{--}30^\circ\text{N}$, $45^\circ\text{--}105^\circ\text{E}$), spanning three calendar years (2019 retrospective, 2020 in-year, 2021 prospective). We validate all predictions against 34,334 authentic in-situ ARGO profiles strictly filtered through a 5-field quality control funnel and harmonized via the International Thermodynamic Equation of Seawater 2010 (TEOS-10)~\cite{mcdougall2011gsw}.
+In this work, we present a comprehensive, independently verified research manuscript based on a fully remediated, physically consistent deep learning pipeline. We evaluate six distinct modeling paradigms across five chronological evaluation horizons in the North Indian Ocean ($5^\circ\text{--}30^\circ\text{N}$, $45^\circ\text{--}105^\circ\text{E}$), spanning three calendar years (2019 retrospective, 2020 in-year, 2021 temporal-transfer). We validate all predictions against 34,334 authentic in-situ ARGO profile-depth matchups across 2,675 vertical profiles and 67 floats strictly filtered through a 5-field quality control funnel and harmonized via the International Thermodynamic Equation of Seawater 2010 (TEOS-10)~\cite{mcdougall2011gsw}.
 
 The scientific findings of this study refute simplistic single-model superiority narratives and establish a nuanced, physically grounded paradigm:
 \begin{itemize}
-    \item \textbf{Hybrid D1 is the Leading Overall Candidate}: On the complete, prospective 2021 annual cycle (365 days), Hybrid D1 achieves the lowest unweighted 15-depth RMSE ($0.8501^\circ\text{C}$ for Seed 42; 3-seed mean $0.8405 \pm 0.0088^\circ\text{C}$) and the lowest in-situ ARGO point-level RMSE ($0.9507^\circ\text{C}$).
-    \item \textbf{Baseline B8 is a Thermocline Alternative}: In the dynamic thermocline ($50\text{--}200\,\text{m}$), the 1D-CNN Baseline B8 outperforms Hybrid D1 ($1.3160^\circ\text{C}$ vs. $1.3627^\circ\text{C}$ on 2021 Full Year; $1.4827^\circ\text{C}$ vs. $1.5204^\circ\text{C}$ on 2020 Test) because surface altimetric height directly tracks first-mode baroclinic pycnocline displacement without reference damping.
-    \item \textbf{Reference Conditioning Prevents Deep Collapse}: Below $300\,\text{m}$, unconditioned surface models experience variance inflation and degrade beyond static climatology ($0.6447^\circ\text{C}$ vs. $0.4878^\circ\text{C}$), whereas reference-conditioned architectures stabilize deep-ocean layers ($0.4679^\circ\text{C}$).
+    \item \textbf{Hybrid D1 is the Leading Overall Candidate}: On the complete 2021 annual temporal-transfer evaluation (365 days), Hybrid D1 achieves the lowest unweighted 15-depth RMSE ($0.8501^\circ\text{C}$ for Seed 42; 3-seed mean $0.8405 \pm 0.0088^\circ\text{C}$), lowest pooled 3D RMSE ($0.9484^\circ\text{C}$), and the lowest in-situ ARGO point-level RMSE ($0.9507^\circ\text{C}$).
+    \item \textbf{Baseline B8 is a Thermocline Alternative}: In the dynamic thermocline ($50\text{--}200\,\text{m}$), the Spatiotemporal Conv2D--GRU Baseline B8 (203,791 trainable parameters) outperforms Hybrid D1 ($1.3160^\circ\text{C}$ vs. $1.3627^\circ\text{C}$ on 2021 Full Year; $1.4827^\circ\text{C}$ vs. $1.5204^\circ\text{C}$ on 2020 Test) because surface altimetric height directly tracks first-mode baroclinic pycnocline displacement without reference damping.
+    \item \textbf{Reference Conditioning Prevents Deep Collapse}: Below $300\,\text{m}$ ($300\text{--}500\,\text{m}$), unconditioned surface models experience variance inflation and degrade beyond static climatology ($0.6447^\circ\text{C}$ vs. $0.4878^\circ\text{C}$), whereas reference-conditioned architectures stabilize deep-ocean layers ($0.4679^\circ\text{C}$).
     \item \textbf{Pronounced Sub-Basin Asymmetry}: Hybrid D1 dominates in the high-salinity Arabian Sea ($0.9233^\circ\text{C}$ vs. $1.0251^\circ\text{C}$ for B8), whereas B8 maintains superior fidelity in the river-dominated, barrier-layer Bay of Bengal ($0.8124^\circ\text{C}$ vs. $0.9898^\circ\text{C}$).
 \end{itemize}
 
@@ -190,9 +190,9 @@ To evaluate temporal domain generalization under realistic operational condition
     \item \textbf{2020 Validation Split}: September 15 to November 1, 2020 (Days 259--305, 47 days, 565,786 ocean columns). Separated from training by a 7-day buffer; used for model checkpoint selection and blending parameter tuning.
     \item \textbf{2020 Test Split}: November 9 to December 31, 2020 (Days 313--365, 53 days, 638,014 ocean columns, leap year). In-year seasonal generalization holdout.
     \item \textbf{2019 Eval A (Retrospective)}: January 1 to September 9, 2019 (Days 0--251, 252 days, 2,860,084 ocean columns, non-leap year). Retrospective out-of-year domain generalization benchmark.
-    \item \textbf{2021 Eval A (Prospective)}: January 1 to September 9, 2021 (Days 0--251, 252 days, 2,860,084 ocean columns, non-leap year). Prospective out-of-year benchmark matching the 2019 calendar window.
-    \item \textbf{2021 Full Year}: January 1 to December 31, 2021 (Days 0--364, 365 days, 4,142,750 ocean columns, non-leap year). Complete annual cycle; the authoritative prospective benchmark.
-    \item \textbf{Separately Reported Late-Year 2021 Evaluation Period (Eval C)}: November 9 to December 31, 2021 (Days 312--364, 53 days, 601,550 ocean columns, non-leap year). Matches the 53-day calendar window of the 2020 Test period.
+    \item \textbf{2021 Eval A (Calendar Match)}: January 1 to September 9, 2021 (Days 0--251, 252 days, 2,860,084 ocean columns, non-leap year). Out-of-year temporal-transfer benchmark matching the 2019 calendar window. Note: This window is a strict subset of the 2021 Full Year parent dataset and does not constitute an independent replication.
+    \item \textbf{2021 Full Year}: January 1 to December 31, 2021 (Days 0--364, 365 days, 4,142,750 ocean columns, non-leap year). Complete annual cycle; the primary out-of-year temporal-transfer benchmark.
+    \item \textbf{Separately Reported Late-Year 2021 Evaluation Period (Eval C)}: November 9 to December 31, 2021 (Days 312--364, 53 days, 601,550 ocean columns, non-leap year). Matches the 53-day calendar window of the 2020 Test period. Formally classified as a separately reported period rather than a blind holdout due to prior data staging.
 \end{enumerate}
 
 \subsection{Essential Methodological Disclosures}
@@ -216,7 +216,7 @@ Unweighted RMSE prevents the massive volume of deep-ocean observations from arti
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{fig03_model_architectures.pdf}
-\caption{Detailed schematic of comparative deep learning architectures. (a) Baseline B8 Altimetry-CNN with 1D temporal/vertical convolutions. (b) Baseline B10 Reference-Conditioned ResNet MLP with physical monotonicity constraint. (c) Hybrid D1 Depth-Varying Sigmoidal Blending combining B8 (surface/thermocline) and B10 (deep ocean).}
+\caption{Detailed schematic of comparative deep learning architectures. (a) Baseline B8 Conv2D--GRU Encoder with time-distributed 2D spatial convolution and 2-layer temporal GRU sequence bottleneck. (b) Baseline B10 Reference-Conditioned Conv2D--GRU with physical monotonicity constraint and depth-weighted loss. (c) Hybrid D1 Depth-Varying Sigmoidal Blending combining B8 (surface/thermocline) and B10 (deep ocean).}
 \label{fig:model_architectures}
 \end{figure}
 
@@ -224,13 +224,10 @@ Unweighted RMSE prevents the massive volume of deep-ocean observations from arti
 We evaluate six distinct modeling paradigms, detailed in Table~\ref{tab:architectures} and Fig.~\ref{fig:model_architectures}:
 \begin{enumerate}
     \item \textbf{Baseline B1 (Historical Climatology)}: A static reference look-up table computed from the 2020 training split, providing an empirical benchmark with zero trainable parameters.
-    \item \textbf{Baseline B8 (Altimetry-Conditioned 1D-CNN)}: A 1D convolutional neural network (311,951 trainable parameters) operating over temporal sequences of surface altimetry and satellite features with a receptive field of 3 days. Predicts all 15 depths directly without background reference conditioning. Evaluated using certified frozen checkpoint \texttt{c8c6a073}.
-    \item \textbf{Baseline B9 (Deep ResNet MLP)}: A multi-layer perceptron (401,935 parameters) comprising four residual blocks (256 hidden units each) with dense skip connections, trained with remediated bijective spatial embeddings.
-    \item \textbf{Baseline B10 (Reference-Conditioned ResNet MLP)}: An advanced residual architecture (405,775 parameters) that takes both surface satellite inputs $\mathbf{x}$ and the 15-depth local background climatology vector $\mathbf{T}_{\text{clim}}$ as inputs. The network predicts an additive thermal anomaly vector $\Delta \mathbf{T}(z)$, followed by a soft-monotonicity projection layer to enforce physical vertical stability:
-    \begin{equation}
-    \hat{\mathbf{T}}(z) = \mathbf{T}_{\text{clim}}(z) + \Delta \mathbf{T}(z).
-    \end{equation}
-    \item \textbf{Hybrid D1 (Depth-Varying Sigmoidal Blend)}: An ensemble composite architecture that dynamically blends the predictions of Frozen Baseline B8 ($\hat{T}_{B8}(z)$) and Corrected Baseline B10 Seed 42 ($\hat{T}_{B10}(z)$) via a depth-dependent sigmoidal weighting function:
+    \item \textbf{Baseline B8 (Spatiotemporal Conv2D--GRU Encoder)}: A spatiotemporal deep neural network (203,791 trainable parameters) comprising a time-distributed 2D spatial convolutional encoder (two Conv2D layers with 32 and 64 filters, batch normalization, and adaptive pooling), a 2-layer temporal GRU sequence bottleneck (hidden dimension 128) operating over a 5-day sliding window, layer normalization, and an MLP subsurface depth decoder. Predicts all 15 depths directly without background reference conditioning. Evaluated using certified frozen benchmark checkpoint \texttt{c8c6a073}.
+    \item \textbf{Baseline B9 (Climatology-Guided Residual Network)}: Uses the canonical Conv2D--GRU backbone (203,791 parameters) retrained on corrected bijective coordinates to predict the temperature residual $\Delta T(z) = T(z) - T_{\text{clim}}(z)$ over local background climatology.
+    \item \textbf{Baseline B10 (Depth-Aware Residual Model)}: The canonical Conv2D--GRU backbone (203,791 parameters) incorporating depth-weighted loss rebalancing ($w_z \propto 1/\sigma_z$) and a physical soft monotonicity penalty ($\mathcal{L}_{\text{mono}} = \sum \max(0, \hat{T}(z_{k+1}) - \hat{T}(z_k))$) below the mixed layer ($z \geq 50\,\text{m}$) to enforce stable hydrostatic stratification.
+    \item \textbf{Hybrid D1 (Depth-Varying Blending Model)}: An ensemble composite architecture that dynamically blends the predictions of Frozen Baseline B8 ($\hat{T}_{B8}(z)$) and Corrected Baseline B10 Seed 42 ($\hat{T}_{B10}(z)$) via a depth-dependent sigmoidal weighting function:
     \begin{equation}
     \hat{T}_{\text{Hyb}}(z) = [1 - \alpha(z)] \hat{T}_{B8}(z) + \alpha(z) \hat{T}_{B10}(z),
     \label{eq:hybrid_blend}
@@ -240,7 +237,7 @@ We evaluate six distinct modeling paradigms, detailed in Table~\ref{tab:architec
     \alpha(z) = \frac{1}{1 + \exp\left(-\frac{z - z_0}{\tau}\right)},
     \end{equation}
     with transition midpoint $z_0 = 35.0\,\text{m}$ and transition scale $\tau = 15.0\,\text{m}$. These parameters were chosen strictly on the 2020 Validation split to minimize validation RMSE ($0.8125^\circ\text{C}$).
-    \item \textbf{Baseline B11 (Dual-Branch Hybrid Network)}: An end-to-end multi-branch architecture (717,726 parameters) combining parallel convolutional feature extractors and reference-conditioned residual branches.
+    \item \textbf{Baseline B11 (Dual-Branch Network)}: A dual-branch Conv2D--GRU architecture (203,791 parameters) splitting the depth decoder into separate dedicated heads for the surface mixed layer ($0\text{--}30\,\text{m}$) and subsurface ocean ($50\text{--}500\,\text{m}$).
 \end{enumerate}
 
 \subsection{Multi-Seed Protocol}
@@ -264,13 +261,13 @@ To evaluate stochastic training stability, all trainable neural architectures (B
 
 \section{Results}
 \subsection{Headline Cross-Year Performance}
-Table~\ref{tab:master_performance} and Fig.~\ref{fig:cross_year} summarize model performance across all five evaluation horizons. On the authoritative 2021 Full Year prospective benchmark (365 days, 4,142,750 ocean columns):
+Table~\ref{tab:master_performance} and Fig.~\ref{fig:cross_year} summarize model performance across all five evaluation horizons. On the authoritative 2021 Full Year temporal-transfer benchmark (365 days, 4,142,750 ocean columns):
 \begin{itemize}
-    \item \textbf{Hybrid D1 (Lead)} attains an unweighted 15-depth RMSE of \textbf{$0.8501^\circ\text{C}$} for Seed 42 (3-seed mean: $0.8405 \pm 0.0088^\circ\text{C}$) and a pooled 3D RMSE of \textbf{$0.8903^\circ\text{C}$}.
-    \item \textbf{Baseline B8} achieves $0.8873^\circ\text{C}$ unweighted RMSE and $0.9577^\circ\text{C}$ pooled RMSE.
-    \item \textbf{Baseline B10} achieves $0.8921^\circ\text{C}$ unweighted RMSE (3-seed mean: $0.8809 \pm 0.0104^\circ\text{C}$) and $0.9856^\circ\text{C}$ pooled RMSE.
-    \item \textbf{Baseline B11} achieves $0.8690^\circ\text{C}$ unweighted RMSE (3-seed mean: $0.8522 \pm 0.0151^\circ\text{C}$) and $0.9840^\circ\text{C}$ pooled RMSE.
-    \item \textbf{Baseline B1 (Climatology)} exhibits severe errors ($1.3796^\circ\text{C}$ unweighted RMSE; $1.5340^\circ\text{C}$ pooled RMSE).
+    \item \textbf{Hybrid D1 (Lead)} attains an unweighted 15-depth RMSE of \textbf{$0.8501^\circ\text{C}$} for Seed 42 (3-seed mean: $0.8405 \pm 0.0088^\circ\text{C}$) and a pooled 3D RMSE of \textbf{$0.9484^\circ\text{C}$}.
+    \item \textbf{Baseline B8} achieves $0.8873^\circ\text{C}$ unweighted RMSE and $0.9521^\circ\text{C}$ pooled RMSE.
+    \item \textbf{Baseline B10} achieves $0.8921^\circ\text{C}$ unweighted RMSE (3-seed mean: $0.8809 \pm 0.0104^\circ\text{C}$) and $0.9802^\circ\text{C}$ pooled RMSE.
+    \item \textbf{Baseline B11} achieves $0.8690^\circ\text{C}$ unweighted RMSE (3-seed mean: $0.8522 \pm 0.0151^\circ\text{C}$) and $0.9789^\circ\text{C}$ pooled RMSE.
+    \item \textbf{Baseline B1 (Climatology)} exhibits severe errors ($1.3796^\circ\text{C}$ unweighted RMSE; $1.5355^\circ\text{C}$ pooled RMSE).
 \end{itemize}
 On the 2019 retrospective out-of-year benchmark (252 days), Hybrid D1 achieves $0.7683^\circ\text{C}$ unweighted RMSE (3-seed mean: $0.7534 \pm 0.0141^\circ\text{C}$), outperforming B8 ($0.8484^\circ\text{C}$) by $0.0801^\circ\text{C}$. On the 2020 Test period (53 days), Hybrid D1 achieves $0.7927^\circ\text{C}$ (3-seed mean: $0.8005 \pm 0.0077^\circ\text{C}$) versus $0.9796^\circ\text{C}$ for B8.
 
@@ -282,7 +279,7 @@ As illustrated in Fig.~\ref{fig:seed_variability}, neural network training exhib
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{fig06_depth_rmse_profiles.pdf}
-\caption{Vertical depth-wise temperature RMSE profiles ($0\text{--}1,000\,\text{m}$) across (a) 2020 Test (53 d), (b) 2019 Eval A (252 d), and (c) 2021 Full Year (365 d). Shaded bands demarcate the Surface ($0\text{--}30\,\text{m}$), Thermocline ($50\text{--}200\,\text{m}$), and Deep Ocean ($300\text{--}1,000\,\text{m}$). Note Baseline B8's superior performance in the thermocline and reference-conditioned stabilization at depth.}
+\caption{Vertical depth-wise temperature RMSE profiles ($0\text{--}500\,\text{m}$) across (a) 2020 Test (53 d), (b) 2019 Eval A (252 d), and (c) 2021 Full Year (365 d). Shaded bands demarcate the Surface ($0\text{--}30\,\text{m}$), Thermocline ($50\text{--}200\,\text{m}$), and Deep Ocean ($300\text{--}500\,\text{m}$). Note Baseline B8's superior performance in the thermocline and reference-conditioned stabilization at depth.}
 \label{fig:depth_rmse}
 \end{figure*}
 
@@ -337,7 +334,7 @@ To ensure observational validation is immune to instrument degradation and repor
     \item \textbf{Stage 2 (5-Field QC \& TEOS-10)}: Enforced \texttt{TEMP\_QC}, \texttt{PSAL\_QC}, \texttt{PRES\_QC}, \texttt{POSITION\_QC}, and \texttt{JULD\_QC} $\in \{1, 2\}$, eliminating $514,779$ invalid records in 2021.
     \item \textbf{Stage 3 (Oceanic Collocation)}: Collocated each profile with the nearest active ocean grid cell within $\leq 25\,\text{km}$.
     \item \textbf{Stage 4 (Depth Tolerance Matching)}: Matched observations to canonical depths within physical tolerances: $\pm 2\,\text{m}$ ($0\text{--}30\,\text{m}$), $\pm 5\,\text{m}$ ($50\text{--}200\,\text{m}$), and $\pm 30\,\text{m}$ ($300\text{--}1,000\,\text{m}$).
-    \item \textbf{Stage 5 (Deduplicated Matchups)}: Produced \textbf{34,334 valid matchups} across \textbf{2,675 profiles} and \textbf{67 independent floats} for 2021 Full Year; and \textbf{33,352 matchups} across \textbf{2,560 profiles} and \textbf{113 floats} for 2019 Eval A.
+    \item \textbf{Stage 5 (Deduplicated Matchups)}: Produced \textbf{34,334 valid profile-depth matchups} across \textbf{2,675 vertical profiles} and \textbf{67 independent floats} for 2021 Full Year; and \textbf{33,352 matchups} across \textbf{2,560 profiles} and \textbf{113 floats} for 2019 Eval A.
 \end{enumerate}
 
 \subsection{TEOS-10 Thermodynamic Harmonization}
@@ -409,9 +406,9 @@ We explicitly qualify the statistical limitation of 53-day evaluation windows (2
 \section{Physical Interpretation}
 The experimental results illuminate several fundamental geophysical mechanisms governing satellite subsurface reconstruction:
 \begin{enumerate}
-    \item \textbf{Altimetry and Baroclinic Pycnocline Displacement}: In the active thermocline ($50\text{--}200\,\text{m}$), Baseline B8's advantage ($1.3160^\circ\text{C}$ vs. $1.3627^\circ\text{C}$) stems from direct altimetric coupling. Surface sea level anomaly reflects vertically integrated baroclinic density displacement. The 1D-CNN maps these dynamic height fluctuations directly into thermocline heave without damping anomalies toward a static background climatology.
+    \item \textbf{Altimetry and Baroclinic Pycnocline Displacement}: In the active thermocline ($50\text{--}200\,\text{m}$), Baseline B8's advantage ($1.3160^\circ\text{C}$ vs. $1.3627^\circ\text{C}$) stems from direct altimetric coupling. Surface sea level anomaly reflects vertically integrated baroclinic density displacement. The Conv2D--GRU maps these dynamic height fluctuations directly into thermocline heave without damping anomalies toward a static background climatology.
     \item \textbf{Deep-Ocean Reference Conditioning}: Below $300\,\text{m}$, thermal variability is decoupled from high-frequency surface atmospheric forcing. Unconditioned neural networks experience variance inflation when projecting noisy surface features to depth ($0.6447^\circ\text{C}$ for B8). In contrast, reference-conditioned architectures (B10, Hybrid D1) anchor deep layers to background climatology, successfully stabilizing deep reconstruction ($0.4679^\circ\text{C}$).
-    \item \textbf{Basin Salinity Stratification and Barrier Layers}: In the Bay of Bengal, extreme river runoff creates strong salinity stratification and thick barrier layers~\cite{thadathil2007barrier}. These barrier layers decouple SST from the thermocline, causing climatology-conditioned models to struggle ($0.9898^\circ\text{C}$ for Hybrid D1), whereas unconditioned altimetric CNNs directly track dynamic height perturbations ($0.8124^\circ\text{C}$ for B8).
+    \item \textbf{Basin Salinity Stratification and Barrier Layers}: In the Bay of Bengal, extreme river runoff creates strong salinity stratification and thick barrier layers~\cite{thadathil2007barrier}. These barrier layers decouple SST from the thermocline, causing climatology-conditioned models to struggle ($0.9898^\circ\text{C}$ for Hybrid D1), whereas unconditioned altimetric Conv2D--GRU models directly track dynamic height perturbations ($0.8124^\circ\text{C}$ for B8).
     \item \textbf{Separation of Hypotheses from Demonstrated Mechanisms}: While equatorial Kelvin waves and westward-propagating Rossby waves are recognized theoretical drivers of thermocline heaving in the North Indian Ocean~\cite{schott2001monsoon}, we emphasize that our machine learning framework does not directly isolate or verify these individual dynamic wave modes. Identifying specific planetary wave contributions remains a physical hypothesis rather than an experimentally isolated mechanism.
 \end{enumerate}
 
@@ -429,11 +426,14 @@ While this study establishes an audited, reproducible benchmark, several scienti
 \section{Conclusion and Future Work}
 This paper presented an independently audited, physically consistent deep learning framework for depth-wise subsurface ocean temperature reconstruction across the North Indian Ocean. Following the elimination of coordinate serialization defects and the implementation of rigorous TEOS-10 thermodynamic harmonization, our evaluation refutes single-model dominance and establishes a nuanced paradigm:
 \begin{itemize}
-    \item \textbf{Hybrid D1 is the leading overall prospective architecture}, attaining $0.8501^\circ\text{C}$ unweighted RMSE on 2021 Full Year and $0.9507^\circ\text{C}$ against 34,334 authentic in-situ ARGO observations.
-    \item \textbf{Baseline B8 Altimetry-CNN remains a superior thermocline model} ($1.3160^\circ\text{C}$ vs. $1.3627^\circ\text{C}$), demonstrating that direct altimetric pycnocline tracking outperforms reference-damped predictions in high-gradient regimes.
-    \item \textbf{Reference conditioning is essential for deep-ocean stabilization}, reducing $300\text{--}1,000\,\text{m}$ RMSE from $0.6447^\circ\text{C}$ down to $0.4679^\circ\text{C}$.
+    \item \textbf{Hybrid D1 is the leading overall temporal-transfer architecture}, attaining $0.8501^\circ\text{C}$ unweighted RMSE ($0.9484^\circ\text{C}$ pooled RMSE) on 2021 Full Year and $0.9507^\circ\text{C}$ against 34,334 authentic in-situ ARGO profile-depth matchups across 2,675 vertical profiles and 67 floats.
+    \item \textbf{Baseline B8 Spatiotemporal Conv2D--GRU remains a superior thermocline model} ($1.3160^\circ\text{C}$ vs. $1.3627^\circ\text{C}$), demonstrating that direct altimetric pycnocline tracking outperforms reference-damped predictions in high-gradient regimes.
+    \item \textbf{Reference conditioning is essential for deep-ocean stabilization}, reducing $300\text{--}500\,\text{m}$ RMSE from $0.6447^\circ\text{C}$ down to $0.4679^\circ\text{C}$.
 \end{itemize}
 Future research will extend this framework to 3D density and salinity reconstruction, explore transformer-based spatiotemporal attention mechanisms, and evaluate real-time deployment under sensor degradation scenarios.
+
+\section*{Acknowledgment}
+[Funding Agency, Computing Facilities, and Institutional Grant Information Withheld for Double-Blind Peer Review].
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

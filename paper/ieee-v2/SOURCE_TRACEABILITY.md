@@ -36,10 +36,10 @@ This document establishes 100% numerical and computational traceability for ever
 ### Table 3: Neural Network Architecture Specifications
 - **LaTeX Source:** `paper/ieee-v2/tables/tab03_model_architectures.tex`
 - **Underlying Artifacts:**
-  - B8 Frozen Checkpoint: `models/checkpoints/b8_frozen_checkpoint.pt` (`c8c6a073...`, 311,951 params)
-  - B9 Corrected Checkpoint: `results/remediation/experiments/b9_corr_seed42_checkpoint.pt` (401,935 params)
-  - B10 Corrected Checkpoint: `results/remediation/experiments/b10_corr_seed42_checkpoint.pt` (`d7098cc6...`, 405,775 params)
-  - B11 Corrected Checkpoint: `results/remediation/experiments/b11_corr_seed42_checkpoint.pt` (717,726 params)
+  - B8 Frozen Checkpoint: `models/checkpoints/b8_frozen_checkpoint.pt` (`c8c6a073...`, 203,791 params, Spatiotemporal Conv2D–GRU)
+  - B9 Corrected Checkpoint: `results/remediation/experiments/b9_corr_seed42_checkpoint.pt` (203,791 params)
+  - B10 Corrected Checkpoint: `results/remediation/experiments/b10_corr_seed42_checkpoint.pt` (`d7098cc6...`, 203,791 params)
+  - B11 Corrected Checkpoint: `results/remediation/experiments/b11_corr_seed42_checkpoint.pt` (203,791 params)
   - Hybrid D1 Composite: Dynamically blends Frozen B8 and Corrected B10 Seed 42 via $\alpha(z) = \sigma((z-35)/15)$
 
 ### Table 4: Master Cross-Year Performance Matrix
@@ -67,13 +67,13 @@ This document establishes 100% numerical and computational traceability for ever
     - Baseline B10: Unw. RMSE = $0.8311^\circ\text{C}$ [$0.8194 \pm 0.0103^\circ\text{C}$], Pooled RMSE = $0.9138^\circ\text{C}$
     - Hybrid D1: Unw. RMSE = **$0.7968^\circ\text{C}$** [**$0.7843 \pm 0.0109^\circ\text{C}$**], Pooled RMSE = **$0.8546^\circ\text{C}$**
     - Baseline B11: Unw. RMSE = $0.8102^\circ\text{C}$ [$0.7985 \pm 0.0113^\circ\text{C}$], Pooled RMSE = $0.8878^\circ\text{C}$
-  - **2021 Full Year (365 d) [Authoritative]:**
-    - B1 Climatology: Unw. RMSE = $1.3796^\circ\text{C}$, Pooled RMSE = $1.5340^\circ\text{C}$
-    - Baseline B8: Unw. RMSE = $0.8873^\circ\text{C}$, Pooled RMSE = $0.9577^\circ\text{C}$
+  - **2021 Full Year (365 d) [Authoritative Temporal-Transfer]:**
+    - B1 Climatology: Unw. RMSE = $1.3796^\circ\text{C}$, Pooled RMSE = $1.5355^\circ\text{C}$
+    - Baseline B8: Unw. RMSE = $0.8873^\circ\text{C}$, Pooled RMSE = $0.9521^\circ\text{C}$
     - Baseline B9: Unw. RMSE = $0.8936^\circ\text{C}$ [$0.8810 \pm 0.0114^\circ\text{C}$], Pooled RMSE = $0.9877^\circ\text{C}$
-    - Baseline B10: Unw. RMSE = $0.8921^\circ\text{C}$ [$0.8809 \pm 0.0104^\circ\text{C}$], Pooled RMSE = $0.9856^\circ\text{C}$
-    - Hybrid D1: Unw. RMSE = **$0.8501^\circ\text{C}$** [**$0.8405 \pm 0.0088^\circ\text{C}$**], Pooled RMSE = **$0.8903^\circ\text{C}$**
-    - Baseline B11: Unw. RMSE = $0.8690^\circ\text{C}$ [$0.8522 \pm 0.0151^\circ\text{C}$], Pooled RMSE = $0.9840^\circ\text{C}$
+    - Baseline B10: Unw. RMSE = $0.8921^\circ\text{C}$ [$0.8809 \pm 0.0104^\circ\text{C}$], Pooled RMSE = $0.9802^\circ\text{C}$
+    - Hybrid D1: Unw. RMSE = **$0.8501^\circ\text{C}$** [**$0.8405 \pm 0.0088^\circ\text{C}$**], Pooled RMSE = **$0.9484^\circ\text{C}$**
+    - Baseline B11: Unw. RMSE = $0.8690^\circ\text{C}$ [$0.8522 \pm 0.0151^\circ\text{C}$], Pooled RMSE = $0.9789^\circ\text{C}$
   - **2021 Late-Year (53 d):**
     - B1 Climatology: Unw. RMSE = $1.4102^\circ\text{C}$, Pooled RMSE = $1.5627^\circ\text{C}$
     - Baseline B8: Unw. RMSE = $1.0100^\circ\text{C}$, Pooled RMSE = $1.0664^\circ\text{C}$
