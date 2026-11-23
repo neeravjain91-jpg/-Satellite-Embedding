@@ -188,9 +188,9 @@ To evaluate temporal domain generalization under realistic operational condition
 \begin{enumerate}
     \item \textbf{2020 Training Split}: January 1 to September 8, 2020 (Days 0--251, 252 days, 3,033,576 ocean columns). Used exclusively for gradient-based parameter optimization.
     \item \textbf{2020 Validation Split}: September 15 to November 1, 2020 (Days 259--305, 47 days, 565,786 ocean columns). Separated from training by a 7-day buffer; used for model checkpoint selection and blending parameter tuning.
-    \item \textbf{2020 Test Split}: November 9 to December 31, 2020 (Days 313--365, 53 days, 638,014 ocean columns, leap year). In-year seasonal generalization holdout.
-    \item \textbf{2019 Eval A (Retrospective)}: January 1 to September 9, 2019 (Days 0--251, 252 days, 2,860,084 ocean columns, non-leap year). Retrospective out-of-year domain generalization benchmark.
-    \item \textbf{2021 Eval A (Calendar Match)}: January 1 to September 9, 2021 (Days 0--251, 252 days, 2,860,084 ocean columns, non-leap year). Out-of-year temporal-transfer benchmark matching the 2019 calendar window. Note: This window is a strict subset of the 2021 Full Year parent dataset and does not constitute an independent replication.
+    \item \textbf{2020 Test Split}: November 9 to December 31, 2020 (Days 313--365, 53 days, 601,550 ocean columns, leap year). In-year seasonal generalization holdout.
+    \item \textbf{2019 Eval A (Retrospective)}: January 1 to September 9, 2019 (Days 0--251, 252 days, 2,860,433 ocean columns, non-leap year). Retrospective out-of-year domain generalization benchmark.
+    \item \textbf{2021 Eval A (Calendar Match)}: January 1 to September 9, 2021 (Days 0--251, 252 days, 2,860,200 ocean columns, non-leap year). Out-of-year temporal-transfer benchmark matching the 2019 calendar window. Note: This window is a strict subset of the 2021 Full Year parent dataset and does not constitute an independent replication.
     \item \textbf{2021 Full Year}: January 1 to December 31, 2021 (Days 0--364, 365 days, 4,142,750 ocean columns, non-leap year). Complete annual cycle; the primary out-of-year temporal-transfer benchmark.
     \item \textbf{Separately Reported Late-Year 2021 Evaluation Period (Eval C)}: November 9 to December 31, 2021 (Days 312--364, 53 days, 601,550 ocean columns, non-leap year). Matches the 53-day calendar window of the 2020 Test period. Formally classified as a separately reported period rather than a blind holdout due to prior data staging.
 \end{enumerate}

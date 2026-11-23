@@ -1,0 +1,118 @@
+{
+  "manifest_version": "2.0.0",
+  "generated_at_utc": "2026-11-23T06:26:39.488380+00:00",
+  "verdict": "CLOSED",
+  "summary": "All 5 evaluation horizons, all 6 models, 15 depths, vertical layers, and publication deliverables fully reconciled.",
+  "artifacts": [
+    {
+      "path": "results/final_reconciliation/all_horizon_metrics.json",
+      "size_bytes": 242327,
+      "sha256": "36b8178ca1f0be9293c8e3e05fa4a007a4ca7a39f1ef61225b96fbd13d0a547a"
+    },
+    {
+      "path": "results/final_reconciliation/prediction_lineage.json",
+      "size_bytes": 18608,
+      "sha256": "7466d79cfaf9b9204f307b2ab69688530a519ec4962aa632916c9e3045c7dc02"
+    },
+    {
+      "path": "results/final_reconciliation/evaluation_support.json",
+      "size_bytes": 7243,
+      "sha256": "2f0926741d3372ab36eac699f2f9f9cf26d06d834521dd9246b4794d364168d9"
+    },
+    {
+      "path": "results/final_reconciliation/layer_support.json",
+      "size_bytes": 72574,
+      "sha256": "f7b6691fea41c013f962120924a9f229bce2531cf3da481b18de90375e5654a6"
+    },
+    {
+      "path": "reports/final_reconciliation/ALL_HORIZON_METRIC_RECONCILIATION.md",
+      "size_bytes": 17640,
+      "sha256": "b927419fb8ad8c9872de012edbeb9156dcb49eb9274cfea14ee6d9e084d68d85"
+    },
+    {
+      "path": "reports/final_reconciliation/CHECKPOINT_AND_PREDICTION_LINEAGE.md",
+      "size_bytes": 13708,
+      "sha256": "3393fd6bc8e21ce7c6b18ba7ebed55115530553bf4a97b4b7cb9c887f91eb0b8"
+    },
+    {
+      "path": "reports/final_reconciliation/VALID_MASK_AND_LAYER_AUDIT.md",
+      "size_bytes": 10281,
+      "sha256": "b19961555f28e77d56a741214a7e6491102e63490540df40d8650ffbaf185423"
+    },
+    {
+      "path": "paper/ieee-v2/main.tex",
+      "size_bytes": 52233,
+      "sha256": "ee7a53b6f818e5e68585aaccb266a4ef74999a560a4fd39ac40ecf1bc03621ea"
+    },
+    {
+      "path": "paper/ieee-v2/manuscript.pdf",
+      "size_bytes": 1210797,
+      "sha256": "733089fae596fe960c3cbaa5c3022586eca93981a03a33f1f2ba9f72d074f238"
+    },
+    {
+      "path": "paper/ieee-v2/manuscript.docx",
+      "size_bytes": 2479947,
+      "sha256": "213733666cc11b0f59554384424028197b33f834cd7a36262c2f2f1fa36149a6"
+    },
+    {
+      "path": "paper/ieee-v2/SOURCE_TRACEABILITY.md",
+      "size_bytes": 10785,
+      "sha256": "5c38e3c909a53be3c15f988c0af580039db6281dabb2caa58e55537775dfbbd2"
+    },
+    {
+      "path": "paper/ieee-v2/tables/tab01_datasets.tex",
+      "size_bytes": 1900,
+      "sha256": "55d89876b93d0e45007f82f9512228cf6b02db2f59d4ee083f7e959aac516b13"
+    },
+    {
+      "path": "paper/ieee-v2/tables/tab02_evaluation_chronology.tex",
+      "size_bytes": 1620,
+      "sha256": "02793b476dc613a37b1fcb0c0b245f00b65a4bff05dbb7d54f5bd7a49ca31385"
+    },
+    {
+      "path": "paper/ieee-v2/tables/tab03_model_architectures.tex",
+      "size_bytes": 1804,
+      "sha256": "04263f27c465d509c0eefda3aac7e0aec7f0881b75dede6e8e372af35e194f92"
+    },
+    {
+      "path": "paper/ieee-v2/tables/tab04_master_performance.tex",
+      "size_bytes": 2960,
+      "sha256": "bef0ee7b7b0c9a21fce4de4ac64e5cf32490fd42c432d5b7e2ee6fe9b40a2b80"
+    },
+    {
+      "path": "paper/ieee-v2/tables/tab05_depth_rmse.tex",
+      "size_bytes": 2725,
+      "sha256": "121a895874686a60b7e1f5925c91d14ba6efbcb2bf5b4aa0d0a10940c13ed58f"
+    },
+    {
+      "path": "paper/ieee-v2/tables/tab06_layers_basins.tex",
+      "size_bytes": 1943,
+      "sha256": "7e9fc8f3e8e7442536a863e2a8d0acf98372ffceb7fa2176dd76901f56dc6546"
+    },
+    {
+      "path": "paper/ieee-v2/tables/tab07_argo_qc_funnel.tex",
+      "size_bytes": 1346,
+      "sha256": "bf4fd30cd21485644b80b54fc0d5643cad3941d48e93acb3f8b25139bb72236a"
+    },
+    {
+      "path": "paper/ieee-v2/tables/tab08_argo_three_way_matrix.tex",
+      "size_bytes": 2037,
+      "sha256": "9e5677f242148b8cc7cb17f3c8cbeeec6536a54377bf5d15353f9005b457fccf"
+    },
+    {
+      "path": "paper/ieee-v2/tables/tab09_mbb_bootstrap_tests.tex",
+      "size_bytes": 2340,
+      "sha256": "b5ac70aec00e96747c6f1c77c5a4dec8e48ebf695f8a672e59f635261809edc1"
+    },
+    {
+      "path": "paper/ieee-v2/tables/tab10_argo_float_cluster_bootstrap.tex",
+      "size_bytes": 1706,
+      "sha256": "8b68eb47ce5c20dc9fd2fa0c0ec973363ce35f25d8c549497a156f86d62893fe"
+    },
+    {
+      "path": "paper/ieee-v2/tables/tab11_claim_traceability_matrix.tex",
+      "size_bytes": 1673,
+      "sha256": "4ed584b5df561e7e6d545a74f2b3f01b5e29cd5a427053d16a5b8f27e8b14772"
+    }
+  ]
+}

@@ -25,13 +25,13 @@ This document establishes 100% numerical and computational traceability for ever
 ### Table 2: Evaluation Chronology, Partitions, and Methodological Qualifications
 - **LaTeX Source:** `paper/ieee-v2/tables/tab02_evaluation_chronology.tex`
 - **Underlying Artifacts:**
-  - 2020 Training: `data/processed/ml_dataset_full-year_surface.zarr` (Days 0–251, 3,033,576 cols)
-  - 2020 Validation: `data/processed/ml_dataset_full-year_surface.zarr` (Days 259–305, 565,786 cols)
-  - 2020 Test: `data/processed/ml_dataset_full-year_surface.zarr` (Days 313–365, 638,014 cols)
-  - 2019 Eval A: `data/processed/real_ml_dataset_2019_evalA_surface.zarr` (Days 0–251, 2,860,084 cols)
-  - 2021 Eval A: `data/processed/real_ml_dataset_2021_evalA_surface.zarr` (Days 0–251, 2,860,084 cols)
-  - 2021 Full Year: `data/processed/real_ml_dataset_2021_full_year_surface.zarr` (Days 0–364, 4,142,750 cols)
-  - 2021 Late-Year: `data/processed/real_ml_dataset_2021_full_year_surface.zarr` (Days 312–364, 601,550 cols)
+  - 2020 Training: `data/processed/ml_dataset_full-year_surface.zarr` (Days 0–251, 3,033,576 cols historical / 2,860,200 standardized)
+  - 2020 Validation: `data/processed/ml_dataset_full-year_surface.zarr` (Days 259–305, 565,786 cols historical)
+  - 2020 Test: `data/processed/ml_dataset_full-year_surface.zarr` (Days 313–365, 601,550 cols, 8,017,734 3D points)
+  - 2019 Eval A: `data/processed/real_ml_dataset_2019_evalA_surface.zarr` (Days 0–251, 2,860,433 cols, 38,122,522 3D points)
+  - 2021 Eval A: `data/processed/real_ml_dataset_2021_evalA_surface.zarr` (Days 0–251, 2,860,200 cols, 38,122,056 3D points)
+  - 2021 Full Year: `data/processed/real_ml_dataset_2021_full_year_surface.zarr` (Days 0–364, 4,142,750 cols, 55,216,470 3D points)
+  - 2021 Late-Year: `data/processed/real_ml_dataset_2021_full_year_surface.zarr` (Days 312–364, 601,550 cols, 8,017,734 3D points)
 
 ### Table 3: Neural Network Architecture Specifications
 - **LaTeX Source:** `paper/ieee-v2/tables/tab03_model_architectures.tex`
@@ -44,43 +44,43 @@ This document establishes 100% numerical and computational traceability for ever
 
 ### Table 4: Master Cross-Year Performance Matrix
 - **LaTeX Source:** `paper/ieee-v2/tables/tab04_master_performance.tex`
-- **Underlying Artifact:** `results/independent_verification/master_metrics_reproduction.json`
+- **Underlying Artifact:** `results/final_reconciliation/all_horizon_metrics.json`
 - **Traceable Headline Values (Seed 42 / 3-Seed Mean $\pm s$):**
   - **2020 Test (53 d):**
-    - B1 Climatology: Unw. RMSE = $1.2582^\circ\text{C}$, Pooled RMSE = $1.3917^\circ\text{C}$
+    - B1 Climatology: Unw. RMSE = $1.2582^\circ\text{C}$, Pooled RMSE = $1.4522^\circ\text{C}$
     - Baseline B8: Unw. RMSE = $0.9796^\circ\text{C}$, Pooled RMSE = $1.0642^\circ\text{C}$
-    - Baseline B9: Unw. RMSE = $0.8671^\circ\text{C}$ [$0.8663 \pm 0.0050^\circ\text{C}$], Pooled RMSE = $0.9634^\circ\text{C}$
-    - Baseline B10: Unw. RMSE = $0.8672^\circ\text{C}$ [$0.8660 \pm 0.0047^\circ\text{C}$], Pooled RMSE = $0.9636^\circ\text{C}$
-    - Hybrid D1: Unw. RMSE = **$0.7927^\circ\text{C}$** [**$0.8005 \pm 0.0077^\circ\text{C}$**], Pooled RMSE = **$0.8876^\circ\text{C}$**
-    - Baseline B11: Unw. RMSE = $0.8015^\circ\text{C}$ [$0.8019 \pm 0.0048^\circ\text{C}$], Pooled RMSE = $0.9022^\circ\text{C}$
+    - Baseline B9: Unw. RMSE = $0.8671^\circ\text{C}$ [$0.8663 \pm 0.0050^\circ\text{C}$], Pooled RMSE = $0.9482^\circ\text{C}$
+    - Baseline B10: Unw. RMSE = $0.8672^\circ\text{C}$ [$0.8660 \pm 0.0047^\circ\text{C}$], Pooled RMSE = $0.9482^\circ\text{C}$
+    - Hybrid D1: Unw. RMSE = **$0.7927^\circ\text{C}$** [**$0.8005 \pm 0.0077^\circ\text{C}$**], Pooled RMSE = **$0.8882^\circ\text{C}$**
+    - Baseline B11: Unw. RMSE = $0.8015^\circ\text{C}$ [$0.8019 \pm 0.0048^\circ\text{C}$], Pooled RMSE = $0.9066^\circ\text{C}$
   - **2019 Eval A (252 d):**
-    - B1 Climatology: Unw. RMSE = $1.2589^\circ\text{C}$, Pooled RMSE = $1.4116^\circ\text{C}$
-    - Baseline B8: Unw. RMSE = $0.8484^\circ\text{C}$, Pooled RMSE = $0.9416^\circ\text{C}$
-    - Baseline B9: Unw. RMSE = $0.7994^\circ\text{C}$ [$0.7849 \pm 0.0139^\circ\text{C}$], Pooled RMSE = $0.8804^\circ\text{C}$
-    - Baseline B10: Unw. RMSE = $0.7990^\circ\text{C}$ [$0.7849 \pm 0.0137^\circ\text{C}$], Pooled RMSE = $0.8797^\circ\text{C}$
-    - Hybrid D1: Unw. RMSE = **$0.7683^\circ\text{C}$** [**$0.7534 \pm 0.0141^\circ\text{C}$**], Pooled RMSE = **$0.8354^\circ\text{C}$**
-    - Baseline B11: Unw. RMSE = $0.7772^\circ\text{C}$ [$0.7671 \pm 0.0090^\circ\text{C}$], Pooled RMSE = $0.8529^\circ\text{C}$
+    - B1 Climatology: Unw. RMSE = $1.2589^\circ\text{C}$, Pooled RMSE = $1.3938^\circ\text{C}$
+    - Baseline B8: Unw. RMSE = $0.8484^\circ\text{C}$, Pooled RMSE = $0.9022^\circ\text{C}$
+    - Baseline B9: Unw. RMSE = $0.7994^\circ\text{C}$ [$0.7849 \pm 0.0139^\circ\text{C}$], Pooled RMSE = $0.8789^\circ\text{C}$
+    - Baseline B10: Unw. RMSE = $0.7990^\circ\text{C}$ [$0.7849 \pm 0.0137^\circ\text{C}$], Pooled RMSE = $0.8781^\circ\text{C}$
+    - Hybrid D1: Unw. RMSE = **$0.7683^\circ\text{C}$** [**$0.7534 \pm 0.0141^\circ\text{C}$**], Pooled RMSE = **$0.8542^\circ\text{C}$**
+    - Baseline B11: Unw. RMSE = $0.7772^\circ\text{C}$ [$0.7671 \pm 0.0090^\circ\text{C}$], Pooled RMSE = $0.8678^\circ\text{C}$
   - **2021 Eval A (252 d):**
-    - B1 Climatology: Unw. RMSE = $1.3646^\circ\text{C}$, Pooled RMSE = $1.5208^\circ\text{C}$
-    - Baseline B8: Unw. RMSE = $0.8151^\circ\text{C}$, Pooled RMSE = $0.9038^\circ\text{C}$
-    - Baseline B9: Unw. RMSE = $0.8328^\circ\text{C}$ [$0.8195 \pm 0.0116^\circ\text{C}$], Pooled RMSE = $0.9161^\circ\text{C}$
-    - Baseline B10: Unw. RMSE = $0.8311^\circ\text{C}$ [$0.8194 \pm 0.0103^\circ\text{C}$], Pooled RMSE = $0.9138^\circ\text{C}$
-    - Hybrid D1: Unw. RMSE = **$0.7968^\circ\text{C}$** [**$0.7843 \pm 0.0109^\circ\text{C}$**], Pooled RMSE = **$0.8546^\circ\text{C}$**
-    - Baseline B11: Unw. RMSE = $0.8102^\circ\text{C}$ [$0.7985 \pm 0.0113^\circ\text{C}$], Pooled RMSE = $0.8878^\circ\text{C}$
+    - B1 Climatology: Unw. RMSE = $1.3646^\circ\text{C}$, Pooled RMSE = $1.5106^\circ\text{C}$
+    - Baseline B8: Unw. RMSE = $0.8151^\circ\text{C}$, Pooled RMSE = $0.8655^\circ\text{C}$
+    - Baseline B9: Unw. RMSE = $0.8328^\circ\text{C}$ [$0.8195 \pm 0.0116^\circ\text{C}$], Pooled RMSE = $0.9113^\circ\text{C}$
+    - Baseline B10: Unw. RMSE = $0.8311^\circ\text{C}$ [$0.8194 \pm 0.0103^\circ\text{C}$], Pooled RMSE = $0.9090^\circ\text{C}$
+    - Hybrid D1: Unw. RMSE = **$0.7968^\circ\text{C}$** [**$0.7843 \pm 0.0109^\circ\text{C}$**], Pooled RMSE = **$0.8827^\circ\text{C}$**
+    - Baseline B11: Unw. RMSE = $0.8102^\circ\text{C}$ [$0.7985 \pm 0.0113^\circ\text{C}$], Pooled RMSE = $0.9056^\circ\text{C}$
   - **2021 Full Year (365 d) [Authoritative Temporal-Transfer]:**
     - B1 Climatology: Unw. RMSE = $1.3796^\circ\text{C}$, Pooled RMSE = $1.5355^\circ\text{C}$
     - Baseline B8: Unw. RMSE = $0.8873^\circ\text{C}$, Pooled RMSE = $0.9521^\circ\text{C}$
-    - Baseline B9: Unw. RMSE = $0.8936^\circ\text{C}$ [$0.8810 \pm 0.0114^\circ\text{C}$], Pooled RMSE = $0.9877^\circ\text{C}$
+    - Baseline B9: Unw. RMSE = $0.8936^\circ\text{C}$ [$0.8810 \pm 0.0114^\circ\text{C}$], Pooled RMSE = $0.9822^\circ\text{C}$
     - Baseline B10: Unw. RMSE = $0.8921^\circ\text{C}$ [$0.8809 \pm 0.0104^\circ\text{C}$], Pooled RMSE = $0.9802^\circ\text{C}$
     - Hybrid D1: Unw. RMSE = **$0.8501^\circ\text{C}$** [**$0.8405 \pm 0.0088^\circ\text{C}$**], Pooled RMSE = **$0.9484^\circ\text{C}$**
     - Baseline B11: Unw. RMSE = $0.8690^\circ\text{C}$ [$0.8522 \pm 0.0151^\circ\text{C}$], Pooled RMSE = $0.9789^\circ\text{C}$
   - **2021 Late-Year (53 d):**
-    - B1 Climatology: Unw. RMSE = $1.4102^\circ\text{C}$, Pooled RMSE = $1.5627^\circ\text{C}$
-    - Baseline B8: Unw. RMSE = $1.0100^\circ\text{C}$, Pooled RMSE = $1.0664^\circ\text{C}$
-    - Baseline B9: Unw. RMSE = $1.0223^\circ\text{C}$ [$1.0160 \pm 0.0125^\circ\text{C}$], Pooled RMSE = $1.1345^\circ\text{C}$
-    - Baseline B10: Unw. RMSE = $1.0214^\circ\text{C}$ [$1.0157 \pm 0.0122^\circ\text{C}$], Pooled RMSE = $1.1331^\circ\text{C}$
-    - Hybrid D1: Unw. RMSE = **$0.9638^\circ\text{C}$** [**$0.9654 \pm 0.0097^\circ\text{C}$**], Pooled RMSE = **$0.9644^\circ\text{C}$**
-    - Baseline B11: Unw. RMSE = $0.9946^\circ\text{C}$ [$0.9593 \pm 0.0305^\circ\text{C}$], Pooled RMSE = $1.1717^\circ\text{C}$
+    - B1 Climatology: Unw. RMSE = $1.4102^\circ\text{C}$, Pooled RMSE = $1.6807^\circ\text{C}$
+    - Baseline B8: Unw. RMSE = $1.0100^\circ\text{C}$, Pooled RMSE = $1.1185^\circ\text{C}$
+    - Baseline B9: Unw. RMSE = $1.0223^\circ\text{C}$ [$1.0160 \pm 0.0125^\circ\text{C}$], Pooled RMSE = $1.1521^\circ\text{C}$
+    - Baseline B10: Unw. RMSE = $1.0214^\circ\text{C}$ [$1.0157 \pm 0.0122^\circ\text{C}$], Pooled RMSE = $1.1512^\circ\text{C}$
+    - Hybrid D1: Unw. RMSE = **$0.9638^\circ\text{C}$** [**$0.9654 \pm 0.0097^\circ\text{C}$**], Pooled RMSE = **$1.1133^\circ\text{C}$**
+    - Baseline B11: Unw. RMSE = $0.9946^\circ\text{C}$ [$0.9593 \pm 0.0305^\circ\text{C}$], Pooled RMSE = $1.1584^\circ\text{C}$
 
 ### Table 5: Vertical Depth-Wise RMSE Breakdown (15 Depths)
 - **LaTeX Source:** `paper/ieee-v2/tables/tab05_depth_rmse.tex`

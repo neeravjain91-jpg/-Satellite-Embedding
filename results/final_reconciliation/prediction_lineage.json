@@ -1,0 +1,422 @@
+{
+  "generated_at_utc": "2026-11-20T10:41:00.562710+00:00",
+  "canonical_benchmark_frozen_b8": {
+    "model": "B8_frozen",
+    "description": "Certified Baseline B8 (Pure Satellite Multi-Depth CNN)",
+    "checkpoint_path": "results/exploratory/b8_checkpoint.pt",
+    "sha256": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+    "expected_sha256": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+    "status": "VERIFIED_IDENTICAL",
+    "parameter_count": 395919
+  },
+  "remediated_checkpoints": [
+    {
+      "model": "b9_corr",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.885849,
+      "path": "results/remediation/experiments/b9_corr_seed42_checkpoint.pt",
+      "file_size_bytes": 826163,
+      "sha256": "17d75bfa5558457f3543051764aedf4a6dbca35473a09d9c64216847159a8526",
+      "expected_sha256": "17d75bfa5558457f3543051764aedf4a6dbca35473a09d9c64216847159a8526",
+      "verified": true
+    },
+    {
+      "model": "b10_corr",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.885236,
+      "path": "results/remediation/experiments/b10_corr_seed42_checkpoint.pt",
+      "file_size_bytes": 826197,
+      "sha256": "d7098cc6b507e2e4e387682d31fe56d9428454d3aaae807952d85bd9f4eb3e7f",
+      "expected_sha256": "d7098cc6b507e2e4e387682d31fe56d9428454d3aaae807952d85bd9f4eb3e7f",
+      "verified": true
+    },
+    {
+      "model": "b11_corr",
+      "seed": 42,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.850688,
+      "path": "results/remediation/experiments/b11_corr_seed42_checkpoint.pt",
+      "file_size_bytes": 826805,
+      "sha256": "467b8c2395240817d0fa1a501c137fd0bc2820335b80619711924edfb97290f2",
+      "expected_sha256": "467b8c2395240817d0fa1a501c137fd0bc2820335b80619711924edfb97290f2",
+      "verified": true
+    },
+    {
+      "model": "b9_corr",
+      "seed": 123,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.888973,
+      "path": "results/remediation/experiments/b9_corr_seed123_checkpoint.pt",
+      "file_size_bytes": 826197,
+      "sha256": "050c50354c5197528d40e507735c5b32aed62543a7ba8bbab7c35aebaa179e33",
+      "expected_sha256": "050c50354c5197528d40e507735c5b32aed62543a7ba8bbab7c35aebaa179e33",
+      "verified": true
+    },
+    {
+      "model": "b10_corr",
+      "seed": 123,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.887916,
+      "path": "results/remediation/experiments/b10_corr_seed123_checkpoint.pt",
+      "file_size_bytes": 826231,
+      "sha256": "0963776a7c3bf1afefd95f5edd42b635021169f740ccb3988b5c0234b2f7ea5f",
+      "expected_sha256": "0963776a7c3bf1afefd95f5edd42b635021169f740ccb3988b5c0234b2f7ea5f",
+      "verified": true
+    },
+    {
+      "model": "b11_corr",
+      "seed": 123,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.862346,
+      "path": "results/remediation/experiments/b11_corr_seed123_checkpoint.pt",
+      "file_size_bytes": 826841,
+      "sha256": "e14bcea75950fbc35b707cc5b70604edac15a79e3d13807f46e5173642ce6aab",
+      "expected_sha256": "e14bcea75950fbc35b707cc5b70604edac15a79e3d13807f46e5173642ce6aab",
+      "verified": true
+    },
+    {
+      "model": "b9_corr",
+      "seed": 456,
+      "best_epoch": 3,
+      "best_val_unw_rmse": 0.883323,
+      "path": "results/remediation/experiments/b9_corr_seed456_checkpoint.pt",
+      "file_size_bytes": 826197,
+      "sha256": "dc6208526642ff81f56c8d0ff103ab6d60a421721eb2176d1722a600a4911345",
+      "expected_sha256": "dc6208526642ff81f56c8d0ff103ab6d60a421721eb2176d1722a600a4911345",
+      "verified": true
+    },
+    {
+      "model": "b10_corr",
+      "seed": 456,
+      "best_epoch": 3,
+      "best_val_unw_rmse": 0.883054,
+      "path": "results/remediation/experiments/b10_corr_seed456_checkpoint.pt",
+      "file_size_bytes": 826231,
+      "sha256": "f8cc9fa3944274d0402d23e400ba29708f314ae87b13d40053d26fead2feaf44",
+      "expected_sha256": "f8cc9fa3944274d0402d23e400ba29708f314ae87b13d40053d26fead2feaf44",
+      "verified": true
+    },
+    {
+      "model": "b11_corr",
+      "seed": 456,
+      "best_epoch": 4,
+      "best_val_unw_rmse": 0.873109,
+      "path": "results/remediation/experiments/b11_corr_seed456_checkpoint.pt",
+      "file_size_bytes": 826841,
+      "sha256": "282bd9321a7c725d7c150e28992ba19598938981331ae74ed91735faea6e2e49",
+      "expected_sha256": "282bd9321a7c725d7c150e28992ba19598938981331ae74ed91735faea6e2e49",
+      "verified": true
+    }
+  ],
+  "hybrid_d1_formulation_lineage": {
+    "model": "Hybrid_D1_corr",
+    "architecture": "Depth-dependent convex blend of reference-free B8 and reference-anchored B10",
+    "blending_formula": "y_hybrid(z) = alpha(z) * y_b8(z) + (1 - alpha(z)) * y_b10(z)",
+    "parent_1_b8": {
+      "checkpoint": "results/exploratory/b8_checkpoint.pt",
+      "sha256": "c8c6a0733e411c5077d3c02b59d90337cc59d65931cc532995d0310e0f088e30",
+      "role": "Reference-free satellite surface & thermocline dynamics"
+    },
+    "parent_2_b10": {
+      "checkpoint": "results/remediation/experiments/b10_corr_seed42_checkpoint.pt",
+      "sha256": "d7098cc6b507e2e4e387682d31fe56d9428454d3aaae807952d85bd9f4eb3e7f",
+      "role": "Reference-conditioned deep ocean anchoring",
+      "seed": 42
+    },
+    "blending_coefficients": {
+      "formula": "alpha(z) = sigmoid((z - 35) / 15) inverted or smooth 20-50m transition",
+      "weights_by_depth_m": {
+        "0.0": 0.9115,
+        "5.0": 0.8808,
+        "10.0": 0.8411,
+        "20.0": 0.7311,
+        "30.0": 0.5826,
+        "50.0": 0.2689,
+        "75.0": 0.065,
+        "100.0": 0.013,
+        "125.0": 0.0025,
+        "150.0": 0.0005,
+        "200.0": 0.0,
+        "300.0": 0.0,
+        "500.0": 0.0,
+        "700.0": 0.0,
+        "1000.0": 0.0
+      },
+      "selection_protocol": "Selected strictly on 2020 Validation set (Days 259..306); blind to test & evaluation sets."
+    }
+  },
+  "prediction_arrays": {
+    "2020_test::B1_corr": {
+      "horizon": "2020_test",
+      "model": "B1_corr",
+      "file_name": "b1_corr_2020_test_predictions.npy",
+      "relative_path": "results/remediation/predictions/b1_corr_2020_test_predictions.npy",
+      "size_bytes": 36093128,
+      "sha256": "98ab4d2afc4e896ec3e561616b4b4d5c5a3cbf04d1ff078daab7d0361ddc2def",
+      "underlying_seed": "deterministic"
+    },
+    "2020_test::B8_frozen": {
+      "horizon": "2020_test",
+      "model": "B8_frozen",
+      "file_name": "b8_frozen_2020_test_predictions.npy",
+      "relative_path": "results/remediation/predictions/b8_frozen_2020_test_predictions.npy",
+      "size_bytes": 36093128,
+      "sha256": "48a7a907a9f04c39bd8be6cfced1e6da6cc2074108c64f43a5dc2aff42da7ab4",
+      "underlying_seed": "deterministic"
+    },
+    "2020_test::B9_corr": {
+      "horizon": "2020_test",
+      "model": "B9_corr",
+      "file_name": "b9_corr_seed42_2020_test_predictions.npy",
+      "relative_path": "results/remediation/predictions/b9_corr_seed42_2020_test_predictions.npy",
+      "size_bytes": 36093128,
+      "sha256": "0bf8991e183f1794cdb10d4a59fd53b63ca6d209fda17f4c89872c7dae71c6e8",
+      "underlying_seed": 42
+    },
+    "2020_test::B10_corr": {
+      "horizon": "2020_test",
+      "model": "B10_corr",
+      "file_name": "b10_corr_seed42_2020_test_predictions.npy",
+      "relative_path": "results/remediation/predictions/b10_corr_seed42_2020_test_predictions.npy",
+      "size_bytes": 36093128,
+      "sha256": "0bf8bfb86152a8b0a648ee31b9c5dd3f9b42a347195a523757be70e576fc32e9",
+      "underlying_seed": 42
+    },
+    "2020_test::Hybrid_D1_corr": {
+      "horizon": "2020_test",
+      "model": "Hybrid_D1_corr",
+      "file_name": "hybrid_d1_corr_seed42_2020_test_predictions.npy",
+      "relative_path": "results/remediation/predictions/hybrid_d1_corr_seed42_2020_test_predictions.npy",
+      "size_bytes": 36093128,
+      "sha256": "6cd5b80dabc59cdee1e187b304f06c85fd6623656665cc06bf0fd9834e27811a",
+      "underlying_seed": 42
+    },
+    "2020_test::B11_corr": {
+      "horizon": "2020_test",
+      "model": "B11_corr",
+      "file_name": "b11_corr_seed42_2020_test_predictions.npy",
+      "relative_path": "results/remediation/predictions/b11_corr_seed42_2020_test_predictions.npy",
+      "size_bytes": 36093128,
+      "sha256": "9692855193b9ca6f055ae733669a9bfddd2ff87c6396fda8eca16eaf5fb6736e",
+      "underlying_seed": 42
+    },
+    "2019_evalA::B1_corr": {
+      "horizon": "2019_evalA",
+      "model": "B1_corr",
+      "file_name": "b1_corr_2019_evalA_predictions.npy",
+      "relative_path": "results/remediation/predictions/b1_corr_2019_evalA_predictions.npy",
+      "size_bytes": 171626108,
+      "sha256": "d2196aa7a5f7727e3ee4b6ce8c39b42a1faa17d1cc982de8ebd91dc520a8004f",
+      "underlying_seed": "deterministic"
+    },
+    "2019_evalA::B8_frozen": {
+      "horizon": "2019_evalA",
+      "model": "B8_frozen",
+      "file_name": "b8_frozen_2019_evalA_predictions.npy",
+      "relative_path": "results/remediation/predictions/b8_frozen_2019_evalA_predictions.npy",
+      "size_bytes": 171626108,
+      "sha256": "a3903cf3d2b48b845096a2ffa7038cae8571c71fc6a7580b35d3a481be313027",
+      "underlying_seed": "deterministic"
+    },
+    "2019_evalA::B9_corr": {
+      "horizon": "2019_evalA",
+      "model": "B9_corr",
+      "file_name": "b9_corr_seed42_2019_evalA_predictions.npy",
+      "relative_path": "results/remediation/predictions/b9_corr_seed42_2019_evalA_predictions.npy",
+      "size_bytes": 171626108,
+      "sha256": "d76cec3a6f4b73f882341e2539894f319b7fced5baa20c444649dbc2520b89e6",
+      "underlying_seed": 42
+    },
+    "2019_evalA::B10_corr": {
+      "horizon": "2019_evalA",
+      "model": "B10_corr",
+      "file_name": "b10_corr_seed42_2019_evalA_predictions.npy",
+      "relative_path": "results/remediation/predictions/b10_corr_seed42_2019_evalA_predictions.npy",
+      "size_bytes": 171626108,
+      "sha256": "97becbe79b1337e00d97cb7a5d3034d70dcccdbc07e5cdd934df23bfcf3d9ca8",
+      "underlying_seed": 42
+    },
+    "2019_evalA::Hybrid_D1_corr": {
+      "horizon": "2019_evalA",
+      "model": "Hybrid_D1_corr",
+      "file_name": "hybrid_d1_corr_seed42_2019_evalA_predictions.npy",
+      "relative_path": "results/remediation/predictions/hybrid_d1_corr_seed42_2019_evalA_predictions.npy",
+      "size_bytes": 171626108,
+      "sha256": "79763df0620eabab369639ba1398bad0bd086b82d89ec80105565fffb7f79a90",
+      "underlying_seed": 42
+    },
+    "2019_evalA::B11_corr": {
+      "horizon": "2019_evalA",
+      "model": "B11_corr",
+      "file_name": "b11_corr_seed42_2019_evalA_predictions.npy",
+      "relative_path": "results/remediation/predictions/b11_corr_seed42_2019_evalA_predictions.npy",
+      "size_bytes": 171626108,
+      "sha256": "c3f561ef475b2836f43ac3ab3c5e25c03a126ec552d9a3f25949d3aaf6a3cb41",
+      "underlying_seed": 42
+    },
+    "2021_evalA::B1_corr": {
+      "horizon": "2021_evalA",
+      "model": "B1_corr",
+      "file_name": "b1_corr_2021_evalA_predictions.npy",
+      "relative_path": "results/remediation/predictions/b1_corr_2021_evalA_predictions.npy",
+      "size_bytes": 171612128,
+      "sha256": "f9d5beacc8e6cd8f87e77ad3fe68e9c494aad775053b53ac7504d91115e2a777",
+      "underlying_seed": "deterministic"
+    },
+    "2021_evalA::B8_frozen": {
+      "horizon": "2021_evalA",
+      "model": "B8_frozen",
+      "file_name": "b8_frozen_2021_evalA_predictions.npy",
+      "relative_path": "results/remediation/predictions/b8_frozen_2021_evalA_predictions.npy",
+      "size_bytes": 171612128,
+      "sha256": "a5685745969263935610dfb7a719f71b6c0144daf33e8945c39dc01807ac63e2",
+      "underlying_seed": "deterministic"
+    },
+    "2021_evalA::B9_corr": {
+      "horizon": "2021_evalA",
+      "model": "B9_corr",
+      "file_name": "b9_corr_seed42_2021_evalA_predictions.npy",
+      "relative_path": "results/remediation/predictions/b9_corr_seed42_2021_evalA_predictions.npy",
+      "size_bytes": 171612128,
+      "sha256": "8630e2a77801258710b64f847507bf82aeeb53aad80dfc3ee7abeceef7180d43",
+      "underlying_seed": 42
+    },
+    "2021_evalA::B10_corr": {
+      "horizon": "2021_evalA",
+      "model": "B10_corr",
+      "file_name": "b10_corr_seed42_2021_evalA_predictions.npy",
+      "relative_path": "results/remediation/predictions/b10_corr_seed42_2021_evalA_predictions.npy",
+      "size_bytes": 171612128,
+      "sha256": "6558c6bb8d5aa5fec464c3cfa7c1107f597771d7a548cd90a8bd84e052dc7644",
+      "underlying_seed": 42
+    },
+    "2021_evalA::Hybrid_D1_corr": {
+      "horizon": "2021_evalA",
+      "model": "Hybrid_D1_corr",
+      "file_name": "hybrid_d1_corr_seed42_2021_evalA_predictions.npy",
+      "relative_path": "results/remediation/predictions/hybrid_d1_corr_seed42_2021_evalA_predictions.npy",
+      "size_bytes": 171612128,
+      "sha256": "c5531f84a121c72ef547ae16f09b33dbb4d9ce67ed6dab754aea47ac593b0894",
+      "underlying_seed": 42
+    },
+    "2021_evalA::B11_corr": {
+      "horizon": "2021_evalA",
+      "model": "B11_corr",
+      "file_name": "b11_corr_seed42_2021_evalA_predictions.npy",
+      "relative_path": "results/remediation/predictions/b11_corr_seed42_2021_evalA_predictions.npy",
+      "size_bytes": 171612128,
+      "sha256": "9310c67540ff8f85a4681f919eac0046dc7e0d8736190128678a620f8370d1ff",
+      "underlying_seed": 42
+    },
+    "2021_full_year::B1_corr": {
+      "horizon": "2021_full_year",
+      "model": "B1_corr",
+      "file_name": "b1_corr_2021_full_year_predictions.npy",
+      "relative_path": "results/remediation/predictions/b1_corr_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "c6995a4a4150cae4c9c479b61d65930d5114f4bb3690aeebd9e62b1100378a1a",
+      "underlying_seed": "deterministic"
+    },
+    "2021_full_year::B8_frozen": {
+      "horizon": "2021_full_year",
+      "model": "B8_frozen",
+      "file_name": "b8_frozen_2021_full_year_predictions.npy",
+      "relative_path": "results/remediation/predictions/b8_frozen_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "3da2255043fa86cbb4589b448daa5e86325674bdbc005ccd1cb470ef66d8cf46",
+      "underlying_seed": "deterministic"
+    },
+    "2021_full_year::B9_corr": {
+      "horizon": "2021_full_year",
+      "model": "B9_corr",
+      "file_name": "b9_corr_seed42_2021_full_year_predictions.npy",
+      "relative_path": "results/remediation/predictions/b9_corr_seed42_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "bf63a8153d836983ef06a6500db1566e49eca24719ed76078eb747e3db339a34",
+      "underlying_seed": 42
+    },
+    "2021_full_year::B10_corr": {
+      "horizon": "2021_full_year",
+      "model": "B10_corr",
+      "file_name": "b10_corr_seed42_2021_full_year_predictions.npy",
+      "relative_path": "results/remediation/predictions/b10_corr_seed42_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "d99fcb5685270bb09de668aae4e24dc60e78b400ace16d8f1051b3502c832fa6",
+      "underlying_seed": 42
+    },
+    "2021_full_year::Hybrid_D1_corr": {
+      "horizon": "2021_full_year",
+      "model": "Hybrid_D1_corr",
+      "file_name": "hybrid_d1_corr_seed42_2021_full_year_predictions.npy",
+      "relative_path": "results/remediation/predictions/hybrid_d1_corr_seed42_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "590b92166fab26ecaf03b56b458902b0f2147bc952fdac9e8800038e2ac949da",
+      "underlying_seed": 42
+    },
+    "2021_full_year::B11_corr": {
+      "horizon": "2021_full_year",
+      "model": "B11_corr",
+      "file_name": "b11_corr_seed42_2021_full_year_predictions.npy",
+      "relative_path": "results/remediation/predictions/b11_corr_seed42_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "1c137fd6a038f5f04af9311defc9bda7bcaaa1e60458352d990806eb6d77a9eb",
+      "underlying_seed": 42
+    },
+    "2021_evalC::B1_corr": {
+      "horizon": "2021_evalC",
+      "model": "B1_corr",
+      "file_name": "b1_corr_2021_full_year_predictions.npy",
+      "relative_path": "results/remediation/predictions/b1_corr_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "c6995a4a4150cae4c9c479b61d65930d5114f4bb3690aeebd9e62b1100378a1a",
+      "underlying_seed": "deterministic"
+    },
+    "2021_evalC::B8_frozen": {
+      "horizon": "2021_evalC",
+      "model": "B8_frozen",
+      "file_name": "b8_frozen_2021_full_year_predictions.npy",
+      "relative_path": "results/remediation/predictions/b8_frozen_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "3da2255043fa86cbb4589b448daa5e86325674bdbc005ccd1cb470ef66d8cf46",
+      "underlying_seed": "deterministic"
+    },
+    "2021_evalC::B9_corr": {
+      "horizon": "2021_evalC",
+      "model": "B9_corr",
+      "file_name": "b9_corr_seed42_2021_full_year_predictions.npy",
+      "relative_path": "results/remediation/predictions/b9_corr_seed42_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "bf63a8153d836983ef06a6500db1566e49eca24719ed76078eb747e3db339a34",
+      "underlying_seed": 42
+    },
+    "2021_evalC::B10_corr": {
+      "horizon": "2021_evalC",
+      "model": "B10_corr",
+      "file_name": "b10_corr_seed42_2021_full_year_predictions.npy",
+      "relative_path": "results/remediation/predictions/b10_corr_seed42_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "d99fcb5685270bb09de668aae4e24dc60e78b400ace16d8f1051b3502c832fa6",
+      "underlying_seed": 42
+    },
+    "2021_evalC::Hybrid_D1_corr": {
+      "horizon": "2021_evalC",
+      "model": "Hybrid_D1_corr",
+      "file_name": "hybrid_d1_corr_seed42_2021_full_year_predictions.npy",
+      "relative_path": "results/remediation/predictions/hybrid_d1_corr_seed42_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "590b92166fab26ecaf03b56b458902b0f2147bc952fdac9e8800038e2ac949da",
+      "underlying_seed": 42
+    },
+    "2021_evalC::B11_corr": {
+      "horizon": "2021_evalC",
+      "model": "B11_corr",
+      "file_name": "b11_corr_seed42_2021_full_year_predictions.npy",
+      "relative_path": "results/remediation/predictions/b11_corr_seed42_2021_full_year_predictions.npy",
+      "size_bytes": 248565128,
+      "sha256": "1c137fd6a038f5f04af9311defc9bda7bcaaa1e60458352d990806eb6d77a9eb",
+      "underlying_seed": 42
+    }
+  }
+}

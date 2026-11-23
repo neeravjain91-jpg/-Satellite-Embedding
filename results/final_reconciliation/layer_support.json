@@ -1,0 +1,2283 @@
+{
+  "generated_at_utc": "2026-11-20T10:41:00.562710+00:00",
+  "canonical_depth_levels_m": [
+    0.0,
+    5.0,
+    10.0,
+    20.0,
+    30.0,
+    50.0,
+    75.0,
+    100.0,
+    125.0,
+    150.0,
+    200.0,
+    300.0,
+    500.0,
+    700.0,
+    1000.0
+  ],
+  "layer_specifications": {
+    "surface_layer": {
+      "depth_range": "0 - 30 m",
+      "canonical_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "depth_levels_m": [
+        0.0,
+        5.0,
+        10.0,
+        20.0,
+        30.0
+      ],
+      "levels_count": 5
+    },
+    "thermocline_layer": {
+      "depth_range": "50 - 200 m",
+      "canonical_indices": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "depth_levels_m": [
+        50.0,
+        75.0,
+        100.0,
+        125.0,
+        150.0,
+        200.0
+      ],
+      "levels_count": 6
+    },
+    "deep_ocean_layer": {
+      "depth_range": "300 - 1000 m",
+      "canonical_indices": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "depth_levels_m": [
+        300.0,
+        500.0,
+        700.0,
+        1000.0
+      ],
+      "levels_count": 4
+    }
+  },
+  "audit_of_issue_5_deep_ocean_anomaly": {
+    "flagged_statement": "The report labels a layer as 300-500 m while reporting 18,405,490 points.",
+    "mathematical_investigation": {
+      "total_2021_full_year_valid_points": 55216470,
+      "arithmetic_division_by_3": 18405490.0,
+      "explanation": "55,216,470 / 3 = exactly 18,405,490. An analyst mistakenly divided the total valid point count by 3, assuming three equal 5-level layers. In reality, bathymetry causes shallower depths to have higher point counts than deeper levels.",
+      "deep_ocean_300_500m_impossibility_proof": "The canonical vertical grid contains depths: 300.0 m (Index 11) and 500.0 m (Index 12). If the layer were restricted to 300-500 m, it would comprise only 2 levels, with a theoretical maximum point count of 4,142,750 * 2 = 8,285,500 points, and actual valid count of 6,832,800 points. It is mathematically impossible for a 300-500 m layer to contain 18,405,490 points.",
+      "definitive_layer_reconciliation": "The actual layer implemented in the code (DEEP_IDXS = [11, 12, 13, 14]) is Deep Ocean (300-1000 m), which contains 4 canonical levels: [300.0, 500.0, 700.0, 1000.0] m. On 2021 Full Year, this layer contains exactly 13,448,425 valid 3D points. The label '300-500 m' in the table note was a transcription typo for '300-1000 m', and the number 18,405,490 was a naive uniform-division artifact."
+    }
+  },
+  "horizons_layers_metrics": {
+    "2020_test": {
+      "description": "Retrospective 2020 Test (Days 313..365, Nov 9..Dec 31, 2020)",
+      "days_count": 53,
+      "total_columns": 601550,
+      "total_valid_3d_points": 8017734,
+      "layer_support": {
+        "surface_0_30m": {
+          "levels_count": 5,
+          "depths_m": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0
+          ],
+          "valid_points_count": 2952206,
+          "max_possible_points": 3007750,
+          "valid_coverage_pct": 98.1533
+        },
+        "thermocline_50_200m": {
+          "levels_count": 6,
+          "depths_m": [
+            50.0,
+            75.0,
+            100.0,
+            125.0,
+            150.0,
+            200.0
+          ],
+          "valid_points_count": 3112743,
+          "max_possible_points": 3609300,
+          "valid_coverage_pct": 86.2423
+        },
+        "deep_300_1000m": {
+          "levels_count": 4,
+          "depths_m": [
+            300.0,
+            500.0,
+            700.0,
+            1000.0
+          ],
+          "valid_points_count": 1952785,
+          "max_possible_points": 2406200,
+          "valid_coverage_pct": 81.1564
+        }
+      },
+      "models_layers": {
+        "B1_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 3007750,
+            "valid_points_count": 2952206,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 1.01123,
+            "unweighted_rmse": 1.007535,
+            "pooled_mae": 0.746389,
+            "unweighted_mae": 0.745387,
+            "pooled_bias": 0.47228,
+            "unweighted_bias": 0.467833
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 3609300,
+            "valid_points_count": 3112743,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 2.08303,
+            "unweighted_rmse": 2.023587,
+            "pooled_mae": 1.574322,
+            "unweighted_mae": 1.576301,
+            "pooled_bias": 0.503086,
+            "unweighted_bias": 0.510283
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 2406200,
+            "valid_points_count": 1952785,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.44256,
+            "unweighted_rmse": 0.42358,
+            "pooled_mae": 0.320381,
+            "unweighted_mae": 0.319194,
+            "pooled_bias": 0.088764,
+            "unweighted_bias": 0.087679
+          }
+        },
+        "B8_frozen": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 3007750,
+            "valid_points_count": 2952206,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.632025,
+            "unweighted_rmse": 0.605668,
+            "pooled_mae": 0.454179,
+            "unweighted_mae": 0.456923,
+            "pooled_bias": -0.322555,
+            "unweighted_bias": -0.325832
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 3609300,
+            "valid_points_count": 3112743,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.482653,
+            "unweighted_rmse": 1.464398,
+            "pooled_mae": 1.114441,
+            "unweighted_mae": 1.113859,
+            "pooled_bias": 0.140037,
+            "unweighted_bias": 0.146736
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 2406200,
+            "valid_points_count": 1952785,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.736403,
+            "unweighted_rmse": 0.719959,
+            "pooled_mae": 0.521321,
+            "unweighted_mae": 0.519728,
+            "pooled_bias": 0.099574,
+            "unweighted_bias": 0.099248
+          }
+        },
+        "B9_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 3007750,
+            "valid_points_count": 2952206,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.807395,
+            "unweighted_rmse": 0.803252,
+            "pooled_mae": 0.597314,
+            "unweighted_mae": 0.598469,
+            "pooled_bias": -0.14958,
+            "unweighted_bias": -0.153973
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 3609300,
+            "valid_points_count": 3112743,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.263148,
+            "unweighted_rmse": 1.234766,
+            "pooled_mae": 0.955618,
+            "unweighted_mae": 0.95361,
+            "pooled_bias": -0.077298,
+            "unweighted_bias": -0.073973
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 2406200,
+            "valid_points_count": 1952785,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.403368,
+            "unweighted_rmse": 0.395362,
+            "pooled_mae": 0.299237,
+            "unweighted_mae": 0.2986,
+            "pooled_bias": -0.055681,
+            "unweighted_bias": -0.055368
+          }
+        },
+        "B10_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 3007750,
+            "valid_points_count": 2952206,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.808439,
+            "unweighted_rmse": 0.804304,
+            "pooled_mae": 0.598375,
+            "unweighted_mae": 0.599532,
+            "pooled_bias": -0.153902,
+            "unweighted_bias": -0.158262
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 3609300,
+            "valid_points_count": 3112743,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.262695,
+            "unweighted_rmse": 1.234491,
+            "pooled_mae": 0.955705,
+            "unweighted_mae": 0.953683,
+            "pooled_bias": -0.072262,
+            "unweighted_bias": -0.068785
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 2406200,
+            "valid_points_count": 1952785,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.402687,
+            "unweighted_rmse": 0.394767,
+            "pooled_mae": 0.298647,
+            "unweighted_mae": 0.298019,
+            "pooled_bias": -0.050713,
+            "unweighted_bias": -0.050411
+          }
+        },
+        "Hybrid_D1_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 3007750,
+            "valid_points_count": 2952206,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.60896,
+            "unweighted_rmse": 0.587889,
+            "pooled_mae": 0.443753,
+            "unweighted_mae": 0.446256,
+            "pooled_bias": -0.309318,
+            "unweighted_bias": -0.312295
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 3609300,
+            "valid_points_count": 3112743,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.256484,
+            "unweighted_rmse": 1.228584,
+            "pooled_mae": 0.951406,
+            "unweighted_mae": 0.94961,
+            "pooled_bias": -0.071319,
+            "unweighted_bias": -0.067891
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 2406200,
+            "valid_points_count": 1952785,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.402687,
+            "unweighted_rmse": 0.394767,
+            "pooled_mae": 0.298647,
+            "unweighted_mae": 0.298019,
+            "pooled_bias": -0.050713,
+            "unweighted_bias": -0.050411
+          }
+        },
+        "B11_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 3007750,
+            "valid_points_count": 2952206,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.623164,
+            "unweighted_rmse": 0.58199,
+            "pooled_mae": 0.41409,
+            "unweighted_mae": 0.417328,
+            "pooled_bias": -0.202455,
+            "unweighted_bias": -0.206469
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 3609300,
+            "valid_points_count": 3112743,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.283931,
+            "unweighted_rmse": 1.257526,
+            "pooled_mae": 0.977872,
+            "unweighted_mae": 0.975276,
+            "pooled_bias": -0.140909,
+            "unweighted_bias": -0.134638
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 2406200,
+            "valid_points_count": 1952785,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.400097,
+            "unweighted_rmse": 0.391998,
+            "pooled_mae": 0.293778,
+            "unweighted_mae": 0.293143,
+            "pooled_bias": 0.012096,
+            "unweighted_bias": 0.012377
+          }
+        }
+      }
+    },
+    "2019_evalA": {
+      "description": "Out-of-year 2019 Eval A (Days 0..251, Jan 1..Sep 9, 2019)",
+      "days_count": 252,
+      "total_columns": 2860433,
+      "total_valid_3d_points": 38122522,
+      "layer_support": {
+        "surface_0_30m": {
+          "levels_count": 5,
+          "depths_m": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0
+          ],
+          "valid_points_count": 14037370,
+          "max_possible_points": 14302165,
+          "valid_coverage_pct": 98.1486
+        },
+        "thermocline_50_200m": {
+          "levels_count": 6,
+          "depths_m": [
+            50.0,
+            75.0,
+            100.0,
+            125.0,
+            150.0,
+            200.0
+          ],
+          "valid_points_count": 14800212,
+          "max_possible_points": 17162598,
+          "valid_coverage_pct": 86.2353
+        },
+        "deep_300_1000m": {
+          "levels_count": 4,
+          "depths_m": [
+            300.0,
+            500.0,
+            700.0,
+            1000.0
+          ],
+          "valid_points_count": 9284940,
+          "max_possible_points": 11441732,
+          "valid_coverage_pct": 81.1498
+        }
+      },
+      "models_layers": {
+        "B1_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 14302165,
+            "valid_points_count": 14037370,
+            "coverage_percentage": 98.1486,
+            "pooled_rmse": 1.551695,
+            "unweighted_rmse": 1.543055,
+            "pooled_mae": 1.164238,
+            "unweighted_mae": 1.162475,
+            "pooled_bias": 0.105482,
+            "unweighted_bias": 0.104953
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 17162598,
+            "valid_points_count": 14800212,
+            "coverage_percentage": 86.2353,
+            "pooled_rmse": 1.61306,
+            "unweighted_rmse": 1.579155,
+            "pooled_mae": 1.188988,
+            "unweighted_mae": 1.191326,
+            "pooled_bias": 0.190559,
+            "unweighted_bias": 0.194411
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 11441732,
+            "valid_points_count": 9284940,
+            "coverage_percentage": 81.1498,
+            "pooled_rmse": 0.434793,
+            "unweighted_rmse": 0.423195,
+            "pooled_mae": 0.308856,
+            "unweighted_mae": 0.307981,
+            "pooled_bias": 0.090643,
+            "unweighted_bias": 0.090299
+          }
+        },
+        "B8_frozen": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 14302165,
+            "valid_points_count": 14037370,
+            "coverage_percentage": 98.1486,
+            "pooled_rmse": 0.589185,
+            "unweighted_rmse": 0.578519,
+            "pooled_mae": 0.40647,
+            "unweighted_mae": 0.408248,
+            "pooled_bias": -0.153619,
+            "unweighted_bias": -0.154759
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 17162598,
+            "valid_points_count": 14800212,
+            "coverage_percentage": 86.2353,
+            "pooled_rmse": 1.232041,
+            "unweighted_rmse": 1.224224,
+            "pooled_mae": 0.94781,
+            "unweighted_mae": 0.948407,
+            "pooled_bias": -0.098587,
+            "unweighted_bias": -0.090874
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 11441732,
+            "valid_points_count": 9284940,
+            "coverage_percentage": 81.1498,
+            "pooled_rmse": 0.630608,
+            "unweighted_rmse": 0.622057,
+            "pooled_mae": 0.456061,
+            "unweighted_mae": 0.454878,
+            "pooled_bias": 0.228658,
+            "unweighted_bias": 0.227672
+          }
+        },
+        "B9_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 14302165,
+            "valid_points_count": 14037370,
+            "coverage_percentage": 98.1486,
+            "pooled_rmse": 0.634036,
+            "unweighted_rmse": 0.632167,
+            "pooled_mae": 0.452645,
+            "unweighted_mae": 0.453381,
+            "pooled_bias": 0.066832,
+            "unweighted_bias": 0.065185
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 17162598,
+            "valid_points_count": 14800212,
+            "coverage_percentage": 86.2353,
+            "pooled_rmse": 1.226268,
+            "unweighted_rmse": 1.203937,
+            "pooled_mae": 0.916948,
+            "unweighted_mae": 0.917216,
+            "pooled_bias": -0.148152,
+            "unweighted_bias": -0.144519
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 11441732,
+            "valid_points_count": 9284940,
+            "coverage_percentage": 81.1498,
+            "pooled_rmse": 0.408682,
+            "unweighted_rmse": 0.401484,
+            "pooled_mae": 0.293601,
+            "unweighted_mae": 0.293031,
+            "pooled_bias": 0.045963,
+            "unweighted_bias": 0.046271
+          }
+        },
+        "B10_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 14302165,
+            "valid_points_count": 14037370,
+            "coverage_percentage": 98.1486,
+            "pooled_rmse": 0.634206,
+            "unweighted_rmse": 0.632359,
+            "pooled_mae": 0.452435,
+            "unweighted_mae": 0.453171,
+            "pooled_bias": 0.063765,
+            "unweighted_bias": 0.062157
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 17162598,
+            "valid_points_count": 14800212,
+            "coverage_percentage": 86.2353,
+            "pooled_rmse": 1.224723,
+            "unweighted_rmse": 1.202697,
+            "pooled_mae": 0.915772,
+            "unweighted_mae": 0.916052,
+            "pooled_bias": -0.141374,
+            "unweighted_bias": -0.137651
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 11441732,
+            "valid_points_count": 9284940,
+            "coverage_percentage": 81.1498,
+            "pooled_rmse": 0.408897,
+            "unweighted_rmse": 0.401712,
+            "pooled_mae": 0.293776,
+            "unweighted_mae": 0.293209,
+            "pooled_bias": 0.048193,
+            "unweighted_bias": 0.048478
+          }
+        },
+        "Hybrid_D1_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 14302165,
+            "valid_points_count": 14037370,
+            "coverage_percentage": 98.1486,
+            "pooled_rmse": 0.554876,
+            "unweighted_rmse": 0.550179,
+            "pooled_mae": 0.382092,
+            "unweighted_mae": 0.383176,
+            "pooled_bias": -0.128539,
+            "unweighted_bias": -0.12902
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 17162598,
+            "valid_points_count": 14800212,
+            "coverage_percentage": 86.2353,
+            "pooled_rmse": 1.21753,
+            "unweighted_rmse": 1.194531,
+            "pooled_mae": 0.91076,
+            "unweighted_mae": 0.911304,
+            "pooled_bias": -0.146847,
+            "unweighted_bias": -0.142836
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 11441732,
+            "valid_points_count": 9284940,
+            "coverage_percentage": 81.1498,
+            "pooled_rmse": 0.408897,
+            "unweighted_rmse": 0.401712,
+            "pooled_mae": 0.293776,
+            "unweighted_mae": 0.293209,
+            "pooled_bias": 0.048193,
+            "unweighted_bias": 0.048478
+          }
+        },
+        "B11_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 14302165,
+            "valid_points_count": 14037370,
+            "coverage_percentage": 98.1486,
+            "pooled_rmse": 0.55878,
+            "unweighted_rmse": 0.5467,
+            "pooled_mae": 0.36883,
+            "unweighted_mae": 0.370495,
+            "pooled_bias": -0.052375,
+            "unweighted_bias": -0.05323
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 17162598,
+            "valid_points_count": 14800212,
+            "coverage_percentage": 86.2353,
+            "pooled_rmse": 1.240191,
+            "unweighted_rmse": 1.217883,
+            "pooled_mae": 0.935684,
+            "unweighted_mae": 0.935949,
+            "pooled_bias": -0.212254,
+            "unweighted_bias": -0.209062
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 11441732,
+            "valid_points_count": 9284940,
+            "coverage_percentage": 81.1498,
+            "pooled_rmse": 0.41057,
+            "unweighted_rmse": 0.404266,
+            "pooled_mae": 0.295184,
+            "unweighted_mae": 0.29464,
+            "pooled_bias": 0.071748,
+            "unweighted_bias": 0.072343
+          }
+        }
+      }
+    },
+    "2021_evalA": {
+      "description": "2021 Eval A (Days 0..251, Jan 1..Sep 9, 2021; exposed during exploration)",
+      "days_count": 252,
+      "total_columns": 2860200,
+      "total_valid_3d_points": 38122056,
+      "layer_support": {
+        "surface_0_30m": {
+          "levels_count": 5,
+          "depths_m": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0
+          ],
+          "valid_points_count": 14036904,
+          "max_possible_points": 14301000,
+          "valid_coverage_pct": 98.1533
+        },
+        "thermocline_50_200m": {
+          "levels_count": 6,
+          "depths_m": [
+            50.0,
+            75.0,
+            100.0,
+            125.0,
+            150.0,
+            200.0
+          ],
+          "valid_points_count": 14800212,
+          "max_possible_points": 17161200,
+          "valid_coverage_pct": 86.2423
+        },
+        "deep_300_1000m": {
+          "levels_count": 4,
+          "depths_m": [
+            300.0,
+            500.0,
+            700.0,
+            1000.0
+          ],
+          "valid_points_count": 9284940,
+          "max_possible_points": 11440800,
+          "valid_coverage_pct": 81.1564
+        }
+      },
+      "models_layers": {
+        "B1_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 14301000,
+            "valid_points_count": 14036904,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 1.561318,
+            "unweighted_rmse": 1.552147,
+            "pooled_mae": 1.163913,
+            "unweighted_mae": 1.162229,
+            "pooled_bias": 0.126001,
+            "unweighted_bias": 0.125368
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 17161200,
+            "valid_points_count": 14800212,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.849073,
+            "unweighted_rmse": 1.803772,
+            "pooled_mae": 1.401123,
+            "unweighted_mae": 1.404437,
+            "pooled_bias": -0.363334,
+            "unweighted_bias": -0.364411
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 11440800,
+            "valid_points_count": 9284940,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.483562,
+            "unweighted_rmse": 0.4713,
+            "pooled_mae": 0.344607,
+            "unweighted_mae": 0.34366,
+            "pooled_bias": 8.7e-05,
+            "unweighted_bias": 0.001182
+          }
+        },
+        "B8_frozen": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 14301000,
+            "valid_points_count": 14036904,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.565478,
+            "unweighted_rmse": 0.560881,
+            "pooled_mae": 0.395956,
+            "unweighted_mae": 0.397054,
+            "pooled_bias": -0.157531,
+            "unweighted_bias": -0.157488
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 17161200,
+            "valid_points_count": 14800212,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.178777,
+            "unweighted_rmse": 1.168168,
+            "pooled_mae": 0.894835,
+            "unweighted_mae": 0.896811,
+            "pooled_bias": -0.207277,
+            "unweighted_bias": -0.205388
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 11440800,
+            "valid_points_count": 9284940,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.614011,
+            "unweighted_rmse": 0.603186,
+            "pooled_mae": 0.44551,
+            "unweighted_mae": 0.444398,
+            "pooled_bias": 0.067091,
+            "unweighted_bias": 0.067862
+          }
+        },
+        "B9_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 14301000,
+            "valid_points_count": 14036904,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.630999,
+            "unweighted_rmse": 0.630118,
+            "pooled_mae": 0.459267,
+            "unweighted_mae": 0.45986,
+            "pooled_bias": 0.017403,
+            "unweighted_bias": 0.016077
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 17161200,
+            "valid_points_count": 14800212,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.275735,
+            "unweighted_rmse": 1.253869,
+            "pooled_mae": 0.960483,
+            "unweighted_mae": 0.961638,
+            "pooled_bias": -0.332405,
+            "unweighted_bias": -0.332428
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 11440800,
+            "valid_points_count": 9284940,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.46232,
+            "unweighted_rmse": 0.454682,
+            "pooled_mae": 0.330756,
+            "unweighted_mae": 0.330163,
+            "pooled_bias": -0.011512,
+            "unweighted_bias": -0.010161
+          }
+        },
+        "B10_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 14301000,
+            "valid_points_count": 14036904,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.630597,
+            "unweighted_rmse": 0.629716,
+            "pooled_mae": 0.458983,
+            "unweighted_mae": 0.459578,
+            "pooled_bias": 0.013425,
+            "unweighted_bias": 0.012139
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 17161200,
+            "valid_points_count": 14800212,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.271719,
+            "unweighted_rmse": 1.250113,
+            "pooled_mae": 0.957296,
+            "unweighted_mae": 0.958427,
+            "pooled_bias": -0.323886,
+            "unweighted_bias": -0.323776
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 11440800,
+            "valid_points_count": 9284940,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.461863,
+            "unweighted_rmse": 0.454298,
+            "pooled_mae": 0.330655,
+            "unweighted_mae": 0.330069,
+            "pooled_bias": -0.008642,
+            "unweighted_bias": -0.007318
+          }
+        },
+        "Hybrid_D1_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 14301000,
+            "valid_points_count": 14036904,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.542616,
+            "unweighted_rmse": 0.540771,
+            "pooled_mae": 0.381895,
+            "unweighted_mae": 0.382614,
+            "pooled_bias": -0.14689,
+            "unweighted_bias": -0.146637
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 17161200,
+            "valid_points_count": 14800212,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.262474,
+            "unweighted_rmse": 1.238486,
+            "pooled_mae": 0.948067,
+            "unweighted_mae": 0.949684,
+            "pooled_bias": -0.323613,
+            "unweighted_bias": -0.323518
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 11440800,
+            "valid_points_count": 9284940,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.461863,
+            "unweighted_rmse": 0.454298,
+            "pooled_mae": 0.330655,
+            "unweighted_mae": 0.330069,
+            "pooled_bias": -0.008642,
+            "unweighted_bias": -0.007318
+          }
+        },
+        "B11_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 14301000,
+            "valid_points_count": 14036904,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.529595,
+            "unweighted_rmse": 0.522936,
+            "pooled_mae": 0.354922,
+            "unweighted_mae": 0.356157,
+            "pooled_bias": -0.031647,
+            "unweighted_bias": -0.031523
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 17161200,
+            "valid_points_count": 14800212,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.307794,
+            "unweighted_rmse": 1.284086,
+            "pooled_mae": 0.98754,
+            "unweighted_mae": 0.988882,
+            "pooled_bias": -0.363963,
+            "unweighted_bias": -0.36473
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 11440800,
+            "valid_points_count": 9284940,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.466083,
+            "unweighted_rmse": 0.458448,
+            "pooled_mae": 0.334911,
+            "unweighted_mae": 0.334331,
+            "pooled_bias": 0.012289,
+            "unweighted_bias": 0.013918
+          }
+        }
+      }
+    },
+    "2021_full_year": {
+      "description": "2021 Full Year (Days 0..364, Jan 1..Dec 31, 2021; encompasses Eval A and Eval C)",
+      "days_count": 365,
+      "total_columns": 4142750,
+      "total_valid_3d_points": 55216470,
+      "layer_support": {
+        "surface_0_30m": {
+          "levels_count": 5,
+          "depths_m": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0
+          ],
+          "valid_points_count": 20331230,
+          "max_possible_points": 20713750,
+          "valid_coverage_pct": 98.1533
+        },
+        "thermocline_50_200m": {
+          "levels_count": 6,
+          "depths_m": [
+            50.0,
+            75.0,
+            100.0,
+            125.0,
+            150.0,
+            200.0
+          ],
+          "valid_points_count": 21436815,
+          "max_possible_points": 24856500,
+          "valid_coverage_pct": 86.2423
+        },
+        "deep_300_1000m": {
+          "levels_count": 4,
+          "depths_m": [
+            300.0,
+            500.0,
+            700.0,
+            1000.0
+          ],
+          "valid_points_count": 13448425,
+          "max_possible_points": 16571000,
+          "valid_coverage_pct": 81.1564
+        }
+      },
+      "models_layers": {
+        "B1_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 20713750,
+            "valid_points_count": 20331230,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 1.452027,
+            "unweighted_rmse": 1.446418,
+            "pooled_mae": 1.065915,
+            "unweighted_mae": 1.064742,
+            "pooled_bias": 0.161315,
+            "unweighted_bias": 0.160254
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 24856500,
+            "valid_points_count": 21436815,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.981024,
+            "unweighted_rmse": 1.926159,
+            "pooled_mae": 1.490824,
+            "unweighted_mae": 1.493795,
+            "pooled_bias": -0.193268,
+            "unweighted_bias": -0.192803
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 16571000,
+            "valid_points_count": 13448425,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.487842,
+            "unweighted_rmse": 0.476204,
+            "pooled_mae": 0.347828,
+            "unweighted_mae": 0.346906,
+            "pooled_bias": 0.030128,
+            "unweighted_bias": 0.030761
+          }
+        },
+        "B8_frozen": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 20713750,
+            "valid_points_count": 20331230,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.600691,
+            "unweighted_rmse": 0.59293,
+            "pooled_mae": 0.415609,
+            "unweighted_mae": 0.417085,
+            "pooled_bias": -0.168028,
+            "unweighted_bias": -0.168806
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 24856500,
+            "valid_points_count": 21436815,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.315968,
+            "unweighted_rmse": 1.302279,
+            "pooled_mae": 0.993861,
+            "unweighted_mae": 0.994971,
+            "pooled_bias": -0.260074,
+            "unweighted_bias": -0.257247
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 16571000,
+            "valid_points_count": 13448425,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.644711,
+            "unweighted_rmse": 0.632981,
+            "pooled_mae": 0.468684,
+            "unweighted_mae": 0.467454,
+            "pooled_bias": 0.086931,
+            "unweighted_bias": 0.087374
+          }
+        },
+        "B9_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 20713750,
+            "valid_points_count": 20331230,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.695151,
+            "unweighted_rmse": 0.69256,
+            "pooled_mae": 0.502026,
+            "unweighted_mae": 0.502877,
+            "pooled_bias": -0.005795,
+            "unweighted_bias": -0.008027
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 24856500,
+            "valid_points_count": 21436815,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.374364,
+            "unweighted_rmse": 1.349439,
+            "pooled_mae": 1.038299,
+            "unweighted_mae": 1.038858,
+            "pooled_bias": -0.36723,
+            "unweighted_bias": -0.366292
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 16571000,
+            "valid_points_count": 13448425,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.468553,
+            "unweighted_rmse": 0.461175,
+            "pooled_mae": 0.336437,
+            "unweighted_mae": 0.33586,
+            "pooled_bias": -0.01219,
+            "unweighted_bias": -0.010899
+          }
+        },
+        "B10_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 20713750,
+            "valid_points_count": 20331230,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.694981,
+            "unweighted_rmse": 0.692399,
+            "pooled_mae": 0.501775,
+            "unweighted_mae": 0.502629,
+            "pooled_bias": -0.009686,
+            "unweighted_bias": -0.011881
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 24856500,
+            "valid_points_count": 21436815,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.370869,
+            "unweighted_rmse": 1.346167,
+            "pooled_mae": 1.035515,
+            "unweighted_mae": 1.036045,
+            "pooled_bias": -0.358987,
+            "unweighted_bias": -0.357913
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 16571000,
+            "valid_points_count": 13448425,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.4679,
+            "unweighted_rmse": 0.460602,
+            "pooled_mae": 0.336146,
+            "unweighted_mae": 0.335576,
+            "pooled_bias": -0.009008,
+            "unweighted_bias": -0.00774
+          }
+        },
+        "Hybrid_D1_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 20713750,
+            "valid_points_count": 20331230,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.583459,
+            "unweighted_rmse": 0.578214,
+            "pooled_mae": 0.404709,
+            "unweighted_mae": 0.405903,
+            "pooled_bias": -0.159699,
+            "unweighted_bias": -0.160332
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 24856500,
+            "valid_points_count": 21436815,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.362656,
+            "unweighted_rmse": 1.336383,
+            "pooled_mae": 1.027445,
+            "unweighted_mae": 1.0284,
+            "pooled_bias": -0.358796,
+            "unweighted_bias": -0.357733
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 16571000,
+            "valid_points_count": 13448425,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.4679,
+            "unweighted_rmse": 0.460602,
+            "pooled_mae": 0.336146,
+            "unweighted_mae": 0.335576,
+            "pooled_bias": -0.009008,
+            "unweighted_bias": -0.00774
+          }
+        },
+        "B11_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 20713750,
+            "valid_points_count": 20331230,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.585545,
+            "unweighted_rmse": 0.571565,
+            "pooled_mae": 0.388896,
+            "unweighted_mae": 0.390656,
+            "pooled_bias": -0.056868,
+            "unweighted_bias": -0.057902
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 24856500,
+            "valid_points_count": 21436815,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.416279,
+            "unweighted_rmse": 1.388952,
+            "pooled_mae": 1.07405,
+            "unweighted_mae": 1.074544,
+            "pooled_bias": -0.404401,
+            "unweighted_bias": -0.403626
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 16571000,
+            "valid_points_count": 13448425,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.467727,
+            "unweighted_rmse": 0.460973,
+            "pooled_mae": 0.336517,
+            "unweighted_mae": 0.335997,
+            "pooled_bias": 0.022244,
+            "unweighted_bias": 0.02366
+          }
+        }
+      }
+    },
+    "2021_evalC": {
+      "description": "Separately reported late-year 2021 evaluation period (Days 312..364, Nov 9..Dec 31, 2021)",
+      "days_count": 53,
+      "total_columns": 601550,
+      "total_valid_3d_points": 8017734,
+      "layer_support": {
+        "surface_0_30m": {
+          "levels_count": 5,
+          "depths_m": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0
+          ],
+          "valid_points_count": 2952206,
+          "max_possible_points": 3007750,
+          "valid_coverage_pct": 98.1533
+        },
+        "thermocline_50_200m": {
+          "levels_count": 6,
+          "depths_m": [
+            50.0,
+            75.0,
+            100.0,
+            125.0,
+            150.0,
+            200.0
+          ],
+          "valid_points_count": 3112743,
+          "max_possible_points": 3609300,
+          "valid_coverage_pct": 86.2423
+        },
+        "deep_300_1000m": {
+          "levels_count": 4,
+          "depths_m": [
+            300.0,
+            500.0,
+            700.0,
+            1000.0
+          ],
+          "valid_points_count": 1952785,
+          "max_possible_points": 2406200,
+          "valid_coverage_pct": 81.1564
+        }
+      },
+      "models_layers": {
+        "B1_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 3007750,
+            "valid_points_count": 2952206,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 1.01324,
+            "unweighted_rmse": 1.010193,
+            "pooled_mae": 0.802455,
+            "unweighted_mae": 0.801491,
+            "pooled_bias": 0.526659,
+            "unweighted_bias": 0.521932
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 3609300,
+            "valid_points_count": 3112743,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 2.481248,
+            "unweighted_rmse": 2.367725,
+            "pooled_mae": 1.86793,
+            "unweighted_mae": 1.871697,
+            "pooled_bias": 0.188193,
+            "unweighted_bias": 0.193987
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 2406200,
+            "valid_points_count": 1952785,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.481869,
+            "unweighted_rmse": 0.474035,
+            "pooled_mae": 0.344004,
+            "unweighted_mae": 0.343214,
+            "pooled_bias": 0.115552,
+            "unweighted_bias": 0.115008
+          }
+        },
+        "B8_frozen": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 3007750,
+            "valid_points_count": 2952206,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.623906,
+            "unweighted_rmse": 0.602374,
+            "pooled_mae": 0.443707,
+            "unweighted_mae": 0.446285,
+            "pooled_bias": -0.255166,
+            "unweighted_bias": -0.258977
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 3609300,
+            "valid_points_count": 3112743,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.595611,
+            "unweighted_rmse": 1.565407,
+            "pooled_mae": 1.231002,
+            "unweighted_mae": 1.230208,
+            "pooled_bias": -0.359229,
+            "unweighted_bias": -0.354119
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 2406200,
+            "valid_points_count": 1952785,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.700118,
+            "unweighted_rmse": 0.686431,
+            "pooled_mae": 0.511543,
+            "unweighted_mae": 0.510086,
+            "pooled_bias": 0.07858,
+            "unweighted_bias": 0.078748
+          }
+        },
+        "B9_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 3007750,
+            "valid_points_count": 2952206,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.765629,
+            "unweighted_rmse": 0.756815,
+            "pooled_mae": 0.569307,
+            "unweighted_mae": 0.570938,
+            "pooled_bias": -0.147636,
+            "unweighted_bias": -0.152668
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 3609300,
+            "valid_points_count": 3112743,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.648914,
+            "unweighted_rmse": 1.609163,
+            "pooled_mae": 1.277514,
+            "unweighted_mae": 1.276679,
+            "pooled_bias": -0.506024,
+            "unweighted_bias": -0.502548
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 2406200,
+            "valid_points_count": 1952785,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.479606,
+            "unweighted_rmse": 0.473886,
+            "pooled_mae": 0.346454,
+            "unweighted_mae": 0.345868,
+            "pooled_bias": -0.027876,
+            "unweighted_bias": -0.026745
+          }
+        },
+        "B10_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 3007750,
+            "valid_points_count": 2952206,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.766555,
+            "unweighted_rmse": 0.757729,
+            "pooled_mae": 0.570005,
+            "unweighted_mae": 0.571642,
+            "pooled_bias": -0.152698,
+            "unweighted_bias": -0.157714
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 3609300,
+            "valid_points_count": 3112743,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.64706,
+            "unweighted_rmse": 1.60722,
+            "pooled_mae": 1.276307,
+            "unweighted_mae": 1.275385,
+            "pooled_bias": -0.500752,
+            "unweighted_bias": -0.497072
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 2406200,
+            "valid_points_count": 1952785,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.477893,
+            "unweighted_rmse": 0.472279,
+            "pooled_mae": 0.345144,
+            "unweighted_mae": 0.344568,
+            "pooled_bias": -0.022735,
+            "unweighted_bias": -0.021609
+          }
+        },
+        "Hybrid_D1_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 3007750,
+            "valid_points_count": 2952206,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.613011,
+            "unweighted_rmse": 0.593274,
+            "pooled_mae": 0.439544,
+            "unweighted_mae": 0.44206,
+            "pooled_bias": -0.251866,
+            "unweighted_bias": -0.255658
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 3609300,
+            "valid_points_count": 3112743,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.64093,
+            "unweighted_rmse": 1.60036,
+            "pooled_mae": 1.270207,
+            "unweighted_mae": 1.269608,
+            "pooled_bias": -0.497734,
+            "unweighted_bias": -0.494213
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 2406200,
+            "valid_points_count": 1952785,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.477893,
+            "unweighted_rmse": 0.472279,
+            "pooled_mae": 0.345144,
+            "unweighted_mae": 0.344568,
+            "pooled_bias": -0.022735,
+            "unweighted_bias": -0.021609
+          }
+        },
+        "B11_corr": {
+          "surface_0_30m": {
+            "layer_name": "Surface Layer",
+            "depth_range": "0-30 m",
+            "depth_levels_m": [
+              0.0,
+              5.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "levels_count": 5,
+            "max_possible_points": 3007750,
+            "valid_points_count": 2952206,
+            "coverage_percentage": 98.1533,
+            "pooled_rmse": 0.671543,
+            "unweighted_rmse": 0.629591,
+            "pooled_mae": 0.452407,
+            "unweighted_mae": 0.455652,
+            "pooled_bias": -0.183826,
+            "unweighted_bias": -0.188616
+          },
+          "thermocline_50_200m": {
+            "layer_name": "Thermocline Layer",
+            "depth_range": "50-200 m",
+            "depth_levels_m": [
+              50.0,
+              75.0,
+              100.0,
+              125.0,
+              150.0,
+              200.0
+            ],
+            "levels_count": 6,
+            "max_possible_points": 3609300,
+            "valid_points_count": 3112743,
+            "coverage_percentage": 86.2423,
+            "pooled_rmse": 1.701103,
+            "unweighted_rmse": 1.65477,
+            "pooled_mae": 1.322462,
+            "unweighted_mae": 1.320656,
+            "pooled_bias": -0.564781,
+            "unweighted_bias": -0.558797
+          },
+          "deep_300_1000m": {
+            "layer_name": "Deep Ocean Layer",
+            "depth_range": "300-1000 m",
+            "depth_levels_m": [
+              300.0,
+              500.0,
+              700.0,
+              1000.0
+            ],
+            "levels_count": 4,
+            "max_possible_points": 2406200,
+            "valid_points_count": 1952785,
+            "coverage_percentage": 81.1564,
+            "pooled_rmse": 0.463587,
+            "unweighted_rmse": 0.460437,
+            "pooled_mae": 0.332653,
+            "unweighted_mae": 0.332336,
+            "pooled_bias": 0.046729,
+            "unweighted_bias": 0.047611
+          }
+        }
+      }
+    }
+  }
+}

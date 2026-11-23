@@ -99,9 +99,9 @@ def make_tab02_chronology():
 \hline
 2020 Training & 2020-01-01 to 2020-09-08 & 252 d & 3,033,576 & Mutually exclusive & In-sample parameter optimization. Zero test exposure. \\
 2020 Validation & 2020-09-15 to 2020-11-01 & 47 d & 565,786 & Mutually exclusive & Hyperparameter tuning; selection of Hybrid D1 sigmoid $\alpha(z)$. \\
-2020 Test & 2020-11-09 to 2020-12-31 & 53 d & 638,014 & Mutually exclusive & In-year seasonal holdout. Note: 4-block degeneracy at $L=14\,\mathrm{d}$. \\
-2019 Eval A (Retrospective) & 2019-01-01 to 2019-09-09 & 252 d & 2,860,084 & Mutually exclusive & Retrospective out-of-year domain generalization benchmark. \\
-2021 Eval A (Prospective) & 2021-01-01 to 2021-09-09 & 252 d & 2,860,084 & Strict subset of Full Year & Calendar-matched prospective out-of-year evaluation. \\
+2020 Test & 2020-11-09 to 2020-12-31 & 53 d & 601,550 & Mutually exclusive & In-year seasonal holdout. Note: 4-block degeneracy at $L=14\,\mathrm{d}$. \\
+2019 Eval A (Retrospective) & 2019-01-01 to 2019-09-09 & 252 d & 2,860,433 & Mutually exclusive & Prior-year domain generalization benchmark (IOD+ event). \\
+2021 Eval A (Prospective) & 2021-01-01 to 2021-09-09 & 252 d & 2,860,200 & Strict subset of Full Year & Calendar-matched prospective out-of-year evaluation. \\
 2021 Full Year & 2021-01-01 to 2021-12-31 & 365 d & 4,142,750 & Parent interval & Complete annual cycle; authoritative out-of-year benchmark. \\
 2021 Late-Year (Eval C) & 2021-11-09 to 2021-12-31 & 53 d & 601,550 & Strict subset of Full Year & Calendar-matched to 2020 Test. Not a blind holdout (pre-exposed). \\
 \hline\hline
@@ -124,11 +124,11 @@ def make_tab03_architectures():
 \textbf{Model Identifier} & \textbf{Architecture Family} & \textbf{Input Feature Vector} & \textbf{Hidden Topology} & \textbf{Trainable Params} & \textbf{Parentage \& Dependencies} \\
 \hline
 B1 Climatology & Static Reference & Lat, Lon, Depth, Day & Look-up table from 2020 Training & 0 & Pure empirical baseline; no neural weights. \\
-B8 Altimetry-CNN & 1D Convolutional & Surface satellite vector & Conv1D ($K=3$, filters 64, 128) + Dense & 311,951 & Certified frozen checkpoint \texttt{c8c6a073}. \\
-B9 ResNet MLP & Residual MLP & Satellite + Harmonics & 4 Residual Blocks (256 units) + Skip & 401,935 & Trained with corrected bijective coordinates. \\
-B10 Ref-Conditioned & Reference-Conditioned & Satellite + Local Climatology & 4 ResBlocks + Monotonicity Projection & 405,775 & Predicts residual $\Delta T(z)$ over $T_{\mathrm{clim}}(z)$. \\
-Hybrid D1 & Depth-Varying Blend & Frozen B8 + B10 Seed 42 & Sigmoidal blend $\alpha(z) = \sigma((z-35)/15)$ & 0 (composite) & Combines B8 (surface/therm) with B10 (deep). \\
-B11 Dual-Branch & Parallel CNN + ResNet & Satellite + Climatology & Dual parallel branches merged at output & 717,726 & End-to-end multi-branch architecture. \\
+B8 Benchmark & Spatiotemporal Conv2D--GRU & $5\times 7\times 3\times 3$ patch (7 satellite channels) & Time-dist.~Conv2D (32, 64) + 2-layer GRU (128) + LayerNorm + MLP & 203,791 & Certified frozen benchmark checkpoint \texttt{c8c6a073}. \\
+B9 ResNet Residual & Climatology-Guided Residual & $5\times 7\times 3\times 3$ patch + B1 climatology & Conv2D--GRU backbone predicting residual $\Delta T(z)$ over $T_{\mathrm{clim}}$ & 203,791 & Retrained with corrected bijective coordinates. \\
+B10 Ref-Conditioned & Depth-Aware Residual & $5\times 7\times 3\times 3$ patch + B1 climatology & Conv2D--GRU backbone + depth weights + monotonic penalty & 203,791 & Predicts residual $\Delta T(z)$ over $T_{\mathrm{clim}}(z)$. \\
+Hybrid D1 & Depth-Varying Composite & Frozen B8 + B10 Seed 42 & Sigmoidal blend $\alpha(z) = \sigma((z-35)/15)$ & 203,791 (composite) & Combines B8 (surface/therm) with B10 (deep). \\
+B11 Dual-Branch & Dual-Branch Thermal-Physical & $5\times 7\times 3\times 3$ patch (7 satellite channels) & Conv2D--GRU backbone + split surface/subsurface heads & 203,791 & End-to-end multi-branch architecture. \\
 \hline\hline
 \end{tabular}
 \end{table*}"""
@@ -261,6 +261,16 @@ def make_tab06_layers_basins():
     h_labels = ["2020 Test (53 d)", "2019 Eval A (252 d)", "2021 Full Year (365 d)"]
     models = ["B8_frozen", "B10_corr", "Hybrid_D1_corr", "B11_corr"]
 
+    def fmt_row(prefix, label, vals):
+        min_v = min(vals)
+        cells = []
+        for v in vals:
+            if abs(v - min_v) < 1e-4:
+                cells.append(f"\\textbf{{{v:.4f}}}")
+            else:
+                cells.append(f"{v:.4f}")
+        return f"{prefix} & {label} & " + " & ".join(cells) + r" \\"
+
     rows = []
     for hk, hdisp in zip(h_keys, h_labels):
         hdata = master_metrics["horizons"][hk]["models"]
@@ -271,11 +281,12 @@ def make_tab06_layers_basins():
         as_vals = [hdata[m]["basins_77_5E"]["arabian_sea_rmse"] for m in models]
         bob_vals = [hdata[m]["basins_77_5E"]["bay_of_bengal_rmse"] for m in models]
 
-        r1 = "\\multirow{5}{*}{%s} & Surface Layer ($0-30\\,\\mathrm{m}$) & %.4f & %.4f & \\textbf{%.4f} & %.4f \\\\" % (hdisp, s_vals[0], s_vals[1], s_vals[2], s_vals[3])
-        r2 = " & Thermocline ($50-200\\,\\mathrm{m}$) & \\textbf{%.4f} & %.4f & %.4f & %.4f \\\\" % (t_vals[0], t_vals[1], t_vals[2], t_vals[3])
-        r3 = " & Deep Ocean ($300-1000\\,\\mathrm{m}$) & %.4f & %.4f & \\textbf{%.4f} & %.4f \\\\" % (d_vals[0], d_vals[1], d_vals[2], d_vals[3])
-        r4 = " & Arabian Sea ($\\leq 77.5^\\circ\\mathrm{E}$) & %.4f & %.4f & \\textbf{%.4f} & %.4f \\\\" % (as_vals[0], as_vals[1], as_vals[2], as_vals[3])
-        r5 = " & Bay of Bengal ($> 77.5^\\circ\\mathrm{E}$) & \\textbf{%.4f} & %.4f & %.4f & %.4f \\\\" % (bob_vals[0], bob_vals[1], bob_vals[2], bob_vals[3])
+        pfx = r"\multirow{5}{*}{" + hdisp + "}"
+        r1 = fmt_row(pfx, "Surface Layer ($0-30\\,\\mathrm{m}$)", s_vals)
+        r2 = fmt_row("", "Thermocline ($50-200\\,\\mathrm{m}$)", t_vals)
+        r3 = fmt_row("", "Deep Ocean ($300-1000\\,\\mathrm{m}$)", d_vals)
+        r4 = fmt_row("", "Arabian Sea ($\\leq 77.5^\\circ\\mathrm{E}$)", as_vals)
+        r5 = fmt_row("", "Bay of Bengal ($> 77.5^\\circ\\mathrm{E}$)", bob_vals)
         rows.extend([r1, r2, r3, r4, r5, "\\hline"])
 
     body = "\n".join(rows)

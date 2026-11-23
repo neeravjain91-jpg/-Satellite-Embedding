@@ -65,14 +65,14 @@
 \newlabel{fig:model_architectures}{{4}{6}{Detailed schematic of comparative deep learning architectures. (a) Baseline B8 Conv2D--GRU Encoder with time-distributed 2D spatial convolution and 2-layer temporal GRU sequence bottleneck. (b) Baseline B10 Reference-Conditioned Conv2D--GRU with physical monotonicity constraint and depth-weighted loss. (c) Hybrid D1 Depth-Varying Sigmoidal Blending combining B8 (surface/thermocline) and B10 (deep ocean)}{figure.4}{}}
 \newlabel{eq:hybrid_blend}{{16}{6}{Comparative Model Architectures}{equation.16}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Multi-Seed Protocol}{6}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Results}{6}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-A}}Headline Cross-Year Performance}{6}{subsection.7.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Master Cross-Year Reconstruction Performance Matrix Across All Five Evaluation Horizons}}{7}{table.4}\protected@file@percent }
 \newlabel{tab:master_performance}{{IV}{7}{Master Cross-Year Reconstruction Performance Matrix Across All Five Evaluation Horizons}{table.4}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Cross-year performance comparison across all five evaluation horizons. (a) Unweighted 15-depth RMSE (°C). (b) Pooled 3D volumetric RMSE (°C). Hybrid D1 consistently achieves the lowest reconstruction error across all horizons.}}{7}{figure.5}\protected@file@percent }
 \newlabel{fig:cross_year}{{5}{7}{Cross-year performance comparison across all five evaluation horizons. (a) Unweighted 15-depth RMSE (°C). (b) Pooled 3D volumetric RMSE (°C). Hybrid D1 consistently achieves the lowest reconstruction error across all horizons}{figure.5}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Multi-seed optimization stability across Seeds 42, 123, 456, showing 3-seed mean and sample standard deviation bars ($s \in [0.0047, 0.0151]^\circ \text  {C}$).}}{7}{figure.6}\protected@file@percent }
 \newlabel{fig:seed_variability}{{6}{7}{Multi-seed optimization stability across Seeds 42, 123, 456, showing 3-seed mean and sample standard deviation bars ($s \in [0.0047, 0.0151]^\circ \text {C}$)}{figure.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VII}Results}{7}{section.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-A}}Headline Cross-Year Performance}{7}{subsection.7.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-B}}Multi-Seed Optimization Stability}{7}{subsection.7.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-C}}Vertical Depth Breakdown and Thermocline Performance}{7}{subsection.7.3}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Vertical Depth-Wise Temperature RMSE ($^\circ \mathrm  {C}$) Across All 15 Canonical Depths ($0$ to $1,000\,\mathrm  {m}$)}}{8}{table.5}\protected@file@percent }
@@ -97,13 +97,13 @@
 \newlabel{tab:argo_three_way}{{VIII}{10}{Three-Way Separated ARGO Observational Evaluation Matrix (TEOS-10 Strict QC)}{table.8}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-B}}TEOS-10 Thermodynamic Harmonization}{10}{subsection.8.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-C}}Three-Way Separated Comparison Matrix}{10}{subsection.8.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-D}}Objective Representative Profiles}{10}{subsection.8.4}\protected@file@percent }
 \citation{kunsch1989bootstrap,politis1994stationary}
 \citation{holm1979bonferroni}
 \@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Objective median-RMSE in-situ ARGO vertical temperature profile comparisons for (a) Arabian Sea (Float 2902277, 2021-06-30, 19.26°N, 68.77°E) and (b) Bay of Bengal (Float 2902680, 2021-08-08, 9.24°N, 88.17°E). Profiles were selected by a predeclared objective rule minimizing $|RMSE(B8) - \text  {median}(RMSE(B8))|$.}}{11}{figure.11}\protected@file@percent }
 \newlabel{fig:argo_profiles}{{11}{11}{Objective median-RMSE in-situ ARGO vertical temperature profile comparisons for (a) Arabian Sea (Float 2902277, 2021-06-30, 19.26°N, 68.77°E) and (b) Bay of Bengal (Float 2902680, 2021-08-08, 9.24°N, 88.17°E). Profiles were selected by a predeclared objective rule minimizing $|RMSE(B8) - \text {median}(RMSE(B8))|$}{figure.11}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Bootstrap paired difference distributions ($\Delta \text  {RMSE} = \text  {Model} - \text  {B8}$) with 95\% confidence intervals across (a) 2021 Full Year Circular MBB (7-d blocks), (b) 2021 Float-Clustered ARGO ($G=67$ floats), and (c) 2019 Float-Clustered ARGO ($G=113$ floats). Asterisks denote significance under Holm-Bonferroni FWER control ($p < 0.05$).}}{11}{figure.12}\protected@file@percent }
 \newlabel{fig:bootstrap_ci}{{12}{11}{Bootstrap paired difference distributions ($\Delta \text {RMSE} = \text {Model} - \text {B8}$) with 95\% confidence intervals across (a) 2021 Full Year Circular MBB (7-d blocks), (b) 2021 Float-Clustered ARGO ($G=67$ floats), and (c) 2019 Float-Clustered ARGO ($G=113$ floats). Asterisks denote significance under Holm-Bonferroni FWER control ($p < 0.05$)}{figure.12}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-D}}Objective Representative Profiles}{11}{subsection.8.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {IX}Statistical Analysis}{11}{section.9}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-A}}Resampling Design and Hypothesis Testing}{11}{subsection.9.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-B}}Multiple Testing Corrections across the 69-Test Family}{11}{subsection.9.2}\protected@file@percent }
