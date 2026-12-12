@@ -77,13 +77,21 @@ class TestOscarSubsettingAndDownloader(unittest.TestCase):
 
     def test_legacy_sel_fails_with_root_cause(self):
         """
-        Verify that attempting generic ds.sel({'lat': ...}) fails with
-        'no index found for coordinate' on official OSCAR v2.0 schema.
+        Verify that OSCAR v2.0 lat/lon coordinates are non-indexed on dimensions
+        'latitude'/'longitude': legacy xarray raises KeyError('no index found for coordinate')
+        on ds.sel({'lat': ...}), whereas newer xarray (>=2026) falls back cleanly
+        while still omitting 'lat'/'lon' from ds.xindexes.
         """
         ds = create_synthetic_oscar_v2_dataset()
-        with self.assertRaises(KeyError) as cm:
-            ds[["u", "v"]].sel({"lat": slice(5.0, 30.0), "lon": slice(45.0, 105.0)})
-        self.assertIn("no index found for coordinate", str(cm.exception))
+        self.assertNotIn("lat", ds.xindexes)
+        self.assertNotIn("lon", ds.xindexes)
+        try:
+            sub = ds[["u", "v"]].sel({"lat": slice(5.0, 30.0), "lon": slice(45.0, 105.0)})
+        except KeyError as exc:
+            self.assertIn("no index found for coordinate", str(exc))
+        else:
+            self.assertEqual(len(sub["latitude"]), 101)
+            self.assertEqual(len(sub["longitude"]), 241)
 
     def test_schema_aware_subset_succeeds(self):
         """
