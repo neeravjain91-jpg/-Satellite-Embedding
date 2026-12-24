@@ -2,9 +2,23 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "headers": [
+    {
+      "source": "/(agent-manifest\\.json|agent-mcp\\.json|links\\.json|ocean_recon\\.network\\.json|ocean_recon\\.hocon|site\\.js|site-actions\\.js|assistant\\.css)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/(\\.well-known|bridge|runtime)/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!data/|assets/|favicon\\.ico).*)",
+      "source": "/((?!data/|assets/|runtime/|bridge/|\\.well-known/|agent-manifest\\.json|agent-mcp\\.json|links\\.json|ocean_recon\\.network\\.json|ocean_recon\\.hocon|site\\.js|site-actions\\.js|assistant\\.css|favicon\\.ico).*)",
       "destination": "/index.html"
     }
   ]

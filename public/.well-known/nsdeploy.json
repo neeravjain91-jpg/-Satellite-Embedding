@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "ocean_recon",
+      "front_man": "ocean_assistant",
+      "aliases": [
+        "ocean_recon",
+        "ocean_assistant"
+      ],
+      "url": "ocean_recon"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

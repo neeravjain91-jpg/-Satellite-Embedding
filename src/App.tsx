@@ -1,5 +1,6 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { useOceanState } from './state/useOceanState';
+import { BENCHMARK_MODELS } from './mock/benchmarks';
 import { Sidebar } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
 
@@ -16,6 +17,19 @@ const MethodologyView = lazy(() => import('./components/views/MethodologyView').
 export function App() {
   const oceanState = useOceanState();
   const { currentTab, setCurrentTab, location, updateDepth, updateDate } = oceanState;
+
+  useEffect(() => {
+    (window as unknown as { OceanApp?: unknown }).OceanApp = {
+      getState: () => oceanState,
+      getBenchmarks: () => BENCHMARK_MODELS,
+      setCurrentTab: oceanState.setCurrentTab,
+      updateCoordinates: oceanState.updateCoordinates,
+      updateDate: oceanState.updateDate,
+      updateDepth: oceanState.updateDepth,
+      applyPresetLocation: oceanState.applyPresetLocation,
+      startReconstruction: oceanState.startReconstruction,
+    };
+  }, [oceanState]);
 
   const renderActiveView = () => {
     switch (currentTab) {
@@ -72,6 +86,25 @@ export function App() {
             >
               {renderActiveView()}
             </Suspense>
+
+            {/* Open Agentic Web Assistant Mount */}
+            <section id="assistant" className="assistant" aria-labelledby="assistant-heading">
+              <h2 id="assistant-heading">Ask Satellite Ocean AI Agent</h2>
+              <p className="assistant-note">
+                Explore North Indian Ocean subsurface temperature profiles (0–1000 m), compare B0–B8 model benchmarks, or run the B8 reconstruction simulation. Messages go to the LLM provider you configure below (BYOK).
+              </p>
+              <p id="assistant-status" role="status">
+                Connecting the assistant… If this message stays, the assistant could not load. You can still use the platform directly.
+              </p>
+              <div id="agent-app">
+                <div data-ns-slot="header"></div>
+                <div className="assistant-panels">
+                  <div data-ns-slot="chat"></div>
+                  <div data-ns-slot="agents"></div>
+                </div>
+                <div data-ns-slot="settings"></div>
+              </div>
+            </section>
           </div>
         </main>
 

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "ocean_recon"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

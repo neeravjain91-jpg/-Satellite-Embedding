@@ -1,0 +1,82 @@
+{
+  "brand": "Satellite Ocean AI Assistant",
+  "networks": [
+    {
+      "name": "ocean_recon",
+      "front_man": "ocean_assistant",
+      "hocon": "./ocean_recon.network.json",
+      "description": "Ask about subsurface ocean temperature reconstruction (0-1000m) in the North Indian Ocean, compare B0-B8 model benchmarks, or explore grid coordinates.",
+      "tags": [
+        "agentified-website",
+        "oceanography",
+        "satellite-ai",
+        "climate"
+      ],
+      "sample_queries": [
+        "What grid location, depth, and date are currently selected?",
+        "Compare the B8 Spatiotemporal Embedding Network against B1 climatology and B0-B7 baselines.",
+        "Switch the target coordinates to the Bay of Bengal preset at 75m depth.",
+        "Run the 8-stage B8 subsurface reconstruction simulation.",
+        "Can you download raw live satellite streams or retrain PyTorch weights in the browser?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "ocean_recon",
+    "front_man": "ocean_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e7490"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "ocean_recon",
+        "front_man": "ocean_assistant",
+        "aliases": [
+          "ocean_recon",
+          "ocean_assistant"
+        ],
+        "url": "ocean_recon"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_ocean_state",
+      "get_benchmark_results",
+      "set_ocean_location",
+      "run_reconstruction_simulation"
+    ]
+  }
+}
