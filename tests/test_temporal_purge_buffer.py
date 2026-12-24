@@ -10,8 +10,7 @@ repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if repo_root not in sys.path:
     sys.path.insert(0, repo_root)
 
-from preprocessing.canonical_grid import CANONICAL_FEATURES
-from preprocessing.build_dataset import assemble_ml_dataset
+from preprocessing.canonical_grid import CANONICAL_DEPTHS, CANONICAL_FEATURES, CANONICAL_LATS, CANONICAL_LONS
 from preprocessing.tabular_dataset import load_tabular_dataset
 
 class TestTemporalPurgeBuffer(unittest.TestCase):
@@ -22,26 +21,37 @@ class TestTemporalPurgeBuffer(unittest.TestCase):
     and assimilation smoothing leakage.
     """
 
-    def setUp(self):
-        self.tmp_dir = tempfile.TemporaryDirectory()
-        self.total_days = 366
-        self.dates = pd.date_range("2020-01-01", periods=self.total_days, freq="D").strftime("%Y-%m-%d").tolist()
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp_dir = tempfile.TemporaryDirectory()
+        cls.total_days = 366
+        times = pd.date_range("2020-01-01", periods=cls.total_days, freq="D")
+        cls.dates = times.strftime("%Y-%m-%d").tolist()
 
-        # Mock compact spatial grid (5x5) for fast zarr dataset generation
-        surf_dict = {
-            feat: np.ones((self.total_days, 101, 241), dtype=np.float32) * 25.0
-            for feat in CANONICAL_FEATURES
-        }
-        targ_arr = np.ones((self.total_days, 15, 101, 241), dtype=np.float32) * 15.0
+        # Compact 5x5 spatial grid built once per class for fast CI execution
+        h, w = 5, 5
+        lats = CANONICAL_LATS[:h]
+        lons = CANONICAL_LONS[:w]
+        surf_arr = np.full((cls.total_days, h, w, len(CANONICAL_FEATURES)), 25.0, dtype=np.float32)
+        targ_arr = np.full((cls.total_days, len(CANONICAL_DEPTHS), h, w), 15.0, dtype=np.float32)
 
-        self.zarr_prefix = os.path.join(self.tmp_dir.name, "purge_test")
-        assemble_ml_dataset(surf_dict, targ_arr, self.dates, zarr_out_prefix=self.zarr_prefix)
-        self.surf_zarr = f"{self.zarr_prefix}_surface.zarr"
-        self.targ_zarr = f"{self.zarr_prefix}_target.zarr"
-        self.scaler_json = os.path.join(self.tmp_dir.name, "scaler_test.json")
+        cls.surf_zarr = os.path.join(cls.tmp_dir.name, "purge_test_surface.zarr")
+        cls.targ_zarr = os.path.join(cls.tmp_dir.name, "purge_test_target.zarr")
+        cls.scaler_json = os.path.join(cls.tmp_dir.name, "scaler_test.json")
 
-    def tearDown(self):
-        self.tmp_dir.cleanup()
+        xr.Dataset(
+            data_vars={"surface_features": (["time", "latitude", "longitude", "feature"], surf_arr)},
+            coords={"time": times, "latitude": lats, "longitude": lons, "feature": list(CANONICAL_FEATURES)},
+        ).to_zarr(cls.surf_zarr, mode="w", consolidated=True)
+
+        xr.Dataset(
+            data_vars={"thetao": (["time", "depth", "latitude", "longitude"], targ_arr)},
+            coords={"time": times, "depth": CANONICAL_DEPTHS, "latitude": lats, "longitude": lons},
+        ).to_zarr(cls.targ_zarr, mode="w", consolidated=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp_dir.cleanup()
 
     def test_default_purge_buffer_7_days_separation(self):
         """
