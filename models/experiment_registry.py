@@ -49,7 +49,14 @@ class ExperimentRegistry:
         Logs a single experiment execution with complete provenance.
         """
         timestamp = time.strftime("%Y%m%d_%H%M%S")
-        run_id = f"{model_id.lower()}_{timestamp}"
+        base_run_id = f"{model_id.lower()}_{timestamp}"
+        run_id = base_run_id
+        out_path = os.path.join(self.registry_dir, f"{run_id}.json")
+        counter = 1
+        while os.path.exists(out_path):
+            run_id = f"{base_run_id}_{counter:02d}"
+            out_path = os.path.join(self.registry_dir, f"{run_id}.json")
+            counter += 1
         
         git_sha = get_git_commit_sha()
         scaler_checksum = compute_file_sha256(scaler_path) if scaler_path else None
@@ -74,8 +81,7 @@ class ExperimentRegistry:
             "notes": notes or ""
         }
         
-        out_path = os.path.join(self.registry_dir, f"{run_id}.json")
-        with open(out_path, "w") as f:
+        with open(out_path, "w", encoding="utf-8") as f:
             json.dump(record, f, indent=2)
             
         print(f"[REGISTRY] Experiment run {run_id} recorded at {out_path}")

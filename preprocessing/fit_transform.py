@@ -17,6 +17,14 @@ from preprocessing.canonical_grid import CANONICAL_FEATURES, CANONICAL_DEPTHS
 
 STATS_FILE_PATH = "data/metadata/normalization_stats.json"
 
+
+def _ensure_parent_dir(filepath):
+    """Creates parent directories for filepath, supporting bare filenames safely."""
+    parent = os.path.dirname(os.path.abspath(filepath))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+
+
 def fit_surface_normalization(x_train_ds, train_time_slice=None, output_path=STATS_FILE_PATH):
     """
     Computes per-feature mean and std strictly on training timestamps.
@@ -26,6 +34,9 @@ def fit_surface_normalization(x_train_ds, train_time_slice=None, output_path=STA
     
     if train_time_slice is not None:
         da = da.sel(time=train_time_slice)
+
+    if da.time.size == 0:
+        raise ValueError("Cannot fit surface normalization statistics on an empty time slice.")
         
     stats = {
         "train_time_start": str(da.time.values[0]),
@@ -60,8 +71,8 @@ def fit_surface_normalization(x_train_ds, train_time_slice=None, output_path=STA
             "max": max_val
         }
 
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    with open(output_path, "w") as f:
+    _ensure_parent_dir(output_path)
+    with open(output_path, "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2)
         
     print(f"Normalization statistics strictly fitted on training split and saved to {output_path}")
@@ -74,10 +85,13 @@ def fit_target_normalization(y_train_ds, train_time_slice=None, stats_path=STATS
     da = y_train_ds["thetao"]
     if train_time_slice is not None:
         da = da.sel(time=train_time_slice)
+
+    if da.time.size == 0:
+        raise ValueError("Cannot fit target normalization statistics on an empty time slice.")
         
     # Read existing stats if present
     if os.path.exists(stats_path):
-        with open(stats_path, "r") as f:
+        with open(stats_path, "r", encoding="utf-8") as f:
             stats = json.load(f)
     else:
         stats = {}
@@ -104,7 +118,8 @@ def fit_target_normalization(y_train_ds, train_time_slice=None, stats_path=STATS
             "std": d_std
         }
         
-    with open(stats_path, "w") as f:
+    _ensure_parent_dir(stats_path)
+    with open(stats_path, "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2)
         
     print(f"Target depth-wise statistics fitted and appended to {stats_path}")

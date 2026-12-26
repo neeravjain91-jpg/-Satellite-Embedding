@@ -1,3 +1,4 @@
+import os
 import unittest
 from unittest.mock import patch, MagicMock
 import requests
@@ -86,6 +87,24 @@ class TestArgoPreflightCheck(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("Name resolution failure", msg)
 
+    def test_argo_503_service_unavailable_mocked(self):
+        """Verify upstream HTTP 503 responses are surfaced cleanly without crashing."""
+        mock_resp = MagicMock()
+        mock_resp.status_code = 503
+        mock_resp.url = "https://www.ifremer.fr/erddap/tabledap/ArgoFloats.html"
+        mock_resp.history = []
+
+        with patch("requests.head", return_value=mock_resp):
+            status = check_public_sources()
+
+        ok, msg = status["argo"]
+        self.assertFalse(ok)
+        self.assertEqual(msg, "HTTP 503 at https://www.ifremer.fr/erddap/tabledap/ArgoFloats.html")
+
+    @unittest.skipUnless(
+        os.environ.get("RUN_LIVE_INTEGRATION_TESTS") == "1",
+        "Live network integration check; set RUN_LIVE_INTEGRATION_TESTS=1 to run.",
+    )
     def test_argo_live_endpoint(self):
         """Integration test against the live IFREMER ARGO endpoint."""
         status = check_public_sources()
