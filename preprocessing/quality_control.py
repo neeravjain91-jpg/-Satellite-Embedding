@@ -33,9 +33,12 @@ PHYSICAL_RANGES = {
 }
 
 def check_monotonicity(coords_array):
-    """Returns True if strictly monotonic (increasing or decreasing)."""
-    diffs = np.diff(coords_array)
-    return np.all(diffs > 0) or np.all(diffs < 0)
+    """Returns True if 1D finite coordinates are strictly monotonic (increasing or decreasing)."""
+    arr = np.asarray(coords_array)
+    if arr.ndim != 1 or len(arr) < 2 or not np.all(np.isfinite(arr)):
+        return False
+    diffs = np.diff(arr)
+    return bool(np.all(diffs > 0) or np.all(diffs < 0))
 
 def run_quality_control(dataset_name, data_array, var_name, expected_units, land_mask=None):
     """
@@ -57,8 +60,8 @@ def run_quality_control(dataset_name, data_array, var_name, expected_units, land
             lon_mono = check_monotonicity(data_array.longitude.values)
 
     # Missingness and Fill Values
-    total_points = vals.size
-    nan_count = np.isnan(vals).sum()
+    total_points = int(vals.size)
+    nan_count = int(np.isnan(vals).sum())
     nan_fraction = float(nan_count / total_points) if total_points > 0 else 1.0
     
     # Check for unmasked standard fill values (-999, -9999, 1e20, 1e36)
@@ -68,18 +71,19 @@ def run_quality_control(dataset_name, data_array, var_name, expected_units, land
         if np.any(np.isclose(vals[~np.isnan(vals)], fc, rtol=1e-3, atol=1e-3)):
             detected_fill_values.append(fc)
 
-    # Physical range check on valid numbers
-    valid_vals = vals[~np.isnan(vals)]
+    # Physical range check on valid numbers (reject non-finite infinities too)
+    non_nan_vals = vals[~np.isnan(vals)]
+    has_inf = bool(np.any(~np.isfinite(non_nan_vals))) if len(non_nan_vals) > 0 else False
+    valid_vals = non_nan_vals[np.isfinite(non_nan_vals)]
     p_range = PHYSICAL_RANGES.get(var_name, {"min": -1e6, "max": 1e6})
     
     val_min = float(np.min(valid_vals)) if len(valid_vals) > 0 else np.nan
     val_max = float(np.max(valid_vals)) if len(valid_vals) > 0 else np.nan
     val_mean = float(np.mean(valid_vals)) if len(valid_vals) > 0 else np.nan
     
-    range_ok = True
-    if len(valid_vals) > 0:
-        if val_min < p_range["min"] or val_max > p_range["max"]:
-            range_ok = False
+    range_ok = not has_inf
+    if len(valid_vals) > 0 and (val_min < p_range["min"] or val_max > p_range["max"]):
+        range_ok = False
 
     # Land/Ocean consistency
     land_ocean_ok = True
@@ -115,27 +119,36 @@ def run_quality_control(dataset_name, data_array, var_name, expected_units, land
 def generate_qc_reports(qc_results_list, out_dir="reports"):
     """Saves both CSV and Markdown quality control reports."""
     os.makedirs(out_dir, exist_ok=True)
-    df = pd.DataFrame(qc_results_list)
-    
+    expected_cols = [
+        "dataset", "variable", "units", "total_points", "nan_fraction",
+        "val_min", "val_max", "val_mean", "lat_monotonic", "lon_monotonic",
+        "fill_values_detected", "range_valid", "land_ocean_consistent", "overall_status",
+    ]
+    df = pd.DataFrame(qc_results_list) if qc_results_list else pd.DataFrame(columns=expected_cols)
+
     csv_path = os.path.join(out_dir, "data_quality_report.csv")
     df.to_csv(csv_path, index=False)
-    
+
+    pass_count = int((df["overall_status"] == "PASS").sum()) if len(df) > 0 else 0
+    fail_count = int((df["overall_status"] == "FAIL").sum()) if len(df) > 0 else 0
+
     md_path = os.path.join(out_dir, "data_quality_report.md")
-    with open(md_path, "w") as f:
+    with open(md_path, "w", encoding="utf-8") as f:
         f.write("# Automated Data Quality Control (QC) Report\n\n")
-        f.write(f"**Domain**: North Indian Ocean (5°N–30°N, 45°E–105°E)\n\n")
+        f.write("**Domain**: North Indian Ocean (5°N–30°N, 45°E–105°E)\n\n")
         f.write(f"**Total variables evaluated**: {len(qc_results_list)}\n\n")
         f.write("## Detailed Variable Assessment\n\n")
-        f.write(df.to_markdown(index=False))
+        if len(df) > 0:
+            f.write(df.to_markdown(index=False))
+        else:
+            f.write("_No variables evaluated._")
         f.write("\n\n## Verification Summary\n\n")
-        pass_count = (df["overall_status"] == "PASS").sum()
-        fail_count = (df["overall_status"] == "FAIL").sum()
         f.write(f"- **Passed Variables**: {pass_count}\n")
         f.write(f"- **Failed Variables**: {fail_count}\n")
         if fail_count == 0:
             f.write("\nAll variables satisfy coordinate monotonicity, physical bounds, fill-value cleanliness, and land/ocean masking.\n")
         else:
             f.write("\nAction required on variables failing physical or formatting checks.\n")
-            
+
     print(f"QC reports written to {csv_path} and {md_path}")
     return df
