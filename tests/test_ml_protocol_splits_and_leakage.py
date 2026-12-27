@@ -34,8 +34,11 @@ class TestMLProtocolSplitsAndLeakage(unittest.TestCase):
 
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
-        self.H = len(CANONICAL_LATS)
-        self.W = len(CANONICAL_LONS)
+        # Bounded 12x12 synthetic grid preserves all 366-day split/mask/leakage checks without multi-GB Zarr I/O.
+        self.H = 12
+        self.W = 12
+        self.lats = CANONICAL_LATS[: self.H]
+        self.lons = CANONICAL_LONS[: self.W]
         self.n_depths = len(CANONICAL_DEPTHS)
         self.n_features = len(CANONICAL_FEATURES)
 
@@ -45,7 +48,7 @@ class TestMLProtocolSplitsAndLeakage(unittest.TestCase):
     def _create_mock_366_day_zarr(self, surf_path, targ_path, fill_val=20.0):
         times = pd.date_range("2020-01-01", periods=366, freq="D")
         
-        # Surface features: (366, 101, 241, 7)
+        # Surface features: (366, H, W, 7) on bounded synthetic grid
         surf_arr = np.full((366, self.H, self.W, self.n_features), fill_val, dtype=np.float32)
         # Add slight variation per day
         for t in range(366):
@@ -55,14 +58,14 @@ class TestMLProtocolSplitsAndLeakage(unittest.TestCase):
             data_vars={"surface_features": (["time", "latitude", "longitude", "feature"], surf_arr)},
             coords={
                 "time": times,
-                "latitude": CANONICAL_LATS,
-                "longitude": CANONICAL_LONS,
+                "latitude": self.lats,
+                "longitude": self.lons,
                 "feature": list(CANONICAL_FEATURES)
             }
         )
         ds_surf.to_zarr(surf_path, mode="w", consolidated=True)
 
-        # Target features: (366, 15, 101, 241)
+        # Target features: (366, 15, H, W) on bounded synthetic grid
         targ_arr = np.full((366, self.n_depths, self.H, self.W), fill_val, dtype=np.float32)
         # Deep levels in corner are NaN (simulating shallow bathymetry)
         targ_arr[:, 10:, :10, :10] = np.nan
@@ -72,8 +75,8 @@ class TestMLProtocolSplitsAndLeakage(unittest.TestCase):
             coords={
                 "time": times,
                 "depth": CANONICAL_DEPTHS,
-                "latitude": CANONICAL_LATS,
-                "longitude": CANONICAL_LONS
+                "latitude": self.lats,
+                "longitude": self.lons
             }
         )
         ds_targ.to_zarr(targ_path, mode="w", consolidated=True)
