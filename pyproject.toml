@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=78.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "satellite-embedding"
+version = "1.0.0"
+description = "Satellite Embedding-Based Deep Learning Framework for Depth-Wise Subsurface Ocean Temperature Reconstruction"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=2.4.0,<3.0",
+    "pandas>=3.0.0,<4.0",
+    "scipy>=1.17.0,<2.0",
+    "scikit-learn>=1.9.0,<2.0",
+    "lightgbm>=4.7.0,<5.0",
+    "torch>=2.10.0,<3.0",
+    "xarray>=2026.9.0,<2027.0",
+    "zarr>=3.1.0,<4.0",
+    "dask>=2026.9.0,<2027.0",
+    "h5netcdf>=1.8.0,<2.0",
+    "netCDF4>=1.7.0,<2.0",
+    "PyYAML>=6.0.0,<7.0",
+    "requests>=2.32.0,<3.0",
+    "copernicusmarine>=2.5.0,<3.0",
+    "podaac-data-subscriber>=1.13.0,<2.0",
+    "fastapi>=0.115.0,<1.0",
+    "pydantic>=2.10.0,<3.0",
+    "uvicorn>=0.30.0,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.0,<10.0",
+]
+reports = [
+    "python-pptx>=1.0.0,<2.0",
+    "pymupdf>=2.0.0,<3.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["models*", "preprocessing*", "scripts*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
