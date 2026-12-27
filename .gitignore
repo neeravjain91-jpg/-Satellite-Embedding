@@ -3,6 +3,11 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.egg-info/
+build/
+.coverage
+htmlcov/
+.pytest_cache/
 .Python
 env/
 venv/
@@ -21,6 +26,28 @@ data/raw/argo/*.csv
 data/interim/*
 data/processed/*.zarr/
 data/processed/*.nc
+*.nc
+*.zarr/
+*.parquet
+*.npy
+*.npz
+
+# Model checkpoints & serialized weights
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.safetensors
+*.h5
+*.onnx
+
+# Archives & binary documents
+*.zip
+*.tar.gz
+*.7z
+*.pdf
+*.pptx
+*.docx
 
 # Logs
 logs/*.log
@@ -36,5 +63,3 @@ node_modules/
 dist/
 .vercel/
 
-
-.vercel
