@@ -41,6 +41,7 @@ def compute_single_depth_metrics(y_true, y_pred, mask, y_clim=None, weights=None
     """
     Computes RMSE, MAE, Bias, Pearson r, and R² (relative to climatology) for a single depth level.
     """
+    mask = np.asarray(mask, dtype=bool)
     if not np.any(mask):
         return {
             "n_valid": 0,
@@ -56,8 +57,11 @@ def compute_single_depth_metrics(y_true, y_pred, mask, y_clim=None, weights=None
     diff = p - t
     
     if weights is not None:
-        w = weights[mask]
-        w_norm = w / np.sum(w)
+        w = np.asarray(weights, dtype=np.float64)[mask]
+        w_sum = float(np.sum(w))
+        if w_sum <= 0.0:
+            raise ValueError("Weights sum must be strictly positive over masked valid points.")
+        w_norm = w / w_sum
         rmse = float(np.sqrt(np.sum(w_norm * (diff ** 2))))
         mae = float(np.sum(w_norm * np.abs(diff)))
         bias = float(np.sum(w_norm * diff))
@@ -228,10 +232,13 @@ def compute_block_bootstrap_ci(y_true, y_pred, mask, time_indices,
     Computes 95% block-bootstrap confidence intervals over temporal blocks:
     Accounting for temporal ocean memory decorrelation timescales.
     """
-    np.random.seed(random_seed)
+    rng = np.random.default_rng(random_seed)
     unique_times = np.sort(np.unique(time_indices))
     n_days = len(unique_times)
     n_depths = len(depth_levels)
+
+    if n_days == 0:
+        raise ValueError("time_indices must contain at least one timestamp for block bootstrap.")
     
     if n_days < block_length_days:
         blocks = [[t] for t in unique_times]
@@ -266,7 +273,7 @@ def compute_block_bootstrap_ci(y_true, y_pred, mask, time_indices,
     boot_overall_bias = []
     
     for _ in range(n_bootstraps):
-        sampled_block_indices = np.random.choice(n_blocks, size=n_blocks, replace=True)
+        sampled_block_indices = rng.choice(n_blocks, size=n_blocks, replace=True)
         sampled_day_vals = []
         for b_idx in sampled_block_indices:
             sampled_day_vals.extend(blocks[b_idx])

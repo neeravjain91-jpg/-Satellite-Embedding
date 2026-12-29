@@ -36,9 +36,13 @@ def get_region_mask(region_name, lats=CANONICAL_LATS, lons=CANONICAL_LONS):
     """
     if region_name not in REGIONAL_BOUNDS:
         raise KeyError(f"Unknown region '{region_name}'. Available: {list(REGIONAL_BOUNDS.keys())}")
+    lats_arr = np.asarray(lats)
+    lons_arr = np.asarray(lons)
+    if lats_arr.ndim != 1 or lons_arr.ndim != 1:
+        raise ValueError("lats and lons must be 1D coordinate arrays.")
     bounds = REGIONAL_BOUNDS[region_name]
-    lat_mask = (lats >= bounds["lat_min"]) & (lats <= bounds["lat_max"])
-    lon_mask = (lons >= bounds["lon_min"]) & (lons <= bounds["lon_max"])
+    lat_mask = (lats_arr >= bounds["lat_min"]) & (lats_arr <= bounds["lat_max"])
+    lon_mask = (lons_arr >= bounds["lon_min"]) & (lons_arr <= bounds["lon_max"])
     return np.outer(lat_mask, lon_mask)
 
 
