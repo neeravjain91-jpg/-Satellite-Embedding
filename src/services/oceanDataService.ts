@@ -103,16 +103,28 @@ export interface VectorSample {
   angleDeg: number;
 }
 
-// In-memory cache
+// Bounded in-memory LRU cache to prevent unbounded memory growth during exploration
+const MAX_DAY_CACHE_SIZE = 16;
+const FETCH_TIMEOUT_MS = 10000;
 let manifestCache: OceanManifest | null = null;
 const dayDataCache: Map<string, Int16Array> = new Map();
+
+async function fetchWithTimeout(url: string, timeoutMs: number = FETCH_TIMEOUT_MS): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 /**
  * Loads the manifest metadata from public/data/ocean_manifest.json
  */
 export async function loadOceanManifest(): Promise<OceanManifest> {
   if (manifestCache) return manifestCache;
-  const res = await fetch('/data/ocean_manifest.json');
+  const res = await fetchWithTimeout('/data/ocean_manifest.json');
   if (!res.ok) {
     throw new Error(`Failed to load ocean manifest: HTTP ${res.status}`);
   }
@@ -125,14 +137,22 @@ export async function loadOceanManifest(): Promise<OceanManifest> {
  */
 export async function loadDayData(date: string): Promise<Int16Array> {
   if (dayDataCache.has(date)) {
-    return dayDataCache.get(date)!;
+    const cached = dayDataCache.get(date)!;
+    // Refresh insertion order for simple LRU behavior
+    dayDataCache.delete(date);
+    dayDataCache.set(date, cached);
+    return cached;
   }
-  const res = await fetch(`/data/daily/${date}.bin`);
+  const res = await fetchWithTimeout(`/data/daily/${date}.bin`);
   if (!res.ok) {
     throw new Error(`Failed to load daily scientific slice for ${date}: HTTP ${res.status}`);
   }
   const buf = await res.arrayBuffer();
   const arr = new Int16Array(buf);
+  if (dayDataCache.size >= MAX_DAY_CACHE_SIZE) {
+    const oldestKey = dayDataCache.keys().next().value;
+    if (oldestKey) dayDataCache.delete(oldestKey);
+  }
   dayDataCache.set(date, arr);
   return arr;
 }
